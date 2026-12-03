@@ -2,6 +2,15 @@
 
 用于教学场景的 AI Assistant 项目。第一版先实现网页聊天，使用 React + TypeScript、FastAPI、MySQL 和 Deep Agents；后续在同一个项目中扩展课程、作业等功能。
 
+当前开发环境采用 **Mac 编辑、华硕 WSL 运行**，启动、同步与测试以
+[Mac/WSL 开发说明](docs/mac-wsl-development.md)为准。
+课件 RAG 已接入现有教学 Agent：查询向量化、内存检索子块、回取主题父块，并提供文件及页码引用。
+当前索引为严格可用的 1612 个子块、605 个父块；仍有隔离内容。
+配置与数据边界见 [RAG 运行说明](docs/rag-runtime.md)。验收记录保存在本地
+`data/course_imports/rag-acceptance-20261124/report.md`，不随代码提交。
+准备在华硕本机继续开发时，按 [Windows / WSL 接手说明](docs/windows-development.md)
+拉取 `dev` 分支；拉取源码不会迁移数据库或自动切换现有服务。
+
 ## 项目目录
 
 ```text

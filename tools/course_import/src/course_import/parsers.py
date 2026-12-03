@@ -255,6 +255,7 @@ def pdf_native(source: Path, doc, out: Path) -> dict:
                     paths += 1
             tp = page.get_textpage()
             text = tp.get_text_range()
+            p["native_text"] = text
             p["native_stats"] = {
                 "text_chars": len(text.strip()),
                 "image_objects": len(images),

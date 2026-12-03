@@ -15,6 +15,7 @@ from app.agent.factory import SessionChatGraphCache
 from app.api.accounts import router as accounts_router
 from app.api.chat_messages import router as messages_router
 from app.api.chat_sessions import router as sessions_router
+from app.api.course_sources import router as course_sources_router
 from app.api.errors import RequestContextMiddleware, install_error_handlers
 from app.api.memory import router as memory_router
 from app.api.security import AccountRateLimiter
@@ -68,6 +69,7 @@ def create_app(
         scope = (runtime_factory or configured_runtime)()
         entered = False
         memory_task = None
+        course_retrieval = None
         checkpoint_scope = AsyncExitStack()
 
         def enter():
@@ -77,6 +79,16 @@ def create_app(
             return runtime
 
         try:
+            from app.rag.service import open_course_retrieval
+
+            course_retrieval = await open_course_retrieval()
+            application.state.course_retrieval = course_retrieval
+            if course_retrieval is not None:
+                logger.info(
+                    "Course retrieval loaded: %s children, snapshot %s.",
+                    len(course_retrieval.index.ids),
+                    course_retrieval.index.resolver.snapshot_id,
+                )
             # 取消也必须等数据库线程返回，再退出作用域释放进程锁。
             runtime = await complete_in_thread(enter)
             if runtime.session_graph_cache is None:
@@ -87,7 +99,12 @@ def create_app(
                     saver = await checkpoint_scope.enter_async_context(
                         open_checkpoint_saver(engine)
                     )
-                    runtime = replace(runtime, session_graph_cache=SessionChatGraphCache(saver))
+                    runtime = replace(
+                        runtime,
+                        session_graph_cache=SessionChatGraphCache(
+                            saver, course_retrieval=course_retrieval
+                        ),
+                    )
                 except Exception:  # noqa: BLE001 -- do not expose connection credentials at startup.
                     raise StartupCleanupError() from None
             application.state.runtime = runtime
@@ -127,13 +144,18 @@ def create_app(
                 try:
                     await complete_before_cancelling(checkpoint_scope.aclose())
                 finally:
-                    if entered:
-                        await complete_in_thread(lambda: scope.__exit__(None, None, None))
+                    try:
+                        if course_retrieval is not None:
+                            await complete_before_cancelling(course_retrieval.aclose())
+                    finally:
+                        if entered:
+                            await complete_in_thread(lambda: scope.__exit__(None, None, None))
 
     application = FastAPI(title="AI Teaching Assistant", lifespan=lifespan)
     application.add_middleware(RequestContextMiddleware)
     install_error_handlers(application)
     application.include_router(accounts_router)
+    application.include_router(course_sources_router)
     application.include_router(sessions_router)
     application.include_router(messages_router)
     application.include_router(memory_router)

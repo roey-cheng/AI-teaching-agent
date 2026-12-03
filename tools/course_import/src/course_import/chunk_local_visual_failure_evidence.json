@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "purpose": "Local pixel-verified evidence for pages whose sealed visual API run failed after its allowed retry.",
+    "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+    "external_api_used": false,
+    "canonical_inputs_modified": false
+  },
+  "transcriptions": [
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 5,
+      "element_id": "p5-item32-0",
+      "id": "local-visual-failure-observer-p5-item32",
+      "asset_sha256": "bda27d71e4fb37f7db3f18b947ac56347d1d31d11fa959c611bf9c443de8faa0",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 1,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "private List<Observer> _observers;\n\npublic void attach(Observer obs) {\n    _observers.add(obs);\n}\n\npublic void detach(Observer obs) {\n    _observers.remove(obs);\n}\n\npublic void notify() {\n    for (Observer obs : _observers) {\n        obs.update();\n    }\n}"
+        },
+        {
+          "kind": "diagram",
+          "text": "Observer-pattern class diagram: Subject has operations attach(Observer), detach(Observer), and notify(). Subject has a solid navigable association to the Observer interface, with multiplicity * at the Observer end. ConcreteSubject generalizes to Subject and contains subjectState plus getState() and setState(). ConcreteObserver realizes the Observer interface, whose operation is update()."
+        },
+        {
+          "kind": "diagram",
+          "text": "Sequence diagram participants, left to right: client, :ConcreteSubject, obs1, obs2. The client sends attach(obs1), then attach(obs2), then setState() to :ConcreteSubject. During setState(), :ConcreteSubject makes a self-call notify(), then sends update() first to obs1 and then to obs2. Dashed return arrows are shown after the activation; they have no text labels."
+        }
+      ]
+    },
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 6,
+      "element_id": "p6-item36-0",
+      "id": "local-visual-failure-observer-p6-item36",
+      "asset_sha256": "462b01d534eabdfd580149c0a81a25a048b2ec822e14ee9afb8c3d5996bc0284",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 2,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Clock-application class diagram: Subject has attach(Observer), detach(Observer), and notify(Object). Subject has a solid navigable association to the Observer interface, with multiplicity * at the Observer end. The Observer interface operation is update(o : Object). clock generalizes to Subject and provides getMilliseconds(), getSeconds(), getMinutes(), getHours(), and run(). AnalogueDisplay realizes Observer and provides update(Object)."
+        },
+        {
+          "kind": "code",
+          "text": "public void update(Object o) {\n    Clock c = (Clock)o;\n\n    // Extract clock value using\n    // Clock's get...() methods and\n    // refresh the display.\n}"
+        },
+        {
+          "kind": "diagram",
+          "text": "Sequence diagram participants, left to right: client, :Clock, analogue, digital. The client sends attach(analogue), then attach(digital), then run() to :Clock. During run(), :Clock makes a self-call notify(this), then sends update(this) first to analogue and then to digital. Dashed return arrows are shown after the activation; they have no text labels."
+        }
+      ]
+    },
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 7,
+      "element_id": "p7-item40-0",
+      "id": "local-visual-failure-observer-p7-item40",
+      "asset_sha256": "cc0036048fb5689414a057c842996de7fe82b781d776a146faa83b004abe37e7",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 3,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Generic Observer class diagram: «Observable» provides addObserver() and notifyObservers(). It has a solid association to the «interface» «Observer», whose operation is update(); multiplicity * is shown at the Observer end. «ConcreteObservable» generalizes to «Observable». «ConcreteObserver» realizes the Observer interface with a dashed line and hollow triangle pointing to Observer."
+        },
+        {
+          "kind": "diagram",
+          "text": "Weather example: Observable has a solid association to the Observer interface, with multiplicity * at the Observer end. Forecaster generalizes to Observable. WeatherViewer realizes Observer with a dashed line and hollow triangle pointing to Observer. A note attached near Forecaster states: Observers are notified when a new forecast is ready."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 48,
+      "element_id": "p48-item472-0",
+      "id": "local-visual-failure-polymorphism-p48-item472",
+      "asset_sha256": "3230b9708714b8fbbc1450cf2158c53daa6ca9a1a0320a1528a20f735a05b782",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 4,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "//Case 1:\nDerived b1 = new Derived();\nSystem.out.println(\"b1.x=\" + b1.x);\nSystem.out.println(\"b1.y=\" + b1.y);"
+        },
+        {
+          "kind": "diagram",
+          "text": "Case 1 field-access diagram: variable b1 is declared Derived and refers to a Derived object containing x=10 and y=20. The callouts identify x as an instance variable inherited from Base and y as an instance variable in Derived."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 48,
+      "element_id": "p48-item476-0",
+      "id": "local-visual-failure-polymorphism-p48-item476",
+      "asset_sha256": "27e2c5548eef49b354043aee0aff0ee4467383de6c4a2e3ffbbe0b7067435608",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 5,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "//Case 2:\nBase b2 = new Derived();\nSystem.out.println(\"b2.x=\" + b2.x);\n//System.out.println(\"b2.y=\" + b2.y);"
+        },
+        {
+          "kind": "diagram",
+          "text": "Case 2 field-access diagram: variable b2 is declared Base and refers to a Derived object containing x=10 and y=20. Access to b2.x is identified as the instance variable x inherited from Base. A red X marks b2.y, with the explanation: There is no y declared in Base class -> compile error!"
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 55,
+      "element_id": "p55-item563-0",
+      "id": "local-visual-failure-polymorphism-p55-item563",
+      "asset_sha256": "837849d7d05428fb2cda3c9d88ed43a844b072c522c35fa5e9ed5e6d531fe8c0",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 6,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Widening conversions diagram. Black arrows: byte -> short -> int -> long -> float -> double, and char -> int. A red curved arrow goes from int to double and is labeled Wider type. A second red curved arrow goes from double back to int and is labeled Casting needed."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 58,
+      "element_id": "p58-item623-0",
+      "id": "local-visual-failure-polymorphism-p58-item623",
+      "asset_sha256": "f7304ab4c0a1c559ccbe192e97665003ae2111316d918271b832d985c2fd2ffe",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 7,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The expression (Base2)d.x is shown beside a large red X, marking that expression as invalid in this example."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 11,
+      "element_id": "p11-item149-0",
+      "id": "local-visual-failure-classes-p11-item149",
+      "asset_sha256": "997ac62e07637dcb5dc9409a0528a207b785b044a01fc8b6614563dd2f26aa2c",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 8,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Objects-in-memory diagram with three separate car objects. Object 1 fields: make Nissan, model Leaf, year 2010, speed 35, doors 4, openBonnet false. Object 2 fields: make Bentley, model Hunaudières, year 1999, speed 0, doors 2, openBonnet false. Object 3 fields: make Ford, model Mustang, year 2008, speed 0, doors 2, openBonnet true. Reference c1 points to Object 1, c2 points to Object 2, and c3 points to Object 3. A large brown arrow labeled memory points toward the group of object boxes."
+        },
+        {
+          "kind": "output",
+          "text": "Bentley\nHunaudières\n1999\n0\n2\nfalse\n\nFord\nMustang\n2008\n0\n2\ntrue"
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 29,
+      "element_id": "p29-item298-0",
+      "id": "local-visual-failure-polymorphism-p29-item298",
+      "asset_sha256": "d57c74b8717960bfe32446c027df69eafa99c45d92922224efadbac80260f98f",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 9,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "package p1;\npublic class Protection {\n    int n_default = 1;\n    public int n_public = 2;\n    protected int n_protected = 3;\n    private int n_private = 4;\n}\n\npackage p2;\npublic class OtherPackage {\n    public static void main(String[] args) {\n        p1.Protection b = new p1.Protection();\n        // System.out.println(\"n_default=\" + b.n_default);\n        System.out.println(\"n_public=\" + b.n_public);\n        // System.out.println(\"n_protected=\" + b.n_protected);\n        // System.out.println(\"n_private=\" + b.n_private);\n    }\n}\n\njavac p1/*.java\njavac p2/*.java\njava p2.OtherPackage"
+        },
+        {
+          "kind": "diagram",
+          "text": "Access-control diagram: P2Derived has an arrow whose arrowhead points to Protection; Derived also has an arrow whose arrowhead points to Protection. No arrow connects P2Derived to OtherPackage. SamePackage is shown separately beside the label p1. A gray output label n_public=2 is below and to the right of the package diagram. A callout says: No access to - Default - protected - private. Red connector lines link the two package code examples to the label Different packages."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-item93-0",
+      "id": "local-visual-failure-polymorphism-p10-item93",
+      "asset_sha256": "55be433d338586aec24a8ac72e4178509379d37c0a1f69638e7df72920925f36",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 10,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "A kitchen photo is overlaid with a large question-mark graphic. A thick red arrow points left from the question-mark graphic. This image region contains no Person/PizzaChef class diagram or inheritance arrow."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 47,
+      "element_id": "p47-item465-0",
+      "id": "local-visual-failure-polymorphism-p47-item465",
+      "asset_sha256": "bc3178cd7171f6640d290bc0cacd7dc3a8d51a90db3f6a6320fe0b672c9282bc",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 11,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "Person p = w;\np.getName()\np.cookDinner()\n\nHouseWorker w = new HouseWorker(\"Theresa\", \"Thompson\");\nw.cleanKitchen();\nw.getName();\nw.cookDinner();\n\np.cleanKitchen();"
+        },
+        {
+          "kind": "diagram",
+          "text": "Person and HouseWorker boxes are joined by a plain line with no visible arrowhead. The Person callout lists methods getName and cookDinner. The HouseWorker callout lists getName (inherited), cookDinner (inherited), and cleanKitchen. A green check marks the Person-reference calls getName and cookDinner; another green check marks the HouseWorker calls. A red X marks p.cleanKitchen(), and a connected callout says Compile-time error."
+        }
+      ]
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 54,
+      "element_id": "p54-native-image7",
+      "id": "local-visual-failure-loops-p54-native-image7",
+      "asset_sha256": "381295172da7d8e0697b6d6440ce9145d36215d8e2da98fcfe3cd061e92083f5",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 12,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Large red X error marker. The exact asset contains no text."
+        }
+      ]
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 18,
+      "element_id": "p18-item197-0",
+      "id": "local-visual-failure-arrays-p18-item197",
+      "asset_sha256": "eef49d989afd4d98cef6827388ee426e863821f0cef795f8db786f49368d77b1",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 13,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public static void changeMyString(StringBuffer justACopy) {\n    justACopy.append(\"++\");\n    System.out.println(\"justACopy = \" + justACopy);\n}\n\npublic static void myMethod2() {\n    int myNumber = 12345;\n    StringBuffer myString = new StringBuffer(\"testing\");\n    System.out.println(\"myString before call = \" + myString);\n    changeMyString(myString);\n    System.out.println(\"myString after call = \" + myString);\n}"
+        },
+        {
+          "kind": "output",
+          "text": "myString before call = testing\njustACopy = testing++\nmyString after call = testing++"
+        },
+        {
+          "kind": "diagram",
+          "text": "Program-memory diagram: the heap object is labeled 0x25a1c and has separate cells containing testing and ++; a separate box below contains -2356. In the myMethod context-memory box, myString contains 0x25a1c and myNumber contains 12345. In the changeMyString context-memory box, justACopy contains 0x25a1c. Both myString and justACopy therefore refer to the same heap object; the diagram labels this copy of the object's reference to justACopy."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 23,
+      "element_id": "p23-item260-0",
+      "id": "local-visual-failure-polymorphism-p23-item260",
+      "asset_sha256": "9af5d2b06bdbb82622dfce0af0fd8063a4b89ef84980f50f566977da3ac8c015",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 14,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "TertiaryStudent ts = new TertiaryStudent();\nSystem.out.println(ts instanceof Student);\n// System.out.println(ts instanceof CollegeStudent);\n// System.out.println(ts instanceof Employee);"
+        },
+        {
+          "kind": "output",
+          "text": "true"
+        },
+        {
+          "kind": "diagram",
+          "text": "TertiaryStudent is circled in red. A large red X is placed over the two commented instanceof checks, marking those checks as invalid examples in this slide."
+        }
+      ]
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 4,
+      "element_id": "p4-item40-0",
+      "id": "local-visual-failure-nested-p4-item40",
+      "asset_sha256": "f14e609e4ded640a0aa88bf64153e504dd99e3bbab66aa6152fc37c319f53b53",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 15,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Nested-classes hierarchy: root Nested classes has two children, Inner classes and Static Nested classes. The Inner classes node has three children: Inner classes, Method local Inner classes, and Anonymous Inner classes."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 30,
+      "element_id": "p30-item328-0",
+      "id": "local-visual-failure-arraylist-p30-item328",
+      "asset_sha256": "fd0811db1019930988096dfc88e24c4ec2d1d2593b60dc27cc422a302eafe7db",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 16,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Exception hierarchy: Object has two children, Throwable and Error. Throwable has child Exception. Exception has two children, IOException and RuntimeException. IOException has child FileNotFoundException. RuntimeException has child ArithmeticException. Error is a sibling of Throwable, not a child of Throwable."
+        }
+      ]
+    }
+  ],
+  "dispositions": [
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 5,
+      "element_id": "p5-item32-0",
+      "asset_sha256": "bda27d71e4fb37f7db3f18b947ac56347d1d31d11fa959c611bf9c443de8faa0",
+      "action": "represented",
+      "represented_by": [
+        "p5-item32-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 1,
+      "reason": "The original semantic asset is legible; its code, UML relationships, multiplicity, endpoints, and sequence-message order are transcribed without relying on the failed API result."
+    },
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 6,
+      "element_id": "p6-item36-0",
+      "asset_sha256": "462b01d534eabdfd580149c0a81a25a048b2ec822e14ee9afb8c3d5996bc0284",
+      "action": "represented",
+      "represented_by": [
+        "p6-item36-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 2,
+      "reason": "The original semantic asset is legible; its code, UML relationships, multiplicity, endpoints, and sequence-message order are transcribed without relying on the failed API result."
+    },
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 7,
+      "element_id": "p7-item40-0",
+      "asset_sha256": "cc0036048fb5689414a057c842996de7fe82b781d776a146faa83b004abe37e7",
+      "action": "represented",
+      "represented_by": [
+        "p7-item40-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 3,
+      "reason": "Both legible class diagrams are transcribed with stereotypes, inheritance/realization direction, association endpoint multiplicity, and the teaching note."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 48,
+      "element_id": "p48-item472-0",
+      "asset_sha256": "3230b9708714b8fbbc1450cf2158c53daa6ca9a1a0320a1528a20f735a05b782",
+      "action": "represented",
+      "represented_by": ["p48-item472-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 4,
+      "reason": "Recovered locally from the exact source-bound asset after the sealed API recovery failed page-coverage validation."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 48,
+      "element_id": "p48-item476-0",
+      "asset_sha256": "27e2c5548eef49b354043aee0aff0ee4467383de6c4a2e3ffbbe0b7067435608",
+      "action": "represented",
+      "represented_by": ["p48-item476-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 5,
+      "reason": "Recovered locally from the exact source-bound asset after the sealed API recovery failed page-coverage validation."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 55,
+      "element_id": "p55-item563-0",
+      "asset_sha256": "837849d7d05428fb2cda3c9d88ed43a844b072c522c35fa5e9ed5e6d531fe8c0",
+      "action": "represented",
+      "represented_by": ["p55-item563-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 6,
+      "reason": "The exact asset resolves the QA failure by preserving both red curved conversions, their directions, and their labels."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 58,
+      "element_id": "p58-item623-0",
+      "asset_sha256": "f7304ab4c0a1c559ccbe192e97665003ae2111316d918271b832d985c2fd2ffe",
+      "action": "represented",
+      "represented_by": ["p58-item623-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 7,
+      "reason": "The exact asset resolves the QA omission by preserving the (Base2)d.x expression and its red-X invalid marker."
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 11,
+      "element_id": "p11-item149-0",
+      "asset_sha256": "997ac62e07637dcb5dc9409a0528a207b785b044a01fc8b6614563dd2f26aa2c",
+      "action": "represented",
+      "represented_by": ["p11-item149-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 8,
+      "reason": "The exact asset resolves the QA endpoint error: c1, c2, and c3 point to Objects 1, 2, and 3 respectively."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 29,
+      "element_id": "p29-item298-0",
+      "asset_sha256": "d57c74b8717960bfe32446c027df69eafa99c45d92922224efadbac80260f98f",
+      "action": "represented",
+      "represented_by": ["p29-item298-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 9,
+      "reason": "Local reading corrects the QA-detected invented P2Derived-to-OtherPackage edge and preserves the visible code and callouts."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-item93-0",
+      "asset_sha256": "55be433d338586aec24a8ac72e4178509379d37c0a1f69638e7df72920925f36",
+      "action": "represented",
+      "represented_by": ["p10-item93-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 10,
+      "reason": "Local reading records only the kitchen/question-mark/arrow pixels and rejects the API-invented class diagram."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 47,
+      "element_id": "p47-item465-0",
+      "asset_sha256": "bc3178cd7171f6640d290bc0cacd7dc3a8d51a90db3f6a6320fe0b672c9282bc",
+      "action": "represented",
+      "represented_by": ["p47-item465-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 11,
+      "reason": "Local reading preserves the plain connector, source punctuation, check/cross markers, and compile-error callout without inventing inheritance."
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 54,
+      "element_id": "p54-native-image7",
+      "asset_sha256": "381295172da7d8e0697b6d6440ce9145d36215d8e2da98fcfe3cd061e92083f5",
+      "action": "represented",
+      "represented_by": ["p54-native-image7"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 12,
+      "reason": "The red-X error marker is distinct visual teaching evidence and is preserved explicitly."
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 18,
+      "element_id": "p18-item197-0",
+      "asset_sha256": "eef49d989afd4d98cef6827388ee426e863821f0cef795f8db786f49368d77b1",
+      "action": "represented",
+      "represented_by": ["p18-item197-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 13,
+      "reason": "Local reading preserves all memory cells and the shared-reference meaning without reversing an arrow endpoint."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 23,
+      "element_id": "p23-item260-0",
+      "asset_sha256": "9af5d2b06bdbb82622dfce0af0fd8063a4b89ef84980f50f566977da3ac8c015",
+      "action": "represented",
+      "represented_by": ["p23-item260-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 14,
+      "reason": "Local reading uses only the exact code/output asset and does not invent class-hierarchy edges from page context."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 23,
+      "element_id": "p23-native-image12",
+      "asset_sha256": "5a69fdbea4c94d2a214f20ed300ac92c2be167d7d54b66eba3a2555353969ab9",
+      "action": "represented",
+      "represented_by": ["p23-item260-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 14,
+      "reason": "This native asset is only the same red-X marker already visible and represented in p23-item260-0."
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 4,
+      "element_id": "p4-item40-0",
+      "asset_sha256": "f14e609e4ded640a0aa88bf64153e504dd99e3bbab66aa6152fc37c319f53b53",
+      "action": "represented",
+      "represented_by": ["p4-item40-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 15,
+      "reason": "Local reading corrects the hierarchy: Static Nested classes is a direct child of Nested classes."
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 4,
+      "element_id": "p4-native-image3",
+      "asset_sha256": "5bc8beec7bbd2d626b8d778a3ead728605fa029216b0dcc1b5965bb8334d5ad6",
+      "action": "represented",
+      "represented_by": ["p4-item40-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 15,
+      "reason": "This is a second rendering of the same nested-classes hierarchy represented by p4-item40-0."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 30,
+      "element_id": "p30-item328-0",
+      "asset_sha256": "fd0811db1019930988096dfc88e24c4ec2d1d2593b60dc27cc422a302eafe7db",
+      "action": "represented",
+      "represented_by": ["p30-item328-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 16,
+      "reason": "Local reading corrects Error to a sibling of Throwable under Object."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 30,
+      "element_id": "p30-native-image5",
+      "asset_sha256": "523b87549b90d4133ff99b30fd26b31cb987c7e4d3e59079fc63b1818c88d5ac",
+      "action": "represented",
+      "represented_by": ["p30-item328-0"],
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_semantic_asset_pixels_20261124",
+      "inspection_index": 16,
+      "reason": "This is a second rendering of the same exception hierarchy represented by p30-item328-0."
+    }
+  ],
+  "unresolved": []
+}

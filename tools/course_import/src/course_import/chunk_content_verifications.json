@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "scope": "Exact source checks distinguish transcription quality from source-author ambiguities; original human review is preserved.",
+  "verifications": [
+    {
+      "id": "source-check-252af504880a327a",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 14,
+      "kind": "list",
+      "text_sha256": "53501fc381e906a576fe798c4bf46c9d39a2b4e49db4f552db76e01774f690bf",
+      "locator": {
+        "supplement_id": "p01",
+        "field": "content_markdown",
+        "char_start": 164,
+        "char_end": 242
+      },
+      "action": "literal_checked",
+      "verified_against_source": true,
+      "reason": "Rechecked the original page: every printed operator, direction and sentence is legible and accurately transcribed. The uncertainty is a contradiction in the source, not unreadable extraction. Existing human review remains unchanged.",
+      "source_warning": {
+        "kind": "source_conflict",
+        "message": "The source explicitly prints both a general left-to-right claim and right-to-left associativity for unary, cast and assignment. Preserve this contradiction; do not treat the general sentence as an unconditional Java rule."
+      }
+    },
+    {
+      "id": "source-check-d03491ff2429c1b2",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 14,
+      "kind": "table",
+      "text_sha256": "8a2204ab57c7434b34389185fd14843722d06377ec795d8a1b7cdc2d982ee180",
+      "locator": {
+        "supplement_id": "p01",
+        "field": "content_markdown",
+        "char_start": 306,
+        "char_end": 561
+      },
+      "action": "literal_checked",
+      "verified_against_source": true,
+      "reason": "Rechecked the original page: every printed operator, direction and sentence is legible and accurately transcribed. The uncertainty is a contradiction in the source, not unreadable extraction. Existing human review remains unchanged.",
+      "source_warning": {
+        "kind": "source_conflict",
+        "message": "The source explicitly prints both a general left-to-right claim and right-to-left associativity for unary, cast and assignment. Preserve this contradiction; do not treat the general sentence as an unconditional Java rule."
+      }
+    },
+    {
+      "id": "source-check-fc384fa50cd7411c",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 14,
+      "kind": "text",
+      "text_sha256": "dac5527d97dd8d5b779dfb7af594e174e4288af66d4fefdcce58a03173eef4ac",
+      "locator": {
+        "supplement_id": "p01",
+        "field": "content_markdown",
+        "char_start": 807,
+        "char_end": 836
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Rechecked the original page: every printed operator, direction and sentence is legible and accurately transcribed. The uncertainty is a contradiction in the source, not unreadable extraction. Existing human review remains unchanged.",
+      "source_warning": {
+        "kind": "source_conflict",
+        "message": "The source explicitly prints both a general left-to-right claim and right-to-left associativity for unary, cast and assignment. Preserve this contradiction; do not treat the general sentence as an unconditional Java rule."
+      }
+    },
+    {
+      "id": "source-check-b5ebdade96840b61",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 14,
+      "kind": "uncertainty",
+      "text_sha256": "b5791593a64dfa1dbf23c81ae8387c9e0f82f1785db5d108e265626d4355dd41",
+      "locator": {
+        "supplement_id": "p01",
+        "field": "uncertainties",
+        "index": 0
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Rechecked the original page: every printed operator, direction and sentence is legible and accurately transcribed. The uncertainty is a contradiction in the source, not unreadable extraction. Existing human review remains unchanged.",
+      "source_warning": {
+        "kind": "source_conflict",
+        "message": "The source explicitly prints both a general left-to-right claim and right-to-left associativity for unary, cast and assignment. Preserve this contradiction; do not treat the general sentence as an unconditional Java rule."
+      }
+    },
+    {
+      "id": "source-check-dcaa2c8ccfde237b",
+      "source": "Introduction_Part2.pdf",
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "page": 7,
+      "kind": "table",
+      "text_sha256": "83b22f09e61cb8511c42edeec7dfb2875fb5121cacaa4e471542be0e78924fad",
+      "locator": {
+        "supplement_id": "p03",
+        "field": "content_markdown",
+        "char_start": 90,
+        "char_end": 148
+      },
+      "action": "literal_checked",
+      "verified_against_source": true,
+      "reason": "Original schedule page visibly confirms row 7, its empty middle cell and dash in the right cell. Literal extraction is complete even though the author did not explain the dash.",
+      "source_warning": {
+        "kind": "source_ambiguity",
+        "message": "Week 7 right cell includes an unexplained dash. Its literal content and row/column are confirmed; no meaning is inferred for the dash."
+      }
+    },
+    {
+      "id": "source-check-57a761fcdc4b129b",
+      "source": "Introduction_Part2.pdf",
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "page": 7,
+      "kind": "text",
+      "text_sha256": "b7cd2578aa90ecbad6a553b9c1023961a99d3cdc97ce4716f49961691ea8f12a",
+      "locator": {
+        "supplement_id": "p03",
+        "field": "content_markdown",
+        "char_start": 459,
+        "char_end": 491
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original schedule page visibly confirms row 7, its empty middle cell and dash in the right cell. Literal extraction is complete even though the author did not explain the dash.",
+      "source_warning": {
+        "kind": "source_ambiguity",
+        "message": "Week 7 right cell includes an unexplained dash. Its literal content and row/column are confirmed; no meaning is inferred for the dash."
+      }
+    },
+    {
+      "id": "source-check-a7c6787330f6d2e0",
+      "source": "Introduction_Part2.pdf",
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "page": 7,
+      "kind": "uncertainty",
+      "text_sha256": "628436e81ccd2de1fa7f12bd3cd6b6ca082e6ef033f626e3d88a092d28bd0798",
+      "locator": {
+        "supplement_id": "p03",
+        "field": "uncertainties",
+        "index": 0
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original schedule page visibly confirms row 7, its empty middle cell and dash in the right cell. Literal extraction is complete even though the author did not explain the dash.",
+      "source_warning": {
+        "kind": "source_ambiguity",
+        "message": "Week 7 right cell includes an unexplained dash. Its literal content and row/column are confirmed; no meaning is inferred for the dash."
+      }
+    },
+    {
+      "id": "source-check-6bbb6140e8ff99fb",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 5,
+      "kind": "list",
+      "text_sha256": "8be0727736aa78955c7a7b1c308d5a6f6e8420b6bb032d04720798f793e2a40e",
+      "locator": {
+        "supplement_id": "p07",
+        "field": "content_markdown",
+        "char_start": 321,
+        "char_end": 380
+      },
+      "action": "literal_checked",
+      "verified_against_source": true,
+      "reason": "Original three-layer architecture page rechecked. Layer labels, visible arrows and occlusion caveats are accurate; hidden endpoints and tiny illustrative GUI labels are not recoverable facts from this source.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "Some grey access arrow endpoints are occluded in the original three-layer drawing. Only visible relationships are represented; no hidden call chain or GUI menu details are inferred."
+      }
+    },
+    {
+      "id": "source-check-621e7e22293fdb39",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 5,
+      "kind": "text",
+      "text_sha256": "520a1f6c389e23e662f3a3e9d18c931f2aa93afafbdaf778053715908736fbd4",
+      "locator": {
+        "supplement_id": "p07",
+        "field": "content_markdown",
+        "char_start": 414,
+        "char_end": 511
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original three-layer architecture page rechecked. Layer labels, visible arrows and occlusion caveats are accurate; hidden endpoints and tiny illustrative GUI labels are not recoverable facts from this source.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "Some grey access arrow endpoints are occluded in the original three-layer drawing. Only visible relationships are represented; no hidden call chain or GUI menu details are inferred."
+      }
+    },
+    {
+      "id": "source-check-c06069eb7d6c0d16",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 5,
+      "kind": "uncertainty",
+      "text_sha256": "701a542c461d6acc3041c331ee401b3521df6c472240e12abd0ddeb6a7a96a62",
+      "locator": {
+        "supplement_id": "p07",
+        "field": "uncertainties",
+        "index": 0
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original three-layer architecture page rechecked. Layer labels, visible arrows and occlusion caveats are accurate; hidden endpoints and tiny illustrative GUI labels are not recoverable facts from this source.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "Some grey access arrow endpoints are occluded in the original three-layer drawing. Only visible relationships are represented; no hidden call chain or GUI menu details are inferred."
+      }
+    },
+    {
+      "id": "source-check-c505e93dc1daa88d",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 5,
+      "kind": "uncertainty",
+      "text_sha256": "4c6e9c762b835afdb977da28823eabee20f1e89bbb186fa82c0d2440ac7fedfb",
+      "locator": {
+        "supplement_id": "p07",
+        "field": "uncertainties",
+        "index": 1
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original three-layer architecture page rechecked. Layer labels, visible arrows and occlusion caveats are accurate; hidden endpoints and tiny illustrative GUI labels are not recoverable facts from this source.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "Some grey access arrow endpoints are occluded in the original three-layer drawing. Only visible relationships are represented; no hidden call chain or GUI menu details are inferred."
+      }
+    },
+    {
+      "id": "source-check-1dae70f5465290be",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 10,
+      "kind": "uncertainty",
+      "text_sha256": "21550fdd32df4a09c220746caed56e7f48a4eaf1bec5c5e68fef5d32569ba8f5",
+      "locator": {
+        "supplement_id": "p09",
+        "field": "uncertainties",
+        "index": 0
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original Swing page confirms graphical cells and an unlabeled slider position. Existing transcription preserves the examples without inventing hidden labels or numeric values.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "Favorite Food cells contain pictures, not textual food labels. Slider marks are preserved; an exact slider value was not printed and is not invented."
+      }
+    },
+    {
+      "id": "source-check-602055575e3284b3",
+      "source": "MVC_Pattern_JList.pdf",
+      "source_sha256": "84e3e84e82f2457c1b46db47eea24019e629cbe3dc15973ca3ba49186321d19d",
+      "page": 4,
+      "kind": "uncertainty",
+      "text_sha256": "e3b2e9f0b8795130cbe4150c9c803705e8726734a986c80cf89361adea3a1d2a",
+      "locator": {
+        "supplement_id": "p13",
+        "field": "uncertainties",
+        "index": 0
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original MVC page verified: the browser miniature is an example view; all explicit MVC components and relationship labels are covered. Product advertising microtext is outside the teaching diagram semantics.",
+      "source_warning": {
+        "kind": "nonessential_source_detail",
+        "message": "Tiny product/navigation text inside the example browser screenshot is not transcribed. MVC labels, request/response directions and the screenshot role are preserved."
+      }
+    },
+    {
+      "id": "source-check-b6e5b61038f66f11",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 10,
+      "kind": "list",
+      "text_sha256": "8890c0a8588698f4c39d1ad8eb82ac4c70db6d7b80a40123b1665149b1b56bda",
+      "locator": {
+        "supplement_id": "p15",
+        "field": "content_markdown",
+        "char_start": 1832,
+        "char_end": 2030
+      },
+      "action": "literal_checked",
+      "verified_against_source": true,
+      "reason": "Original four-quadrant UML page confirms the same-state loop and its printed condition. The caveat concerns an indistinct arrowhead/unnamed actor, not a missing endpoint or missing condition.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "The lower borrowed() [not last copy] loop belongs to Borrowable. Its endpoints are the same state; clockwise drawing direction is not asserted. The sequence actor is unnamed."
+      }
+    },
+    {
+      "id": "source-check-e8aeac38e91468b8",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 10,
+      "kind": "uncertainty",
+      "text_sha256": "36aff1c4fe3b2cb9d1a2b3aa5dc9fcc4fb044c34a9e283db62215d844d4d802a",
+      "locator": {
+        "supplement_id": "p15",
+        "field": "uncertainties",
+        "index": 0
+      },
+      "action": "source_note",
+      "verified_against_source": true,
+      "reason": "Original four-quadrant UML page confirms the same-state loop and its printed condition. The caveat concerns an indistinct arrowhead/unnamed actor, not a missing endpoint or missing condition.",
+      "source_warning": {
+        "kind": "source_visual_limit",
+        "message": "The lower borrowed() [not last copy] loop belongs to Borrowable. Its endpoints are the same state; clockwise drawing direction is not asserted. The sequence actor is unnamed."
+      }
+    },
+    {
+      "id": "modelling-p13-isolated-v-artifact",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 13,
+      "kind": "code",
+      "text_sha256": "4c94485e0c21ae6c41ce1dfe7b6bfaceea5ab68e40a2476f50208e526f506080",
+      "locator": {
+        "element_id": "p13-item77-0",
+        "field": "text"
+      },
+      "action": "extraction_artifact",
+      "verified_against_source": true,
+      "reason": "Original whole page and full diagram asset inspected: this isolated v is an extraction fragment, not an independent code example or variable declaration. Full printed code and dependency annotations are now transcribed from p13-native-image2."
+    }
+  ]
+}

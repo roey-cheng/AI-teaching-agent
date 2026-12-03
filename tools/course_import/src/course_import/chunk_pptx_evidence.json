@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "scope": "Hash-bound local visual evidence for the two cached PPTX course files. This file is additive evidence; it does not alter the phase1 parse.",
+  "transcriptions": [
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 7,
+      "element_id": "p7-shape3",
+      "id": "pptx-visual-design-p7-gof-photo",
+      "asset_sha256": "714431c1087c4bece3d37689e421d672fb3a655e7febc991959e793c9b9a15aa",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Gang of Four (GoF) photograph. The caption identifies Ralph Johnson, Richard Helm, Erich Gamma, and John Vlissides from left to right."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 7,
+      "element_id": "p7-shape9",
+      "id": "pptx-visual-design-p7-book-cover",
+      "asset_sha256": "d6d67991163e029fc7e842375f4a1b50e4ae1ca991629a4c06488504c41d4fe8",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Book cover: Design Patterns: Elements of Reusable Object-Oriented Software, by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape8",
+      "id": "pptx-visual-design-p11-general-hierarchy",
+      "asset_sha256": "a846880832aee1d9b55d87ad33cd69e6e120ef0bca64a8a9e397427be46cfcec",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "General hierarchy UML: NonSuperiorNode and SuperiorNode inherit from Node. A Node has a subordinate association to SuperiorNode, with multiplicity * at the Node end and 0..1 at the SuperiorNode end."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape11",
+      "id": "pptx-visual-design-p11-employee-example",
+      "asset_sha256": "f5f7188045dd0866236a0580bca2e2b788e46ac776acb006a5a61194dc5963d9",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Employee hierarchy example: Secretary, Technician, and Manager inherit from Employee. Employee supervises Manager; the association shows * at Employee and 0..1 at Manager."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape13",
+      "id": "pptx-visual-design-p11-filesystem-example",
+      "asset_sha256": "92dd07c27f1b4a09f4151e94e584482a85cfd78957cee572c73b9bef1d36bdb6",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "File-system hierarchy example: File and Directory inherit from FileSystemItem. Directory aggregates FileSystemItem through a contains association, with multiplicity * at FileSystemItem and 0..1 at Directory."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 12,
+      "element_id": "p12-shape11",
+      "id": "pptx-visual-design-p12-composite-pattern",
+      "asset_sha256": "a5afd3ab9c1ea3333dbb1d256473f478daef051381fb221bb2a3c579b9708878",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Composite pattern structure: Client depends on Component. Leaf and Composite inherit from Component. Component defines operation(), add(c: Component), remove(c: Component), and getChild(index: int): Component. Composite aggregates child Components and implements operation() by invoking operation() for each child. Leaf represents objects with no children; Composite represents objects that can have children. The pattern composes objects into tree structures for whole-part hierarchies and lets clients treat individual objects and compositions uniformly."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 13,
+      "element_id": "p13-shape8",
+      "id": "pptx-visual-design-p13-employee-classes",
+      "asset_sha256": "2c10d2e82b8aaf84dce039b2be2212441a60fe34101c05a372955dcce204c357",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Employee organization class diagram: Clerk, Teller, and Supervisor inherit from Employee; Manager and President inherit from Supervisor. Employee aggregates Supervisor, expressing the superior/subordinate organization."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 13,
+      "element_id": "p13-shape10",
+      "id": "pptx-visual-design-p13-employee-objects",
+      "asset_sha256": "86210e390d4c3a5396e4e80a46d778875948729e6230809f2c011ed61c3d3d78",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Example employee object tree: a President has a Supervisor and a Clerk; that Supervisor has another Supervisor and a Teller; the lower Supervisor has a Teller and a Clerk."
+        }
+      ]
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 14,
+      "element_id": "p14-shape25",
+      "id": "pptx-visual-design-p14-filesystem-diagram",
+      "asset_sha256": "d5ee4b7c5983ec7a387b8c07ee2079e1bcb7e54bca67f5b461605fc1cbe10665",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "File-system UML: File and Directory inherit from FileSystemItem. Directory aggregates FileSystemItem through contains; multiplicities are * at FileSystemItem and 0..1 at Directory."
+        }
+      ]
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 3,
+      "element_id": "p3-shape17",
+      "id": "pptx-visual-gui-p3-painting-control-flow",
+      "asset_sha256": "50b4dfb60f36741cf13c51340c9db1f3d9856adc612ea5e36444036c75a109c7",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Painting control flow. Framework-only case: when the framework detects a window restored from minimized state, it calls repaint() on the window component, and later calls paint() on that component. Application-assisted case: the framework triggers an event, application code responds and requests repaint() for component C, and the framework later calls paint() on component C."
+        }
+      ]
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 4,
+      "element_id": "p4-shape4",
+      "id": "pptx-visual-gui-p4-output",
+      "asset_sha256": "700473787fb138b4708d69827d9f496c50dc0963207e0d16d191f9ad9fc6d801",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "MouseListener example output: a window displays the mouse coordinates (34, 23) inside a Panel object."
+        }
+      ]
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 4,
+      "element_id": "p4-shape6",
+      "id": "pptx-visual-gui-p4-awt-hierarchy",
+      "asset_sha256": "7e8ed3b9278a58c2fd4adb43eb4ca3394e1f14a34686b6fb64728a17b5681570",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "AWT hierarchy and listener interface: Container inherits from Component; Window and Panel inherit from Container; Frame inherits from Window. Component exposes paint(g: Graphics) and repaint(). MouseListener defines mouseReleased, mouseClicked, mouseEntered, mouseExited, and mousePressed methods, each receiving MouseEvent."
+        }
+      ]
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 8,
+      "element_id": "p8-shape4",
+      "id": "pptx-visual-gui-p8-swing-paint-chain",
+      "asset_sha256": "7fca2ca482964830c783dc12ba8ff85ee138007d2cc8d2eebd431b687ab912d6",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Swing painting inheritance and method chain: JComponent inherits from Component, JPanel inherits from JComponent, and MousePositionPanel inherits from JPanel. Component provides paint(Graphics) and repaint(); JComponent provides paintComponent(Graphics). Component.paint calls paintComponent and paints the border; JPanel.paintComponent paints a JPanel background; MousePositionPanel.paintComponent first calls super.paintComponent() so the background is painted, then performs custom painting such as g.drawString(...)."
+        }
+      ]
+    }
+  ],
+  "image_dispositions": [
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 7,
+      "element_id": "p7-shape8",
+      "asset_sha256": "5a04b02624ebf1f406181b82c77c668f090f6402e22ca342bc4fa831702a837c",
+      "action": "decorative",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "reason": "Rounded black drop-shadow/background behind the book cover; it carries no teaching content."
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape7",
+      "asset_sha256": "ebf4744e8b5f0e1bb7b8dc974751a1b3ee8035faecb70a4c7ee2686def3c20f6",
+      "action": "decorative",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "reason": "Rounded black drop-shadow/background; it carries no teaching content."
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape10",
+      "asset_sha256": "45a4fec25055bf1a793eef1988fce06cb0f09239361bac5af1dbdee03d526b79",
+      "action": "decorative",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "reason": "Rounded black drop-shadow/background behind the employee example; it carries no teaching content."
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape12",
+      "asset_sha256": "ade5f1aef1321a4a740aa77bb99926bf8761c9f6cc2cf779236b6a968bbd27a1",
+      "action": "decorative",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_cached_pptx_asset_pixels_20261124",
+      "reason": "Rounded black drop-shadow/background behind the file-system example; it carries no teaching content."
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 14,
+      "element_id": "p14-shape31",
+      "asset_sha256": "d5ee4b7c5983ec7a387b8c07ee2079e1bcb7e54bca67f5b461605fc1cbe10665",
+      "action": "represented",
+      "represented_by": [
+        "p14-shape25"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_pixel_comparison_of_identical_cached_asset_sha256_20261124",
+      "reason": "The slide embeds the exact same image asset twice; p14-shape25 supplies the single canonical transcription."
+    }
+  ],
+  "structure_dispositions": [
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 4,
+      "element_id": "p4-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 5,
+      "element_id": "p5-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 6,
+      "element_id": "p6-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 7,
+      "element_id": "p7-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 8,
+      "element_id": "p8-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 9,
+      "element_id": "p9-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 10,
+      "element_id": "p10-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 11,
+      "element_id": "p11-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 12,
+      "element_id": "p12-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 13,
+      "element_id": "p13-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 14,
+      "element_id": "p14-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 15,
+      "element_id": "p15-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 16,
+      "element_id": "p16-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 17,
+      "element_id": "p17-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 18,
+      "element_id": "p18-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 19,
+      "element_id": "p19-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 7,
+      "element_id": "p7-shape7",
+      "action": "represented",
+      "represented_by": [
+        "p7-shape9"
+      ],
+      "reason": "Group container only; its child image and shadow elements are accounted for individually.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape4",
+      "action": "represented",
+      "represented_by": [
+        "p11-shape8"
+      ],
+      "reason": "Group container only; its child image and shadow elements are accounted for individually.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 11,
+      "element_id": "p11-shape9",
+      "action": "represented",
+      "represented_by": [
+        "p11-shape11",
+        "p11-shape13"
+      ],
+      "reason": "Group container only; its two diagram images and two shadows are accounted for individually.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 14,
+      "element_id": "p14-shape17",
+      "action": "represented",
+      "represented_by": [
+        "p14-shape13",
+        "p14-shape15"
+      ],
+      "reason": "Group container only; the enclosed code text is extracted separately.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "page": 14,
+      "element_id": "p14-shape11",
+      "action": "decorative",
+      "reason": "Empty freeform frame/background around the extracted code text; it carries no separate teaching relation.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 3,
+      "element_id": "p3-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 6,
+      "element_id": "p6-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 7,
+      "element_id": "p7-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 8,
+      "element_id": "p8-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 9,
+      "element_id": "p9-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "action": "decorative",
+      "reason": "Repeated empty theme text box forming the title underline/header frame; it has no text or teaching relation.",
+      "page": 10,
+      "element_id": "p10-shape6",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 4,
+      "element_id": "p4-shape3",
+      "action": "represented",
+      "represented_by": [
+        "p4-shape4",
+        "p4-shape6",
+        "p4-shape10",
+        "p4-shape11"
+      ],
+      "reason": "Group container only; child images, extracted text, and decorative pointers are accounted for separately.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 4,
+      "action": "represented",
+      "represented_by": [
+        "p4-shape4",
+        "p4-shape11"
+      ],
+      "reason": "Callout frame/pointers only; the screenshot and label contain the associated content.",
+      "element_id": "p4-shape7",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 4,
+      "action": "represented",
+      "represented_by": [
+        "p4-shape4",
+        "p4-shape11"
+      ],
+      "reason": "Callout frame/pointers only; the screenshot and label contain the associated content.",
+      "element_id": "p4-shape8",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 4,
+      "action": "represented",
+      "represented_by": [
+        "p4-shape4",
+        "p4-shape11"
+      ],
+      "reason": "Callout frame/pointers only; the screenshot and label contain the associated content.",
+      "element_id": "p4-shape9",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 5,
+      "element_id": "p5-shape18",
+      "action": "decorative",
+      "reason": "Empty border/background behind the fully extracted code block.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 6,
+      "element_id": "p6-shape10",
+      "action": "decorative",
+      "reason": "Empty border/background behind the fully extracted code block.",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 7,
+      "action": "decorative",
+      "reason": "Tiny empty overlay/selection boxes; both code listings are already extracted as code elements.",
+      "element_id": "p7-shape8",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 7,
+      "action": "decorative",
+      "reason": "Tiny empty overlay/selection boxes; both code listings are already extracted as code elements.",
+      "element_id": "p7-shape10",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 8,
+      "action": "represented",
+      "represented_by": [
+        "p8-shape4"
+      ],
+      "reason": "Connector overlays repeat relations already visible and transcribed from the complete diagram image.",
+      "element_id": "p8-shape7",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 8,
+      "action": "represented",
+      "represented_by": [
+        "p8-shape4"
+      ],
+      "reason": "Connector overlays repeat relations already visible and transcribed from the complete diagram image.",
+      "element_id": "p8-shape9",
+      "verified_against_rendered_page": true
+    },
+    {
+      "source": "Java_GUI_MouseHandling_AdapterClasses.pptx",
+      "source_sha256": "ee72a3ab3121fd8baaca6167fdf97ec8e97b6fd08fe4ad0a319021ce5298d341",
+      "page": 8,
+      "action": "represented",
+      "represented_by": [
+        "p8-shape4"
+      ],
+      "reason": "Connector overlays repeat relations already visible and transcribed from the complete diagram image.",
+      "element_id": "p8-shape11",
+      "verified_against_rendered_page": true
+    }
+  ]
+}

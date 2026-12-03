@@ -1,0 +1,1714 @@
+{
+  "schema_version": 1,
+  "scope": "Source-bound visual transcriptions from actual asset pixels; OCR word matches alone were not accepted as structural coverage.",
+  "transcriptions": [
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 14,
+      "element_id": "p14-native-image2",
+      "id": "assistant-visual-22ac6b4ae47795fdcda3",
+      "asset_sha256": "80807abc8e6f3e89ac9627620d9cf740c78bf0f7eaf106e604c22ec48d5663e9",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 232,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class association: Borrower — Book. A plain solid line connects the two class boxes; this figure does not show multiplicities, arrowheads or diamonds."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 14,
+      "element_id": "p14-native-image3",
+      "id": "assistant-visual-081546c94697c2076cb0",
+      "asset_sha256": "80807abc8e6f3e89ac9627620d9cf740c78bf0f7eaf106e604c22ec48d5663e9",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 232,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class association: Borrower — Book. A plain solid line connects the two class boxes; this figure does not show multiplicities, arrowheads or diamonds."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 12,
+      "element_id": "p12-item125-0",
+      "id": "assistant-visual-6eddac41aadcd0883fb5",
+      "asset_sha256": "008407b318b157013a84cab4fa0301db13db183b55e64858b548be78be35fce9",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 342,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "A photograph of fried rice is labelled \"Fried Rice\"."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 49,
+      "element_id": "p49-item492-0",
+      "id": "assistant-visual-a34ba359c7e294fce9f1",
+      "asset_sha256": "080608a8501ba5d263b52e678a11b0ef9f038285fe2fe7d080767aa632dce1f6",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 393,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The reference labelled \"Base b2\" points toward a two-field object display: upper field x=10, lower field x=20. Both displayed fields are named x."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 38,
+      "element_id": "p38-item391-0",
+      "id": "assistant-visual-8b1e5f66a963e3e178c7",
+      "asset_sha256": "0910792958be587a73773683f0a7529bc488c88ff8323b77a0da84c854738ade",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 401,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Java class-file icon labelled Class2."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 61,
+      "element_id": "p61-item645-0",
+      "id": "assistant-visual-f61356e0386916a38de0",
+      "asset_sha256": "0abc1ccce4de729937db05b1c25636979debe071b2ed99e593aaef9ceea53304",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 415,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy: Student and Employee connect upward to Person; TertiaryStudent and CollegeStudent connect upward to Student. The diagram includes red labels s1, s2, s3, s4 and e1 beside the hierarchy. At the left an upward curved arrow is marked with a green check; at the right a downward curved arrow is marked with a red question mark. The figure poses the downward direction as a question, not an approved conversion."
+        }
+      ]
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 8,
+      "element_id": "p8-item96-0",
+      "id": "assistant-visual-ecf77e8e4d8fd2e660f5",
+      "asset_sha256": "0d679862c256fdfb360f5ad4208200261f325c8a4a7f02c69a519c89cf209274",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 432,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "int[] courseMarks = new int[-1];",
+          "native_span": {
+            "native_text_sha256": "9d0ae7afbab7608a3d54fab576ab438de0b41711f09b920a6dcfba54b6be388e",
+            "char_start": 700,
+            "char_end": 732
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The array-creation expression is marked with a red cross."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-item94-0",
+      "id": "assistant-visual-319630a5e1c49d411042",
+      "asset_sha256": "14eff55b021dc3b62d9c3cc2f59850416e5fb20a61218a14956e90b1db5d4130",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 477,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy connector: Person is above and connected to PizzaChef."
+        }
+      ]
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 4,
+      "element_id": "p4-item39-0",
+      "id": "assistant-visual-964a9587261fb172dc53",
+      "asset_sha256": "15445f180ccbbc3c8bc3f241acc3352bdaadf9896bdd1f70783b95ba6b220b23",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 480,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public class MyRegularClass {\n    ...\n    class MyInnerClass {\n        ...\n    }\n}"
+        },
+        {
+          "kind": "diagram",
+          "text": "Outer class label points to MyRegularClass; inner class label points to MyInnerClass. Annotation: \"Inner class: Complete access to the fields and methods of its enclosing class, including those declared private\". The generated inner-class file is labelled MyRegularClass$MyInnerClass.class. The inner-class body is shown inside the outer-class body."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 9,
+      "element_id": "p9-item105-0",
+      "id": "assistant-visual-5d11bfa4653835d87110",
+      "asset_sha256": "180725c724d28f53d221a648f2305f0fcd2c5771a55f8ba8a2bf33dc6fbd96a3",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 500,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "List before: [One, Fred, Two]. An arrow leads from the first entry to a list after: [Hello, Fred, Two]. The first entry changes from One to Hello; the other two entries remain."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 49,
+      "element_id": "p49-item491-0",
+      "id": "assistant-visual-5859e8b83d897c208c4c",
+      "asset_sha256": "19837ee255473e43099f8bc59d0b29716737e1025fba81a84b0ad2d6ce16bd83",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 509,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The reference labelled \"Derived b1\" points toward a two-field object display: upper field x=10, lower field x=20. Both displayed fields are named x."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 17,
+      "element_id": "p17-item213-0",
+      "id": "assistant-visual-715447f1f78fd48daef6",
+      "asset_sha256": "1dab93564b98bb1415b8380e505393334417228edf70b3c164bb2d4c08481360",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 529,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "Ball b = new Ball( 10, 20, Color.Red );\r\nBall c = new Ball( 0, 10, Color.Blue );",
+          "native_span": {
+            "native_text_sha256": "5f938b761953bbb84ed3b7e510e0fedbd45264457e6c9648d00a52375eab1c5f",
+            "char_start": 262,
+            "char_end": 342
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "Message Passing. Object b:Ball is shown with xPos=10, yPos=20, Color=Red; arrows from its xPos and yPos rows point to 60 and 120 respectively. Object c:Ball is shown with xPos=0, yPos=10, Color=Blue. The constructor lines are connected to their corresponding object displays."
+        }
+      ]
+    },
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 8,
+      "element_id": "p8-item47-0",
+      "id": "assistant-visual-39a50d9ee2afe31871f9",
+      "asset_sha256": "1dbd42182e380c96f5e41eeba07e591d03fd7adf5b64e38636a349beb679896c",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 531,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Observer relationship cycle: View / Observer / Listener —[registered-with]→ Model / Subject / Observable. Model / Subject / Observable —[updates]→ View / Observer / Listener."
+        }
+      ]
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 6,
+      "element_id": "p6-item55-0",
+      "id": "assistant-visual-0869146ddcb5043d5931",
+      "asset_sha256": "20928a64087705bd4d698868f6c496f2c0a1b80f6b67eb2029208b943d9aeae8",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 548,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public class MyRegularClass {\n    ...\n    ...class MyInnerClass {\n        ...\n    }\n}"
+        },
+        {
+          "kind": "diagram",
+          "text": "The shaded MyInnerClass body is nested inside the MyRegularClass body."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 45,
+      "element_id": "p45-item448-0",
+      "id": "assistant-visual-0c6840d4c310d47d5a81",
+      "asset_sha256": "2b7c7a2fa5133a6a47936e92a86cab962a0e4f6ea4d801f3416479439e1f6c05",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 610,
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Python"
+        },
+        {
+          "kind": "code",
+          "text": "x = 10;\nx = \"Hello\""
+        },
+        {
+          "kind": "diagram",
+          "text": "Both Python assignments are marked with red check marks."
+        },
+        {
+          "kind": "text",
+          "text": "Java"
+        },
+        {
+          "kind": "code",
+          "text": "int x = 10;\r\nx = \"Hello\";",
+          "native_span": {
+            "native_text_sha256": "6f14cf7b9eb25d7fbf3d651890f093546e5d2c56d30cf5dcf82703921251092e",
+            "char_start": 524,
+            "char_end": 549
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The Java declaration int x = 10 is marked with a check; the subsequent assignment x = \"Hello\" is marked with a red cross."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 9,
+      "element_id": "p9-item81-0",
+      "id": "assistant-visual-dcde3a3fd17de50810fa",
+      "asset_sha256": "33971c0df77a9e35e22b797769b3bce6f94107dd0d8d3df8be9997fa20b9282f",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 664,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy connector: Person is above and connected to HouseWorker. A callout pointing to HouseWorker lists getName, cookDinner and cleanKitchen."
+        }
+      ]
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 5,
+      "element_id": "p5-item49-0",
+      "id": "assistant-visual-cc55227c58c2c6c564dd",
+      "asset_sha256": "3813bbed4ee8ac56345b1f58ee9e9f1b4147dae6ae2ceab4b1658c7942240e51",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 690,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "While-loop flow: Statement before the loop → decision \"Is the condition true?\". YES → Body of the loop → return to the same condition decision. NO follows the branch leaving the loop on the left."
+        }
+      ]
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 18,
+      "element_id": "p18-item151-0",
+      "id": "assistant-visual-905941187cf4906e2feb",
+      "asset_sha256": "38b276fa3822d5a419839adfe9163d9f6ec9693bbcc12a5f0d2f7eadbd751ef8",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 694,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public void aMethod {\n    new SuperType {\n        // ... class body\n\n    };\n}"
+        },
+        {
+          "kind": "diagram",
+          "text": "The anonymous new SuperType body is shaded and nested inside the shown aMethod body. The source image does not show parentheses after aMethod or SuperType."
+        }
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 20,
+      "element_id": "p20-item204-0",
+      "id": "assistant-visual-9dd76da56b3ea80c0dae",
+      "asset_sha256": "404764311cef38f53edcc6f794c521a89f27607455037fb56890f50321266a80",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 744,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "System.out.println(a>0 || value>a/0);",
+          "native_span": {
+            "native_text_sha256": "d9fbbbdaef9c2dfad3e5a4c9fc7c30a6478f8db3e4583701a48811ca850a1bdc",
+            "char_start": 312,
+            "char_end": 349
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The first condition a>0 is labelled true. The displayed result is true. Callout: \"Skip the second part as the result is always TRUE\"."
+        },
+        {
+          "kind": "code",
+          "text": "System.out.println(a>10 || value>a/0);",
+          "native_span": {
+            "native_text_sha256": "d9fbbbdaef9c2dfad3e5a4c9fc7c30a6478f8db3e4583701a48811ca850a1bdc",
+            "char_start": 483,
+            "char_end": 521
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The first condition a>10 is labelled false. Callout: \"Must evaluate the second part -> generate an error\"."
+        }
+      ]
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 7,
+      "element_id": "p7-item64-0",
+      "id": "assistant-visual-af269054206975b3d771",
+      "asset_sha256": "44848d094d5a98a3c96e24dfa9d2d5a53c488f5ba0d7bd0c77c0737d0e03d733",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 765,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "int[4] courseMarks;",
+          "native_span": {
+            "native_text_sha256": "25493e0b8188054bc217c09e211aaa7796d9a6b824222fd1aefb6b5bdf321aab",
+            "char_start": 901,
+            "char_end": 920
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The declaration int[4] courseMarks; is marked with a red cross."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 8,
+      "element_id": "p8-item88-0",
+      "id": "assistant-visual-4a3af3a0290ac72b9a79",
+      "asset_sha256": "459723b4ab5b9e6ea5450e666694fefea8ee4266b7d910bbc64f6a436dfd9caf",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 773,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "List before: [One, Fred, Two, Two, Three]. An arrow leads to list after: [One, Fred, Two, Two]. The displayed operation result is true. The final Three entry is absent from the after-list."
+        }
+      ]
+    },
+    {
+      "source": "TemplateMethodDesignPattern.pdf",
+      "source_sha256": "b51ac1dc35692fedc5383669bc38975a8da0828bf4770e8612792f7b0a8c4e41",
+      "page": 5,
+      "element_id": "p5-item26-0",
+      "id": "assistant-visual-cdd090eeaebfb486bee9",
+      "asset_sha256": "45f5a65082cbe9c2b6158cb4f05a8bbe021d6d1686b89972dd3e8beab9c6c51f",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 774,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Generalization: Sub → Super, with the hollow triangle arrowhead at Super. Super lists action() and hook(); Sub has empty attribute/operation compartments in this figure."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 57,
+      "element_id": "p57-item594-0",
+      "id": "assistant-visual-20226b874cc8fb201b51",
+      "asset_sha256": "473baaa2994f6d8516a00e3650bd28bc7631408c90f294bee39df611b554518d",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 781,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Generalization arrow: Student → Person. A callout labels Person as \"Wider type\"."
+        }
+      ]
+    },
+    {
+      "source": "06Abstract.pdf",
+      "source_sha256": "6e7e0bbe315bbd9d930733cae0025f82befc0295c8c07f671c52595c65429831",
+      "page": 6,
+      "element_id": "p6-item72-0",
+      "id": "assistant-visual-8fd65787d334f271f5eb",
+      "asset_sha256": "4755c894405a2627b3904697f73e9b5ed99a97285fca6608525589b39b74ec58",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 782,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Generalization hierarchy: Triangle → Shape, Square → Shape, Circle → Shape. All three branches meet the upward arrowhead at Shape."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 58,
+      "element_id": "p58-item624-0",
+      "id": "assistant-visual-f481d0a8b270caba3831",
+      "asset_sha256": "48b9a6dbf06b7f54efaa8fd5619f8dea1874c372876a615fdc2648984dafbc90",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 790,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Field-hiding illustration. Derived2 d points to two displayed x fields, upper x=10 and lower x=20; a \"Hiding\" callout points to the upper x=10 field. Base2 b points to another pair, upper x=10 and lower x=20; its \"Hiding\" callout points to the lower x=20 field."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 22,
+      "element_id": "p22-item243-0",
+      "id": "assistant-visual-2df6c4ccd2de483e4924",
+      "asset_sha256": "4de809869200f71fa793762cf3ee105b5ab8435b6de0f14e77f7ab52bccb814a",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 821,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy: Student and Employee have upward generalization connections to Person. A black oval encloses Person and Student while Employee is outside. The red reference label p1 is beside Student inside the oval."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 14,
+      "element_id": "p14-item178-0",
+      "id": "assistant-visual-18587cf956a58f4bb932",
+      "asset_sha256": "563f8e5b3c581f12447181829f7a7795836f991e56fba0a89f2d1a8d989f8bd5",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 880,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Object state table: object m:MyMessage; field x = 0; field y = null. Each field occupies its own row."
+        }
+      ]
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 37,
+      "element_id": "p37-item337-0",
+      "id": "assistant-visual-d1f631cfc1eb522ee698",
+      "asset_sha256": "5f3418e5e54b261246daeeeb30b3df6ff97b037f21809f4f686e12d3eec287b3",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 929,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "An outlined empty reference box labelled a1. No value or outgoing arrow is shown inside this cropped figure."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 11,
+      "element_id": "p11-item109-0",
+      "id": "assistant-visual-8ae32a3ebe8c4a06edd9",
+      "asset_sha256": "674944410f79308a76798f3646b7e067a246a4a53e51d5b7d7cf2d199909cc49",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 986,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy connector: Person is above and connected to kFCChef (the class label starts with lowercase k in the image)."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 12,
+      "element_id": "p12-item122-0",
+      "id": "assistant-visual-48d5f3b295a7897fc3b1",
+      "asset_sha256": "6842a353c9895b87101f128bf6c707770f774aad33aceb15ef272a2500c1fd91",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 992,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy connector: Person is above and connected to TakeAwayChef."
+        }
+      ]
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 24,
+      "element_id": "p24-item254-0",
+      "id": "assistant-visual-85f540e89c16991e7fcf",
+      "asset_sha256": "79d191ef5e039e26d800a48cd513bd00e1ff769a2cb322646f99d6a5ec98e3de",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1106,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "A rectangular array grid is annotated \"7 columns:\". The callout points to the right edge of the seven-column grid."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 3,
+      "element_id": "p3-item25-0",
+      "id": "assistant-visual-34abef31910d6b022fe7",
+      "asset_sha256": "7a42dd313a29de1457c4ecb186cb1ead00b98bb1e20db31822d40ac67adca79b",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1107,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "ArrayList capacity versus size: the occupied slots contain \"Cat\", \"Hat\", \"Bat\". The size arrow spans these three occupied slots. The capacity arrow spans the entire backing storage, including further empty slots indicated by brackets and an ellipsis. The figure does not give an explicit numeric capacity."
+        }
+      ]
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 3,
+      "element_id": "p3-item30-0",
+      "id": "assistant-visual-d3da2b94bb9d0130bf19",
+      "asset_sha256": "80a60e46ec1514d0a7a4d9196beeb6a01b7f2f7a9d26b32e76993d5b5d28609c",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1140,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Nested relationship sets: Composition is inside Aggregation, and Aggregation is inside Association. The three labels appear in nested ovals."
+        }
+      ]
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 37,
+      "element_id": "p37-item339-0",
+      "id": "assistant-visual-48abe76bf35f16785872",
+      "asset_sha256": "887498f188ab8a703a854d58f738c4c25d835e183ee01279413813bd229a6922",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1191,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "An outlined empty reference box labelled a2. No value or outgoing arrow is shown inside this cropped figure."
+        }
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 29,
+      "element_id": "p29-item272-0",
+      "id": "assistant-visual-a8333e839892cab59705",
+      "asset_sha256": "919228de044bd03a14adcf13927e311b349d30ce7de0b7c6da1d88fde9ee58b0",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1249,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "if condition:\r\n statement1\r\n ...\r\nelse:\r\n statement2\r\n ...",
+          "native_span": {
+            "native_text_sha256": "8d6738b3e6bb38b0f8b87ab8258ddc8e460635d92e8751941df5813687b22560",
+            "char_start": 206,
+            "char_end": 264
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "A callout labels this indented if/else syntax as Python."
+        }
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 28,
+      "element_id": "p28-item266-0",
+      "id": "assistant-visual-592b63fa0c4813f5b8c6",
+      "asset_sha256": "967c9de81d9559d960011a49e947e630ab7ab50bd35aabd0fdd94160e9d49e6e",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1266,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "if condition:\r\n statement1\r\n ...",
+          "native_span": {
+            "native_text_sha256": "69e804d93dd70ee5eceef84ad6814faa007b3c63a4068e9a9f5b11ccc0981761",
+            "char_start": 496,
+            "char_end": 528
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The indented colon-based snippet is labelled Python."
+        },
+        {
+          "kind": "code",
+          "text": "if (condition) {\r\n statement1;\r\n ...\r\n}",
+          "native_span": {
+            "native_text_sha256": "69e804d93dd70ee5eceef84ad6814faa007b3c63a4068e9a9f5b11ccc0981761",
+            "char_start": 530,
+            "char_end": 569
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The brace-delimited snippet is labelled Java."
+        }
+      ]
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 5,
+      "element_id": "p5-item36-0",
+      "id": "assistant-visual-97cbd342241474a54c69",
+      "asset_sha256": "9b702d7b5a09bc56f3a26040bd864f8e5bc075d42b0400d24de1a251f8f47845",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1291,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Timer object —[Action event]→ AnimationViewer object. AnimationViewer object —[Move message; Paint message]→ Shape objects. Shape objects —[Drawing/painting message]→ Graphics object."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 49,
+      "element_id": "p49-item486-0",
+      "id": "assistant-visual-5983c06ff095632e794a",
+      "asset_sha256": "ab1463fab5b32efa51e6e1abb494289c3d3e6306914b6350feee743728bad046",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1377,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "class Base2 {\r\n public int x = 10;\r\n}",
+          "native_span": {
+            "native_text_sha256": "17d0ed2b285d0750c4dc8916d37652fb5ce7ff9d28d1f7474affc0ec304524ab",
+            "char_start": 390,
+            "char_end": 427
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "A red oval highlights the declaration int x in Base2."
+        }
+      ]
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 19,
+      "element_id": "p19-item170-0",
+      "id": "assistant-visual-49e1f6f760667f922aff",
+      "asset_sha256": "afdb73b5ddcb7ad44661582498280b957bb6f3cf0114a4e707a8094a60e7899c",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1410,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "A vertical connector joins HelloWorld (upper box) and EnglishGreeting (lower box). No arrowhead is drawn in this cropped figure."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 49,
+      "element_id": "p49-item487-0",
+      "id": "assistant-visual-258e34a96c0da1ca6a2e",
+      "asset_sha256": "b778f6e7d590843a5a6e9326fb0ac58be0cb52f7e8c882a4d0936dbfa726ae95",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1454,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public class Derived2 extends Base2 {\r\n public int x = 20;\r\n}",
+          "native_span": {
+            "native_text_sha256": "17d0ed2b285d0750c4dc8916d37652fb5ce7ff9d28d1f7474affc0ec304524ab",
+            "char_start": 429,
+            "char_end": 490
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "A red oval highlights the declaration int x = 20 in Derived2."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 55,
+      "element_id": "p55-item565-0",
+      "id": "assistant-visual-7de870c74acfdabbd9a6",
+      "asset_sha256": "b83213824e0ac171320ab8136e5d4600964d0451298bf929bd3e54eb3078b18b",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1457,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "d1 = i;"
+        },
+        {
+          "kind": "diagram",
+          "text": "This expression is labelled \"Assignment conversion\" with the displayed result d1 = 10.0."
+        },
+        {
+          "kind": "code",
+          "text": "d2 = (double) i;",
+          "native_span": {
+            "native_text_sha256": "c01b9d3f2fcff3dca91b2ee610fddad35c6a3584bf5a3aaa700b6cf73f57555c",
+            "char_start": 548,
+            "char_end": 564
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "This expression is labelled \"Casting conversion (optional)\" with the displayed result d2 = 10.0."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 15,
+      "element_id": "p15-item194-0",
+      "id": "assistant-visual-8af50e8184e4983efff1",
+      "asset_sha256": "c03fed94c01b871b477ba7cd5f93dca59254b39ab25bc6220c251e3310477304",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1509,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public void move(int deltaX, int deltaY) {\r\n ...\r\n}",
+          "native_span": {
+            "native_text_sha256": "bdd554993d970de6e1959dccc426a29a459be37cca8877b76564176f07beb7fe",
+            "char_start": 674,
+            "char_end": 725
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "Method-signature annotations: Access Level → public; Return Type → void; Arguments → int deltaX, int deltaY."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 17,
+      "element_id": "p17-item214-0",
+      "id": "assistant-visual-2249b1febd54b5998442",
+      "asset_sha256": "c053465fd5ab200f28f3bd6217be28808f55ced427778e68f73ba04b6798c3a7",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1513,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "b.move(50, 100);",
+          "native_span": {
+            "native_text_sha256": "5f938b761953bbb84ed3b7e510e0fedbd45264457e6c9648d00a52375eab1c5f",
+            "char_start": 432,
+            "char_end": 448
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "Call annotations: receiver → b; message → move; arguments → 50, 100."
+        }
+      ]
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 60,
+      "element_id": "p60-item542-0",
+      "id": "assistant-visual-e32a571b00e7185f1004",
+      "asset_sha256": "c0956df38589e1508fa759c932a6245fcafe0a21d8c9dd4f7d187ce2a2ebb19d",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1514,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "m1(1.5f);",
+          "native_span": {
+            "native_text_sha256": "9e976e4fd49fc72c26c0da1ea3120c11e3543df09226aa2fbe05dec8558e7b18",
+            "char_start": 475,
+            "char_end": 484
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "A callout pointing to m1(1.5f); asks \"What is the output?\". No answer is displayed in this figure."
+        }
+      ]
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 15,
+      "element_id": "p15-item99-0",
+      "id": "assistant-visual-bd06c81976f45157b5dc",
+      "asset_sha256": "c986c30cd5c5d7edcc1e347ca7a29bdd6d8c920221137992a4da8f2ffc8ff7a1",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1564,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Shape class is labelled \"Abstract superclass for all shapes\". RectangleShape class —[inherits]→ Shape class. AnimationViewer class is described as storing a collection of shape objects and displaying the animation; an arrow labelled uses points from AnimationViewer to the JDK libraries group. The JDK group lists Timer class, ArrayList class, JPanel class, JFrame class and Graphics class. A uses arrow from Shape points specifically to Graphics class."
+        }
+      ]
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 45,
+      "element_id": "p45-item414-0",
+      "id": "assistant-visual-fd52495d777f910cc944",
+      "asset_sha256": "cff8d6a533f249b24ab159f81535cc63862381aeb180c0b542c35910b1d21d34",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1600,
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "Name=bubble, weight=4.60, type=Animal",
+          "native_span": {
+            "native_text_sha256": "abef488c73c547cf324b2da7e8e0c3094563a15ca82e97b4a3279ade7edb7351",
+            "char_start": 434,
+            "char_end": 471
+          }
+        },
+        {
+          "kind": "text",
+          "text": "The lower edge of this crop also overlaps the existing slide text \"which represents a dog.\"; it is not part of the displayed Animal output."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 38,
+      "element_id": "p38-item390-0",
+      "id": "assistant-visual-eea209fb44fe5e402c71",
+      "asset_sha256": "d6b060371e2f4e50daeaad3d4eaeda0560ded7d9d9102939b72de1f1b3f8e1a6",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1637,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Java class-file icon labelled Class1."
+        }
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 21,
+      "element_id": "p21-item209-0",
+      "id": "assistant-visual-6751087b09027b467def",
+      "asset_sha256": "da76267bb219e9b205d79e2fda5b217b1c5cf8377ceb05db4d215c027d4068ca",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1670,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "if (a = b) {\r\n doSomething();\r\n}",
+          "native_span": {
+            "native_text_sha256": "c53b0bc45e62d5c56a023b3d091001879a7436b6761fee98d4c0484d7f9a48fa",
+            "char_start": 64,
+            "char_end": 96
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The condition a = b is marked with a red cross. A red arrow points to it from the annotation \"Tries to do assignment\"."
+        },
+        {
+          "kind": "code",
+          "text": "if (a == b) {",
+          "native_span": {
+            "native_text_sha256": "c53b0bc45e62d5c56a023b3d091001879a7436b6761fee98d4c0484d7f9a48fa",
+            "char_start": 284,
+            "char_end": 297
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The condition a == b is marked with a green check. The second snippet is cropped after its opening brace in this figure."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 25,
+      "element_id": "p25-item269-0",
+      "id": "assistant-visual-b0a0ea35439ebaac1328",
+      "asset_sha256": "dea0794e41ce2e2e2711170f4ac3d3f7a51e481a4040f767a42ccd415691d921",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1693,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Exception hierarchy: Throwable branches to Exception and Error. Exception branches to IOException and RuntimeException. IOException branches to FileNotFoundException. RuntimeException branches to ArithmeticException, NullPointerException and an ellipsis for other subclasses. Error has an ellipsis below it. A callout pointing to Exception reads \"Mistake arise in the course of program execution\"."
+        }
+      ]
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 6,
+      "element_id": "p6-item56-0",
+      "id": "assistant-visual-cba733d3f5100ab7af47",
+      "asset_sha256": "e12cd50d50bdf8d499ffb675c6c96a1d9ae86ad5f6f1d9df6b6421ff498cb47a",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1710,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "OuterClassInstance label points to a large shaded oval; InnerClassInstance label points to a smaller black circle inside that oval. Three further outer-instance ovals are shown, each containing its own black inner-instance circle. The containment distinguishes each outer instance from its associated inner instance."
+        }
+      ]
+    },
+    {
+      "source": "OOD_SOLID_Principles.pdf",
+      "source_sha256": "4a422cf6032967c5b036789d191bb0118695d6fd802ce2ed1e8ec3c8a8d27c0d",
+      "page": 10,
+      "element_id": "p10-item49-0",
+      "id": "assistant-visual-89749d1d48728912457a",
+      "asset_sha256": "e9925ba28a93991cf4ade42efd8bacfa895587d1835b7ac59d736be3b4182202",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1762,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Example 1: Cow → LandAnimal, with a hollow generalization triangle at LandAnimal. Example 2: Car → Vehicle, with a hollow generalization triangle at Vehicle."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 19,
+      "element_id": "p19-item130-0",
+      "id": "assistant-visual-e97ceaaa9287d9d84e6f",
+      "asset_sha256": "eae72d3aed9a01133b1e3421a73076efe61861718ab08a1969168d0a4c633f3a",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1769,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Composition diagram: Polygon — LineSegment, with a filled diamond at the Polygon end. Multiplicity at Polygon is 1; multiplicity at LineSegment is 1..*. Thus the shown association connects one Polygon to one or more LineSegments."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 8,
+      "element_id": "p8-item80-0",
+      "id": "assistant-visual-3b18687fa9a184562dd6",
+      "asset_sha256": "f4c4fabba5eb996d25d20e1041cb85284da50c433327e4cdf5bd60ede07bafb8",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1824,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "List before: [One, Fred, Two, Three]. An arrow leads to list after: [Fred, Two, Three]. The first One entry is removed and the remaining entries retain their order."
+        }
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 29,
+      "element_id": "p29-item273-0",
+      "id": "assistant-visual-d5a1d2094d71fb1f20d6",
+      "asset_sha256": "f83c42313d63e51854f5ff889eec79395d4a231ad7172adb122063839e6d9cd5",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1849,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "if (condition) {\r\n statement1;\r\n ...\r\n} else {\r\n statement2;\r\n ...\r\n}",
+          "native_span": {
+            "native_text_sha256": "8d6738b3e6bb38b0f8b87ab8258ddc8e460635d92e8751941df5813687b22560",
+            "char_start": 266,
+            "char_end": 335
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "Callout: \"several statements in the body, must enclose the statements in braces {}, i.e. to form a block\"."
+        }
+      ]
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 9,
+      "element_id": "p9-item86-0",
+      "id": "assistant-visual-1a0c81abbd2df555cb68",
+      "asset_sha256": "fa864963b756679bf8999e2039459aa57a5ecdd52765aae57ba26a47576ad1ca",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1862,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Generalization hierarchy: CoffeeCup → Cup; CoffeeMug → CoffeeCup; EspressoCup → CoffeeCup. Each hollow triangle points toward the superclass."
+        }
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 21,
+      "element_id": "p21-item207-0",
+      "id": "assistant-visual-629b0c50e6ed62831d7f",
+      "asset_sha256": "fb75447d4958aefa11982fbd07e0672d04c387a9d1ca3be98462a16661565ee9",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1867,
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "if (10 < b < 20) {\r\n doSomething();\r\n}",
+          "native_span": {
+            "native_text_sha256": "c53b0bc45e62d5c56a023b3d091001879a7436b6761fee98d4c0484d7f9a48fa",
+            "char_start": 153,
+            "char_end": 191
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The chained comparison 10 < b < 20 is marked with a red cross and annotated \"Not valid in Java\"."
+        },
+        {
+          "kind": "code",
+          "text": "if (10 < b && b < 20) {",
+          "native_span": {
+            "native_text_sha256": "c53b0bc45e62d5c56a023b3d091001879a7436b6761fee98d4c0484d7f9a48fa",
+            "char_start": 39,
+            "char_end": 62
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "The condition 10 < b && b < 20 is marked with a green check. The second snippet is cropped after its opening brace in this figure."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 38,
+      "element_id": "p38-item389-0",
+      "id": "assistant-visual-f05346188eefd0621584",
+      "asset_sha256": "ffae9f1762daaff918a55f68713e5d20f8c73282815c845390f92e3e2ea399b9",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_pixels_20261124",
+      "inspection_index": 1894,
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "A folder icon labelled p1 overlaps a Java class-file icon labelled Protection."
+        }
+      ]
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 3,
+      "element_id": "p3-item21-0",
+      "asset_sha256": "3c8c1ea895947ecc328169d0e374b3edcd82308b26b8fd22211c95cdae3433c4",
+      "verified_against_image": true,
+      "inspection_index": 714,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original transport scene is material for the entity-modelling exercise, so visible entity types are preserved rather than excluded.",
+      "id": "assistant-visual-b1cc2a657a0ee7f035a7",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Transport-management game scene: cars, a bus, a van, a tram and a train; people waiting at a stop; a motorcycle rider, a scooter rider and a cyclist; a pedestrian walking a dog; roads, rails, a stop shelter, trees, buildings and fire hydrants. These are pictured entities for the adjacent object-oriented modelling task; no class hierarchy or association multiplicity is drawn."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 5,
+      "element_id": "p5-native-image2",
+      "asset_sha256": "83d11cb623bf9c612729e46a8853952481e6e9d1fe89b526d3107558c6e0f7f4",
+      "verified_against_image": true,
+      "inspection_index": 1159,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Aircraft modelling example contains three complementary spatial views rather than extractable prose.",
+      "id": "assistant-visual-0ce10daef9a44e1215b7",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Aircraft model shown as three orthographic drawings of the same aircraft: top view at left, front view at upper right, and side view at lower right. The views expose different aspects of the wings, fuselage, tail and landing gear; no numerical dimensions are printed."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 6,
+      "element_id": "p6-item29-0",
+      "asset_sha256": "ef6fa7f75a07f014f2911d889d8a9f0d081d8628d8c4c593dbb7cb3e41c084a2",
+      "verified_against_image": true,
+      "inspection_index": 1799,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "House collage supplies concrete forms of model representation not present in the nearby general modelling principles.",
+      "id": "assistant-visual-058307d8716bc6356f23",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "House-modelling collage juxtaposes a house image, an architectural line drawing of its facade, and a three-dimensional scale model. The three representations show different views or levels of detail of built structures."
+        }
+      ]
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 6,
+      "element_id": "p6-item40-0",
+      "asset_sha256": "e938519befef1d1c0560a634b5405d475dc8822ec367c7b2a6bac716348f9841",
+      "verified_against_image": true,
+      "inspection_index": 1759,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Software-system dependency illustration contains relationships shown only graphically.",
+      "id": "assistant-visual-f6b3a477a0cdeb8ab511",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Exploded software-system illustration: a user-interface panel at the front is connected through several successive internal panels to a rear panel. Numerous grey connectors run between components in different panels; several crossing connections are highlighted in red. The source page labels the example Software System and states that undesirable dependencies cause systems to fail. No readable component names or formal arrow-type legend are supplied in this image."
+        }
+      ]
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 25,
+      "element_id": "p25-item273-0",
+      "asset_sha256": "fecc0b41e2605f786ce2340421130f3966144944b22cf473aad5bde70cdbeefe",
+      "verified_against_image": true,
+      "inspection_index": 1888,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Two-dimensional array reference topology is additional diagram information beyond the 5-by-7 size literal.",
+      "id": "assistant-visual-c63235428aa842c060eb",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "For int[][] x = new int[5][7], the diagram shows x pointing to a five-element array of row references. Each of the five reference cells points to a separate row array containing seven cells. The five row arrays are drawn separately, rather than as one flat thirty-five-element array."
+        }
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 6,
+      "element_id": "p6-item57-0",
+      "asset_sha256": "2e431e28b8f6ad69705186bcca4cbd091563e51ecba68db1d881c6cc7a846725",
+      "verified_against_image": true,
+      "inspection_index": 626,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The output numeral is a separate image absent from the parsed text elements.",
+      "id": "assistant-visual-39bdcc3ea3449bbe81ca",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "1"
+        }
+      ]
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 19,
+      "element_id": "p19-item183-0",
+      "asset_sha256": "f41c628019c5580aa8685b3f0252bcfeb136224cfc1f9f83c5f08c349cd8acb5",
+      "verified_against_image": true,
+      "inspection_index": 1819,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The displayed output prefix belongs to the while/continue example; its ellipsis is preserved and not expanded by inference.",
+      "id": "assistant-visual-7fe8914f2143d854ba84",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "0 1  ..."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 4,
+      "element_id": "p4-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-f839d35f348673cb3b17",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks numberOfStudents as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 4,
+      "element_id": "p4-native-image3",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-da1942c7733527bf374e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks customerEmail as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 5,
+      "element_id": "p5-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-e5a5c813e8b8d602fdb3",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks accountSet rather than accountList for the Set<Account> variable as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 6,
+      "element_id": "p6-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-999af12f0444610185b6",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks userAddress as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 6,
+      "element_id": "p6-native-image5",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-e7964b91ca4ad6565ede",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks shippingAddress as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 7,
+      "element_id": "p7-native-image3",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-6a69a22ae627625c02a3",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks accountBalance for money in an account as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 7,
+      "element_id": "p7-native-image5",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-fa377fdb9d2b236a76f4",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks BalanceCalculator balanceCalculator for the helper class as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 8,
+      "element_id": "p8-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-bb7a3ad83eccd4196222",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks generatedYearsOfExperience rather than genYrsExp as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 9,
+      "element_id": "p9-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-f196da396d8af7dbcd54",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks retryLimit rather than x as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 10,
+      "element_id": "p10-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-97d07a7f6bb6b5b36473",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks userName rather than strUserName as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 10,
+      "element_id": "p10-native-image4",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Green-check meaning is linked to its exact adjacent naming example after viewing the entire page; it is not treated as decoration.",
+      "id": "assistant-visual-1d3d355321f875f72b8d",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The green check marks count rather than iCount as the preferred naming example on this slide."
+        }
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 5,
+      "element_id": "p5-item31-0",
+      "asset_sha256": "41c7ef38d80f9adbe461aa87b4491527b240b92077b13d33863a88c270fc1c89",
+      "verified_against_image": true,
+      "inspection_index": 755,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The red-cross annotation conveys a naming judgement, not a Java syntax error; retained with its adjacent example.",
+      "id": "assistant-visual-8bb9a65e7764b35da1a1",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "The red cross marks accountList as a misleading name for the Set<Account> variable, with the annotation Not a List! The alternative accountSet is marked by a green check."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 11,
+      "element_id": "p11-item148-0",
+      "asset_sha256": "1124ea8b9a30df0422eb2c573b067d82e4aeaa74a23ca3276606ba38f28969a1",
+      "verified_against_image": true,
+      "inspection_index": 459,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The car photograph supplies the open/closed bonnet state in the class-instance example; the identifier comes from the adjacent source-page caption or constructor, not vehicle recognition.",
+      "id": "assistant-visual-d24a15bd93551a36bb44",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Car-instance illustration: the Ford Mustang example is pictured with its bonnet open. The photo is associated with that instance in the source page."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-item54-0",
+      "asset_sha256": "229c8c61f066b89968cdb32a00bb3f8c1888e930e968c09740e1272ef6b236ac",
+      "verified_against_image": true,
+      "inspection_index": 567,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The car photograph supplies the open/closed bonnet state in the class-instance example; the identifier comes from the adjacent source-page caption or constructor, not vehicle recognition.",
+      "id": "assistant-visual-7fa62c81a4c5e73e3c7e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Car-instance illustration: the Ford Mustang example is pictured with its bonnet open. The photo is associated with that instance in the source page."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 11,
+      "element_id": "p11-item146-0",
+      "asset_sha256": "24fe2d2508e967701908bac10f6be74cf8d2302e98479ef108fe6ee87f61b9bc",
+      "verified_against_image": true,
+      "inspection_index": 581,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The car photograph supplies the open/closed bonnet state in the class-instance example; the identifier comes from the adjacent source-page caption or constructor, not vehicle recognition.",
+      "id": "assistant-visual-5ff3fa5983c2e499715f",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Car-instance illustration: the Nissan Leaf example is pictured with its bonnet closed. The photo is associated with that instance in the source page."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-item53-0",
+      "asset_sha256": "5af08fa1b3e81f7e3acb14686303d202d909226bf8a0394fa49764b0b5f2d10b",
+      "verified_against_image": true,
+      "inspection_index": 908,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The car photograph supplies the open/closed bonnet state in the class-instance example; the identifier comes from the adjacent source-page caption or constructor, not vehicle recognition.",
+      "id": "assistant-visual-5907510cd6a5d303368a",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Car-instance illustration: the Bentley Hunaudieres example is pictured with its bonnet closed. The photo is associated with that instance in the source page."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 11,
+      "element_id": "p11-item147-0",
+      "asset_sha256": "7db96c311da3b98fa5aa50806f88b568e54938cb1aeb4672091bb632010cf06a",
+      "verified_against_image": true,
+      "inspection_index": 1124,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The car photograph supplies the open/closed bonnet state in the class-instance example; the identifier comes from the adjacent source-page caption or constructor, not vehicle recognition.",
+      "id": "assistant-visual-65d8762b5ab843cb5938",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Car-instance illustration: the Bentley Hunaudieres example is pictured with its bonnet closed. The photo is associated with that instance in the source page."
+        }
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-item52-0",
+      "asset_sha256": "e167ec4db9528457ab4dc6ae2b9d105ab9c027dbbd2c85823ae6fac1ab15009c",
+      "verified_against_image": true,
+      "inspection_index": 1711,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The car photograph supplies the open/closed bonnet state in the class-instance example; the identifier comes from the adjacent source-page caption or constructor, not vehicle recognition.",
+      "id": "assistant-visual-06b62f58ea0a4830f0b8",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Car-instance illustration: the Nissan Leaf example is pictured with its bonnet closed. The photo is associated with that instance in the source page."
+        }
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 21,
+      "element_id": "p21-item225-0",
+      "asset_sha256": "ac9c3e46fb8af759a97ee5c179fc24613b470395250dbdac4a48544739d73f6b",
+      "inspection_index": 1388,
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_and_full_page_pixels_plus_native_text_20261124",
+      "id": "assistant-visual-e8dec956064664d43485",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Hierarchy: Student and Employee are subclasses of Person. TertiaryStudent and CollegeStudent are subclasses of Student. A shaded oval labelled p is drawn over the Person area and overlaps the Student box; the accompanying native text explicitly states that p is an instance of Person and is NOT an instance of Student or Employee. The oval overlap is retained as a graphical detail, not treated as a contrary type-membership assertion."
+        }
+      ],
+      "reason": "The cropped left child label was resolved by the complete original page and its native text, which both explicitly say TertiaryStudent. Do not infer membership from the imprecisely overlapping oval.",
+      "source_caveats": [
+        "The source oval labelled p overlaps Student despite native text explicitly rejecting p instanceof Student. Preserve both source details; do not infer membership from the oval geometry."
+      ]
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 6,
+      "element_id": "p6-item71-0",
+      "asset_sha256": "ee3cdd976c6a581ddee376c4f0bc7fe7565dcd378786abeb0620dd4e8d832a70",
+      "inspection_index": 1788,
+      "verified_against_image": true,
+      "verification_method": "assistant_read_original_asset_and_full_page_pixels_plus_native_text_20261124",
+      "id": "assistant-visual-7d59048d1f6a36b74948",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "7.16666",
+          "native_span": {
+            "native_text_sha256": "02eb78db889d60d97e623d0431a3d2960a0f51e502bd739741e5c77bc8473339",
+            "char_start": 417,
+            "char_end": 424
+          }
+        },
+        {
+          "kind": "diagram",
+          "text": "A red cross marks the displayed value 7.16666 as a rejected result for the adjacent mixed-type arithmetic example 3 / 2 * 3.0 + 8 / 3. The same row separately displays 5.0 as its result; the lower expression 2.0 * 4 / 5 + 6 / 4.0 is paired with 3.1."
+        }
+      ],
+      "reason": "The final digit partly covered by the red-cross drawing is confirmed by the exact native text 7.16666; retained as rejected output, not a correct answer."
+    }
+  ]
+}

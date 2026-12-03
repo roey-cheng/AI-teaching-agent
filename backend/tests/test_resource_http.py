@@ -285,7 +285,7 @@ class ResourceHTTPTest(unittest.TestCase):
     def test_no_public_memory_writes(self):
         self.assertEqual(self.call("POST", MEMORY, json={}).status_code, 405)
 
-    def test_openapi_documents_twelve_business_operations_and_cookie_auth(self):
+    def test_openapi_documents_fourteen_business_operations_and_cookie_auth(self):
         spec = self.client.get("/openapi.json").json()
         self.assertEqual(
             sum(
@@ -293,7 +293,7 @@ class ResourceHTTPTest(unittest.TestCase):
                 for path, methods in spec["paths"].items()
                 if path.startswith("/api/v1/")
             ),
-            12,
+            14,
         )
         for path, method in (
             (BASE, "post"),
@@ -302,5 +302,7 @@ class ResourceHTTPTest(unittest.TestCase):
             (BASE + "/{session_id}/messages", "get"),
             (BASE + "/{session_id}/messages/{message_id}/reasoning", "get"),
             (MEMORY, "get"),
+            ("/api/v1/course-sources/file", "get"),
+            ("/api/v1/course-sources/view", "get"),
         ):
             self.assertTrue(spec["paths"][path][method]["security"])

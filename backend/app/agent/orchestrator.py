@@ -113,6 +113,7 @@ class ChatAttemptState:
         self.read_topic_keys = set()
         self.profile_read_count = 0
         self.model_call_count = 0
+        self.course_retrieval_count = 0
         self.protocol_messages = []
 
     async def load_profile_snapshot(self):
@@ -228,7 +229,8 @@ class TeachingChatMiddleware(ProfilePromptBudgetMiddleware):
         tools = [
             t
             for t in request.tools
-            if t.name in {"read_profile_topics", "save_profile_facts", "read_file"}
+            if t.name
+            in {"read_profile_topics", "save_profile_facts", "read_file", "retrieve_course_context"}
         ]
         # Reuse the exact budget check after memory injection, then account for tools.
         request = super().modify_request(request)
@@ -254,7 +256,13 @@ class TeachingChatMiddleware(ProfilePromptBudgetMiddleware):
             if not isinstance(message.additional_kwargs.get("reasoning_content"), str):
                 raise TypeError("Provider did not return required reasoning_content")
             if message.invalid_tool_calls or any(
-                c["name"] not in {"save_profile_facts", "read_profile_topics", "read_file"}
+                c["name"]
+                not in {
+                    "save_profile_facts",
+                    "read_profile_topics",
+                    "read_file",
+                    "retrieve_course_context",
+                }
                 for c in message.tool_calls
             ):
                 raise AgentToolUseNotAllowedError()
@@ -263,8 +271,12 @@ class TeachingChatMiddleware(ProfilePromptBudgetMiddleware):
                 raise ValueError("Incomplete model response")
             if attempt_state.model_call_count == 4 and message.tool_calls:
                 raise AgentToolUseNotAllowedError()
-            # Sequential tools avoid save/read races and bound cost per model step.
-            if len(message.tool_calls) > 1:
+            # A skill read and course retrieval are independent and read-only.
+            # Keep profile writes/reads sequential and reject all other batches.
+            readonly_course_pair = len(message.tool_calls) == 2 and {
+                call["name"] for call in message.tool_calls
+            } == {"read_file", "retrieve_course_context"}
+            if len(message.tool_calls) > 1 and not readonly_course_pair:
                 raise ValueError("Parallel memory tools are not enabled")
             attempt_state.protocol_messages.append(message)
             writer(
@@ -281,8 +293,18 @@ class TeachingChatMiddleware(ProfilePromptBudgetMiddleware):
             "save_profile_facts",
             "read_profile_topics",
             "read_file",
+            "retrieve_course_context",
         }:
             raise AgentToolUseNotAllowedError()
+        if request.tool_call["name"] == "retrieve_course_context":
+            attempt_state.course_retrieval_count += 1
+            if attempt_state.course_retrieval_count > 2:
+                result = ToolMessage(
+                    content='{"status":"limit_reached","passages":[],"instruction":"Use only already retrieved evidence or state evidence is insufficient."}',
+                    tool_call_id=request.tool_call["id"],
+                )
+                attempt_state.protocol_messages.append(result)
+                return result
         if request.tool_call["name"] == "read_file":
             from pathlib import PurePosixPath
 
@@ -294,6 +316,16 @@ class TeachingChatMiddleware(ProfilePromptBudgetMiddleware):
                 and ".." not in PurePosixPath(path).parts
             )
             limit, offset = args.get("limit", 200), args.get("offset", 0)
+            if path == TEACHING_SKILL_PATH and type(limit) is int and limit > 200:
+                # Framework read_file advertises 2000 lines by default. The
+                # bundled skill is short; clamp its read to our existing cap.
+                limit = 200
+                request = request.override(
+                    tool_call={
+                        **request.tool_call,
+                        "args": {**args, "limit": limit},
+                    }
+                )
             if (
                 not allowed
                 or type(limit) is not int

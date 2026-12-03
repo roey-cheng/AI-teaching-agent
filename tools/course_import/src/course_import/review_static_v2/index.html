@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>课件核对工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/workflow.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">课程资料 · 内容核对</span><h1>课件核对工作台</h1></div>
+    <div id="progress" class="progress" aria-live="polite">正在载入…</div>
+  </header>
+  <div id="service-warning" class="notice error" hidden></div>
+  <nav class="navigation" aria-label="页面与审核范围">
+    <label class="page-picker-label">当前页面<select id="page-picker" aria-label="选择课件页面"></select></label>
+    <button id="previous" type="button">上一页</button>
+    <button id="next" type="button">先跳过</button>
+    <details class="filter-panel"><summary>筛选 <span id="queue-count"></span></summary>
+      <div class="filter-options">
+        <label>查看<select id="review-filter"><option value="pending">待核对</option><option value="follow_up">已核对，待补处理</option><option value="all">全部页面</option></select></label>
+        <label><input type="checkbox" id="high" checked> 优先看问题较多的页面</label>
+        <label>问题类型<select id="category"><option value="">所有类型</option><option value="scan">扫描候选</option><option value="empty">缺少文字 / 空表格</option><option value="visibility">可见性问题</option><option value="layout">组合布局</option><option value="vision">图片内容</option><option value="excluded">隐藏页 / 备注</option><option value="decoration">重复装饰</option><option value="no_rule_flags">未触发检查规则</option></select></label>
+      </div>
+    </details>
+  </nav>
+  <main>
+    <div class="page-heading"><div><h2 id="page-title">选择一个页面</h2><p id="page-meta"></p></div><span id="page-status" class="badge"></span></div>
+    <div class="comparison">
+      <section class="source-panel" aria-label="课件原页预览">
+        <div class="panel-heading"><h3 id="source-heading">① 对照课件原页</h3><button id="zoom" type="button">放大原页</button></div>
+        <div id="preview" class="preview empty-state">正在载入课件…</div>
+        <p id="preview-note" class="caption"></p>
+      </section>
+      <section class="content-panel" aria-label="实际提取结果与内容核对">
+        <div class="panel-heading"><h3>② 检查实际提取结果</h3><label class="compact"><input type="checkbox" id="pending-only"> 只看未确认内容</label></div>
+        <p class="help">图片中看得见文字，不代表文字已经提取。请与左侧原页对照；下方选择会立即保存。</p>
+        <section class="text-summary" aria-label="已经提取出的文字">
+          <h4>已经提取出的文字 <span id="text-count"></span></h4><div id="extracted-text"></div>
+        </section>
+        <details id="page-issues" class="issues"><summary>本页需要留意的问题 <span id="issue-count"></span></summary><ul id="routing-reasons"></ul></details>
+        <details id="legacy-panel" class="legacy" hidden><summary>此前保存的整页处理意向</summary><div id="legacy-content"></div><button id="reset-legacy" type="button">撤销旧整页意向</button></details>
+        <p id="element-count" class="caption"></p>
+        <div id="elements"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="completion" aria-label="保存核对进度">
+    <div class="completion-copy"><strong id="completion-title">检查后保存进度</strong><p id="completion-help">核对完成与后续处理分开记录。这里不会执行 OCR、调用模型或发布资料。</p></div>
+    <div class="completion-controls">
+      <label class="compact"><input type="checkbox" id="auto-next" checked> 全部内容逐项确认后自动下一页</label>
+      <div class="completion-buttons"><button id="reopen" type="button" hidden>重新核对</button><button id="complete" type="button" class="primary" disabled>保存核对并下一页</button></div>
+      <details class="page-note"><summary>本页核对备注（完成本页时保存）</summary><textarea id="review-note" maxlength="500" placeholder="例如：表格文字未提取，需保留行列对应关系"></textarea></details>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

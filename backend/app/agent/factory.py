@@ -39,6 +39,7 @@ def compile_chat_graph(
     *,
     checkpointer: BaseCheckpointSaver,
     enable_chat_tools: bool = True,
+    course_retrieval=None,
 ) -> ChatGraph:
     """编译可复用的聊天图，不执行模型，也不绑定某次生成尝试的数据。
 
@@ -104,10 +105,18 @@ def compile_chat_graph(
         middleware[-1] = TeachingChatMiddleware(file_backend, policy)
     # 创建不是执行，不记录包含模型配置的工厂参数。真正执行时用 app.agent.tracing.agent_tracing。
     with tracing_context(enabled=False):
+        from app.rag.service import RAG_PROMPT
+
         chat_graph = create_deep_agent(
             model=model_client,
-            system_prompt=policy.system_prompt + (ORCHESTRATOR_PROMPT if enable_chat_tools else ""),
-            tools=memory_tools() if enable_chat_tools else [],
+            system_prompt=policy.system_prompt
+            + (ORCHESTRATOR_PROMPT if enable_chat_tools else "")
+            + (RAG_PROMPT if enable_chat_tools and course_retrieval is not None else ""),
+            tools=(
+                memory_tools() + ([course_retrieval.tool()] if course_retrieval is not None else [])
+            )
+            if enable_chat_tools
+            else [],
             subagents=[],
             skills=[SKILLS_ROOT] if enable_chat_tools else None,
             memory=[PROFILE_MEMORY_PATH],
@@ -142,12 +151,14 @@ class SessionChatGraphCache:
         max_cached_sessions: int = 128,
         idle_ttl_seconds: float = 1800,
         clock=monotonic,
+        course_retrieval=None,
     ):
         if not isinstance(checkpointer, BaseCheckpointSaver):
             raise TypeError("A runtime-owned persistent checkpointer is required")
         if max_cached_sessions <= 0 or idle_ttl_seconds <= 0:
             raise ValueError("Graph cache limits must be positive")
         self._checkpointer = checkpointer
+        self._course_retrieval = course_retrieval
         self._max_cached_sessions = max_cached_sessions
         self._idle_ttl_seconds = idle_ttl_seconds
         self._clock = clock
@@ -184,7 +195,14 @@ class SessionChatGraphCache:
                 del self._session_graphs[entry_key]
             cached = self._session_graphs.pop(key, None)
             if cached is None:
-                chat_graph = compile_chat_graph(settings, policy, checkpointer=self._checkpointer)
+                options = (
+                    {"course_retrieval": self._course_retrieval}
+                    if self._course_retrieval is not None
+                    else {}
+                )
+                chat_graph = compile_chat_graph(
+                    settings, policy, checkpointer=self._checkpointer, **options
+                )
                 self._settings = settings.model_copy(deep=True)
                 self._policy = policy
             else:

@@ -1,0 +1,2319 @@
+{
+  "schema_version": 1,
+  "scope": "Only independently QA-passed visual recovery groups; source and asset hashes are exact.",
+  "snapshot_id": "snapshot_af755058a4a72e4b61c520747f7d6fe1",
+  "charged_or_reserved_usd": 0.2892453,
+  "transcriptions": [
+    {
+      "id": "vision-recovery-b9a9a00c78fcd80c32a2",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 56,
+      "element_id": "p56-item573-0",
+      "asset_sha256": "d81e097cf693065261510b5188f19e81a05eb4be8d31312d397fcb7b26e89f24",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "5c878074af90cce7c110e65999ef69c12d9d7641616ef07f33a2bf29452ee029",
+      "qa_cache_key": "fbb77b6fbcadb2f4f9d58ddef414c18568782e1e7e1cf697a5a37516e1793818",
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "Point p = new Point(10, 10);\nInteger i = (Integer) p;"
+        }
+      ],
+      "reason": "Small code snippet image with a red X marking an invalid cast; no native element preserves this content."
+    },
+    {
+      "id": "vision-recovery-ee72725e4ad9ce1c7b47",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 22,
+      "element_id": "p22-item244-0",
+      "asset_sha256": "b994642c235edc182c0e6b30652e5385f570c36300b36411f68f0f669005ee5d",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "389681e42d530e30c646495301bf39a312694d2a575bf1ac550baaab958cb729",
+      "qa_cache_key": "d55caafb889c4caa8e3b5d8e63005640af500b1d8b740f32b1b2baf121b8b6ba",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Lower class hierarchy diagram (inside oval):\nPerson\n├── Student (labeled p1)\n│   ├── TertiaryStudent\n│   └── CollegeStudent\n└── Employee\nArrows point upward from Student to Person and from Employee to Person; TertiaryStudent and CollegeStudent point upward to Student."
+        }
+      ],
+      "reason": "Lower class hierarchy diagram with Person, Student (p1), Employee, TertiaryStudent, CollegeStudent and inheritance arrows; includes the visible p1 instance label."
+    },
+    {
+      "id": "vision-recovery-2ec31bb1969191e42d8c",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 22,
+      "element_id": "p22-item245-0",
+      "asset_sha256": "4d91f158d70be750e7c6bcf54849b3694d88ff8c55fe8dd4b723389f4bf07e58",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "389681e42d530e30c646495301bf39a312694d2a575bf1ac550baaab958cb729",
+      "qa_cache_key": "d55caafb889c4caa8e3b5d8e63005640af500b1d8b740f32b1b2baf121b8b6ba",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Upper class hierarchy diagram (inside oval):\nPerson\n├── Student (labeled s)\n│   ├── TertiaryStudent\n│   └── CollegeStudent\n└── Employee\nArrows point upward from Student to Person and from Employee to Person; TertiaryStudent and CollegeStudent point upward to Student."
+        }
+      ],
+      "reason": "Upper class hierarchy diagram with Person, Student (s), Employee, TertiaryStudent, CollegeStudent and inheritance arrows; not fully preserved by native text."
+    },
+    {
+      "id": "vision-recovery-a86b213b6ff608a1dc36",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 55,
+      "element_id": "p55-native-image3",
+      "asset_sha256": "c11b92c6dbbc3ff96587567688728ac13874f6031ae2840cdf736b6786040f94",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "92a1727de3f8c1c5abff0d958225bb55645641f6070499d84d16f5e488c26d7a",
+      "qa_cache_key": "920e4608c2ade3f8bc79c2e3d3299d0aab666448c53476bf3d0231c3fc7606bb",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Illegal conversion of a quart to a cup, with loss of data\n\nIllustration: a bottle pouring liquid into a cup, with spillage indicating loss of data."
+        }
+      ],
+      "reason": "Substantially overlapping duplicate renderings; canonical is the complete image. Caption and loss-of-data relationship are not in native prose."
+    },
+    {
+      "id": "vision-recovery-a4ec6956f96c6d782b92",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 29,
+      "element_id": "p29-native-image9",
+      "asset_sha256": "2e43e45e4f46bb5161e405865b826c2e93503b27d9c22234b56c13c03f31c6c8",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "305781e8ac8874aa39b84467e0532327dbc6bba38838221223f020d6da619f69",
+      "qa_cache_key": "b9fa028883f7d070ef868e661941aa6032c86aa934faa0e9b3f03b75f1e70390",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Flowchart (activity diagram):\n- Start node (filled circle) at top, arrow down to decision diamond.\n- Decision diamond: left branch labeled [grade < 60] to action \"print \"Failed\"\"; right branch labeled [grade >= 60] to action \"print \"Passed\"\".\n- Both actions flow down to a final node (circle with inner filled circle)."
+        }
+      ],
+      "reason": "Both images are substantially overlapping renderings of the same flowchart; the larger native image is canonical. The flowchart's nodes, branch conditions, and labels are not preserved by any existing native element on this page."
+    },
+    {
+      "id": "vision-recovery-69a8ae74669a3fa7f21d",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 11,
+      "element_id": "p11-item58-0",
+      "asset_sha256": "5f0e6fec383820135dbe9268593d4d4f7a5481ab50b2e50792039e88741cecd5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6d872ebc9dd849926eae00ba4d3a402f811173f2f3ff52d8ecc32fe69cf57c56",
+      "qa_cache_key": "bf8d30de32b3b9c2532b4533a60835727f86c09c0bec939a5cbaca1c8de1963e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Blue background box enclosing four relationship rows:\n- solid line with hollow triangle arrowhead pointing right → inherits\n- dashed line with hollow triangle arrowhead pointing right → implements\n- dashed line with open arrowhead pointing right → depends on\n- solid line (no arrowhead) → is associated with"
+        }
+      ],
+      "reason": "Transcription preserves the blue enclosing box, all four line styles, arrowhead directions and labels."
+    },
+    {
+      "id": "vision-recovery-7de396d5a9e241063e25",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 11,
+      "element_id": "p11-native-image2",
+      "asset_sha256": "e873d96eaeeb3ec7c2ffa95d95e6d217bc95e7aee54d47cc1245b76721e8b989",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6d872ebc9dd849926eae00ba4d3a402f811173f2f3ff52d8ecc32fe69cf57c56",
+      "qa_cache_key": "bf8d30de32b3b9c2532b4533a60835727f86c09c0bec939a5cbaca1c8de1963e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Three structural element shapes:\n- Rectangle divided into three horizontal compartments, labeled below: Class\n- Rectangle with top compartment containing <<interface>>, labeled below: Interface\n- Folder shape (tab on top-left), labeled below: Package"
+        }
+      ],
+      "reason": "Duplicate renderings of the same structural elements diagram; transcription includes the Class, Interface and Package labels."
+    },
+    {
+      "id": "vision-recovery-7b1810e538a2182fe353",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 11,
+      "element_id": "p11-native-image4",
+      "asset_sha256": "e8db5cc72ab13d75845979eaf2618a8831573f4ee6c4d36fee14203b5aafd6c5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6d872ebc9dd849926eae00ba4d3a402f811173f2f3ff52d8ecc32fe69cf57c56",
+      "qa_cache_key": "bf8d30de32b3b9c2532b4533a60835727f86c09c0bec939a5cbaca1c8de1963e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Stereotyped class box:\n- top compartment: << utility >> (utility in blue) and java.lang.Math\n- middle compartment: empty\n- bottom compartment: empty"
+        }
+      ],
+      "reason": "Transcription preserves the stereotype, class name and compartment structure."
+    },
+    {
+      "id": "vision-recovery-f62b572a824c5205a617",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 11,
+      "element_id": "p11-native-image5",
+      "asset_sha256": "d52b21cff6da19dcf0d7549646dc11f27a5f2f7030568daa20e4fc72ef1afa2c",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6d872ebc9dd849926eae00ba4d3a402f811173f2f3ff52d8ecc32fe69cf57c56",
+      "qa_cache_key": "bf8d30de32b3b9c2532b4533a60835727f86c09c0bec939a5cbaca1c8de1963e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Note/annotation shape (rectangle with folded bottom-right corner) containing text: Informal text..."
+        }
+      ],
+      "reason": "Transcription preserves the note shape and its visible text."
+    },
+    {
+      "id": "vision-recovery-7d559bb31effe8443074",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 12,
+      "element_id": "p12-native-image3",
+      "asset_sha256": "73ccc022d6b2fbfd1feafbb75eea57ad5f6caa01293d89f02fc11bac4ad89811",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "5f1a6a5ed5564bf30a122ef5b399e949bddb7b986c9e48361963c625d8469dee",
+      "qa_cache_key": "f468eb0468d2d027b2ebbaa0c3f040c9d4bf2b5b35606e125262907b7162c7f7",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "abstract class Borrower{…}\n[Borrower] (class box, italic name)\n  ^\n  |  (hollow triangle arrowhead pointing up to Borrower)\n  +----+----+\n  |         |\n[Student]  [Staff]\n\nclass Student extends Borrower{…}\n\ninterface Borrowable{…}\n[«interface» Borrowable]\n  ^\n  |  (hollow triangle arrowhead pointing up to Borrowable)\n  +---- dashed ----+---- dashed ----+\n  |                |                |\n[Book]           [DVD]           [Device]\n\nclass Book implements Borrowable{…}"
+        }
+      ],
+      "reason": "The image contains UML class diagram notation: Borrower abstract class with hollow-triangle generalization arrows to Student and Staff, and Borrowable interface with dashed hollow-triangle realization arrows to Book, DVD and Device. No existing native element preserves these nodes and arrow relationships."
+    },
+    {
+      "id": "vision-recovery-ab85aba1316871dc87a2",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 11,
+      "element_id": "p11-native-image5",
+      "asset_sha256": "d79f6aa59515d17001e353c198a07ea1dc33130b0d3f399f11ea91c53f91f293",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "a6a9e4062c6dcfde701cd956a9105d62ea7fe447ef5cb3aa43a06cb06b82e17c",
+      "qa_cache_key": "30d6701516cc86b148be3bbe80805f60e80e4e3e6d6af9271b7ebc1acf25ae49",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Three car photos with captions:\n[Nissan Leaf photo] Nissan / Leaf / 2010 / 35 / 4 / false\n[Bentley Hunaudières photo] Bentley / Hunaudières / 1999 / 0 / 2 / false\n[Ford Mustang photo] Ford / Mustang / 2008 / 0 / 2 / true"
+        }
+      ],
+      "reason": "Photo strip with per-car attribute captions is teaching content not preserved by native elements."
+    },
+    {
+      "id": "vision-recovery-7bc8586e79f3966618c6",
+      "source": "06Abstract.pdf",
+      "source_sha256": "6e7e0bbe315bbd9d930733cae0025f82befc0295c8c07f671c52595c65429831",
+      "page": 6,
+      "element_id": "p6-item89-0",
+      "asset_sha256": "7bfc3df10592724fec4ff9e774fa2a23f25ecea8c691bf7515511a3bce6cc92e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "18042c7afbc2cccfb4001c828b0e15a081b6aa418988327deb2ede42b4f40d73",
+      "qa_cache_key": "2b5394a1eeccd4de60cb1adbd6be85f541f039d24610cb9df1f1b29b8d85d329",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Large red X annotation marking the code block as wrong / needing change, paired with the callout \"Need to Change!\" pointing to the Shape class code containing draw(Graphics g){??????} and getArea(){???????}."
+        }
+      ],
+      "reason": "Red X is a teaching annotation indicating the code is incorrect and must change; transcribed as a diagram block preserving that meaning."
+    },
+    {
+      "id": "vision-recovery-8d6203e6adf15e5f0ee0",
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 6,
+      "element_id": "p6-item56-0",
+      "asset_sha256": "d836edb014b6fa5b33ffcd94cb35d9747ffb9a7364cf82929cd23b034b7e8738",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "1d84512823950761a2614008a964b250058b10a5fe6db3796315108cb8c5b15e",
+      "qa_cache_key": "8c9d6a063abac47132d38a64e8a4144494987f2dd375940539b6928d916f4d9c",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "4"
+        }
+      ],
+      "reason": "Small output badge showing the printed result 4 for list.size(); no native element preserves this value."
+    },
+    {
+      "id": "vision-recovery-b2426fbfdcf1f30672cb",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 12,
+      "element_id": "p12-item115-0",
+      "asset_sha256": "d91662a18a2ee9d9eb4757486f0ad2c3aa8fff2d0b2c2af20c0bc576c2b8b010",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "a9fb7d658ffdb7fd6057f4f83f01ab318e01afcd41bb948ece343118ca10b598",
+      "qa_cache_key": "5bd830ac3992870f0dbaeef97922e22a0078128115c850ade5e2807a848007f4",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "TAKEAWAY sign (left) ← red arrow pointing left from the kitchen image with a question-mark icon (right). The arrow points from the question-mark/kitchen image to the TAKEAWAY sign."
+        }
+      ],
+      "reason": "Pending image region contains a red arrow showing a visual relationship (question-mark/kitchen image → TAKEAWAY sign) not preserved by any native element; transcribed as a diagram block."
+    },
+    {
+      "id": "vision-recovery-986ffcf82c4d76415d7b",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-item49-0",
+      "asset_sha256": "8f2d7404784ba12b08c6c2a6d83f28d032b976425dd22da51b9f45fd95ec6cae",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2b6d42c89b1c32bbeffe72ab86867dfaf728d2140dd54441c747ce5e53cf2a22",
+      "qa_cache_key": "ce3cd7fef09a8a70c57f645a93646118bb3dbe63f5a335d15e5043d28b7fbf4e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "class: dashed outline labeled 'car'\nobjects: 'note' (green car), 'mini' (cyan car), 'beetle' (red car)\nwikibooks"
+        }
+      ],
+      "reason": "Diagram of class vs objects with labels; not fully preserved by native text."
+    },
+    {
+      "id": "vision-recovery-5250fca5a5cace64c240",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-native-image5",
+      "asset_sha256": "6c1656c63aeadfb624e9adb0c1b38502bbb1d926904e46de3055667ccbd75a35",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2b6d42c89b1c32bbeffe72ab86867dfaf728d2140dd54441c747ce5e53cf2a22",
+      "qa_cache_key": "ce3cd7fef09a8a70c57f645a93646118bb3dbe63f5a335d15e5043d28b7fbf4e",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Nissan\nLeaf\n2010\n35 km/h\n4-door\nClosed\n\nBentley\nHunaudières\n1999\n0 km/h\n2-door\nClosed\n\nFord\nMustang\n2008\n0 km/h\n2-door\nOpen"
+        }
+      ],
+      "reason": "Car images with multi-line labels under each car; callout text already native (p5-item51-0) so omitted."
+    },
+    {
+      "id": "vision-recovery-0c3ae742c2ec0741ea6a",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 14,
+      "element_id": "p14-item182-0",
+      "asset_sha256": "ee482fcd4858ff1b26ba6bb3061ec1549ba9b3914fe1139b0b67a6e910d48c15",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "08731015ad2549cc2a8eb1d0564191d25edb88fa2eca3a46e0b3f6185a5dc64c",
+      "qa_cache_key": "a167b2a4b897b43ad0806a2ebb536db5f1eeee4858554724441c1c9442bbf8f0",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Red X mark placed over the code line \"Author a = new Author();\", indicating that this statement is invalid/incorrect because class Author declares a constructor and therefore has no default constructor."
+        }
+      ],
+      "reason": "The red X is a meaningful error annotation tied to the invalid 'Author a = new Author();' line; no existing native element preserves this error relationship, so it is transcribed."
+    },
+    {
+      "id": "vision-recovery-733af55bb1aa6d2680cb",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 29,
+      "element_id": "p29-item325-0",
+      "asset_sha256": "fc93d68d567f3e973e7de0bbb45146b92d74eaa02fe766c450afe00c64b204f8",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "dde7ca0b8c9bd593132cd7d1db02b399d50e81ec741e86caa1c3e93fd046c0d7",
+      "qa_cache_key": "5a7d36b49570574152e855d0c4dfeef76534c2f0ab89cf038a2fea1c8afd20a4",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "b → row 0: cells 1, 2, 3, 4, 5\nb → row 1: cells 1, 2, 3"
+        }
+      ],
+      "reason": "Diagram of ragged array b1 with two rows of unequal length; no native element preserves the cell layout."
+    },
+    {
+      "id": "vision-recovery-4ab2bd60cb4121fef71c",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 29,
+      "element_id": "p29-item326-0",
+      "asset_sha256": "7013d02f84581bfecac0226abf5eb9d16cd513af355a103a3d252a6d2659b4de",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "dde7ca0b8c9bd593132cd7d1db02b399d50e81ec741e86caa1c3e93fd046c0d7",
+      "qa_cache_key": "5a7d36b49570574152e855d0c4dfeef76534c2f0ab89cf038a2fea1c8afd20a4",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "b → row 0: cells 0, 0\nb → row 1: cells 0, 0, 0\nb → row 2: cell 0"
+        }
+      ],
+      "reason": "Diagram of ragged array b with three rows of unequal length; no native element preserves the cell layout."
+    },
+    {
+      "id": "vision-recovery-4ad49560ffd2160a538f",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 29,
+      "element_id": "p29-item327-0",
+      "asset_sha256": "c90d9c4952e4423062f1e90bc74515bc27b2dfc01fc14601bfa2286a9b5a6834",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "dde7ca0b8c9bd593132cd7d1db02b399d50e81ec741e86caa1c3e93fd046c0d7",
+      "qa_cache_key": "5a7d36b49570574152e855d0c4dfeef76534c2f0ab89cf038a2fea1c8afd20a4",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "b → row 0: cells 3, 2\nb → row 1: cells 3, 2, 1\nb → row 2: cell 1"
+        }
+      ],
+      "reason": "Diagram of ragged array b initialized with array initializer; no native element preserves the cell layout."
+    },
+    {
+      "id": "vision-recovery-672bdefd5964f3948991",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 8,
+      "element_id": "p8-native-image12",
+      "asset_sha256": "381295172da7d8e0697b6d6440ce9145d36215d8e2da98fcfe3cd061e92083f5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "44f8541a55182e2247e39baf6f354aaa36a6d0e21b19a9869de38547b3ec2321",
+      "qa_cache_key": "4adaea51305f7a49dd94bdb166eac343ed1a82df22e73a1a6c4fbabc39c5eb84",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Red X annotation placed over the code example int[] courseMarks = new int[4]{26,73,55,97}; indicating that this example is invalid/incorrect."
+        }
+      ],
+      "reason": "Red X annotation over the code example is a meaningful teaching annotation not preserved by native text elements."
+    },
+    {
+      "id": "vision-recovery-c8bd918bf88bf02f6040",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 28,
+      "element_id": "p28-native-image7",
+      "asset_sha256": "94c6aa18f68d2215ea3f7ab8bac2cb815836d79e0ce78d711721b10c95cd7e78",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "93179bcf6177ae56b804e02ef2cf09a7cd9d336728e8f7fc509ff4cea54873d5",
+      "qa_cache_key": "202092f59e8dccb21e5f9dfd8ad742ad0600d29c02cd4067749c68de80421fc2",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Flowchart (activity diagram):\n- Filled black start circle at top.\n- Arrow down from start circle to a decision diamond.\n- From the diamond, arrow right labeled [grade >= 60] to a rounded node labeled: print \"Passed\"\n- From the diamond, arrow down labeled [grade < 60] to a filled black circle with an outer ring (final/end node).\n- From the print \"Passed\" node, arrow down then left into the final/end node."
+        }
+      ],
+      "reason": "Both images are substantially overlapping renderings of the same flowchart; the complete native image is canonical. The flowchart's nodes, labels, and arrow directions are transcribed as visible."
+    },
+    {
+      "id": "vision-recovery-9d1487e5df9dc981d822",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-native-image10",
+      "asset_sha256": "96229d0b3086ec183292136e19389034cd1b4b449129ad9676a1761183539227",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "fb8d052df52868dc307ae26409b564305599b9aac53c9b08a4efccb02ccbe54a",
+      "qa_cache_key": "c18e3590bb167feee2b9e9f54c9d523e4e37fe49898ed33d5546d16eb4137e6b",
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Pizza"
+        },
+        {
+          "kind": "text",
+          "text": "PAN PIZZA"
+        },
+        {
+          "kind": "text",
+          "text": "America's favorite thick-crust pizza - crispy on the outside, soft and chewy on the inside."
+        }
+      ],
+      "reason": "Pizza illustration with separate 'Pizza' label box, 'PAN PIZZA' heading and caption; none preserved natively."
+    },
+    {
+      "id": "vision-recovery-82aba815474020a70bbb",
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 10,
+      "element_id": "p10-native-image11",
+      "asset_sha256": "5a69fdbea4c94d2a214f20ed300ac92c2be167d7d54b66eba3a2555353969ab9",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "93a25d2a149c590916debc14d3a868d705d3ce3363600d0faaca5d328d9a2fb1",
+      "qa_cache_key": "9979d2f1a1fbfdbcf54ea8acee329bf38fcf59946316fd6bf10bd369afc57ed4",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Callout pointing to the Cleaner code: \"doesn't use polymorphism\" with a large red X mark."
+        }
+      ],
+      "reason": "The image is a callout annotation with text \"doesn't use polymorphism\" and a red X, which is not fully preserved by the native code element alone."
+    },
+    {
+      "id": "vision-recovery-876994e18bb3556c9b65",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 46,
+      "element_id": "p46-item456-0",
+      "asset_sha256": "4f168e1c444a0f8d136b8b153f6cfedceb34275fb64101d60d6b5209c97f17da",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "653507c31094058740eb9532458dadf47d42ebaca1d89e8469d24ccbcf042cdb",
+      "qa_cache_key": "9d70adaafbe20809fd279f45a85a51b6bc0086107caad547bf14aaad25e30cdb",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class hierarchy diagram:\n- Cup at top.\n- Solid inheritance lines with hollow triangle arrowheads point upward from subclasses to superclasses.\n- CoffeeCup and TeaCup are direct subclasses of Cup.\n- CoffeeMug and EspressoCup are direct subclasses of CoffeeCup.\n- Dotted lines labeled \"is-a\" connect each subclass to its superclass: CoffeeCup is-a Cup, TeaCup is-a Cup, CoffeeMug is-a CoffeeCup, EspressoCup is-a CoffeeCup."
+        }
+      ],
+      "reason": "The diagram is a teaching figure showing the class hierarchy and is-a relationships; no existing native element preserves its full content."
+    },
+    {
+      "id": "vision-recovery-857ee34e163e017e50b3",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 46,
+      "element_id": "p46-item460-0",
+      "asset_sha256": "bfe731299f5d795eaefa49a0ee89e24f71e02b5c3c1b5503797fe516b10e3723",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "653507c31094058740eb9532458dadf47d42ebaca1d89e8469d24ccbcf042cdb",
+      "qa_cache_key": "9d70adaafbe20809fd279f45a85a51b6bc0086107caad547bf14aaad25e30cdb",
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "Person p = new Person(\"Dick\", \"Smith\");\nHouseWorker w = p;"
+        },
+        {
+          "kind": "output",
+          "text": "error: incompatible types: Person cannot be converted to HouseWorker"
+        }
+      ],
+      "reason": "The image contains code and an error message that are not fully preserved by existing native elements."
+    },
+    {
+      "id": "vision-recovery-0ed332f8dbd4710741b4",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 11,
+      "element_id": "p11-item108-0",
+      "asset_sha256": "7f5cca8315c922af2ab4ef8c687d130ce5a51f6b3689b443bff7ba365cb383a7",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "fd1873d2be5ee033394c393518a9cb6a612e6a337cbe6be1d1c14871d15563ee",
+      "qa_cache_key": "73dc1c90505026c10ecd214d69f546920ed716d55fb0c9f214255572f8d9683f",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "KFC logo (left) ← red arrow pointing left from a kitchen illustration (right) containing a yellow square with a black question-mark icon."
+        }
+      ],
+      "reason": "The pending region contains a KFC logo and a kitchen illustration with a question-mark icon connected by a red arrow; the arrow and question-mark icon convey a visual relationship/meaning not preserved by any native element, so it is transcribed rather than decorative."
+    },
+    {
+      "id": "vision-recovery-fb58f4c32b18859ea17f",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 19,
+      "element_id": "p19-item143-0",
+      "asset_sha256": "22d611b3330411ca6cde77f9141d21caaa945319555ef63b9890ca2ef72ddeed",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "8295fa26cde0129eaef233637eedb0c8daff545a343003105f7d85c0445ee4d2",
+      "qa_cache_key": "d69d80bc920b873c4590060154dacea90781ccef87b090a6aa861826efed7950",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "BorderLayoutDemo window screenshot:\nTop: Button 1 (PAGE_START)\nMiddle row: Button 3 (LINE_START) | Button 2 (CENTER) | 5 (LINE_END)\nBottom: Long-Named Button 4 (PAGE_END)"
+        }
+      ],
+      "reason": "Screenshot of BorderLayout demo window; no native element preserves its content."
+    },
+    {
+      "id": "vision-recovery-5be3d2f1bb1321e15ec4",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 19,
+      "element_id": "p19-item144-0",
+      "asset_sha256": "33dcc2e65afe37ece2a23903c1e7b7de92d133a7225ab978bac4c491af4b8200",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "8295fa26cde0129eaef233637eedb0c8daff545a343003105f7d85c0445ee4d2",
+      "qa_cache_key": "d69d80bc920b873c4590060154dacea90781ccef87b090a6aa861826efed7950",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "FlowLayout window screenshot (title \"FlowLayo...\"):\nRow 1: Button 1, Button 2\nRow 2: Button 3\nRow 3: Long-Named Button 4\nRow 4: 5"
+        }
+      ],
+      "reason": "Screenshot of FlowLayout demo window; no native element preserves its content."
+    },
+    {
+      "id": "vision-recovery-d3c570ef9b7aecdd1c03",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 13,
+      "element_id": "p13-item146-0",
+      "asset_sha256": "d8eb538ad8dc5ffb7e104af044d63f5ce4ffbb1a6719d2c580809a86bbb85ecf",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "adc555119bb26cbe793e3f708d6fe7efe9ad40eae0e01561ea26b52b9eda618a",
+      "qa_cache_key": "15aa48607d95bb77012ebfc1e67045bfa422b550ba8dd16459c7329ead460ed6",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Windows dialog titled \"C:\\Program Files\\Java\\jdk1.8.0_45\\bin\\java.exe\" with close button X.\nLabel: Parameters\nText field: $BaseName Hello World\nButtons: OK, Cancel, Help"
+        }
+      ],
+      "reason": "Screenshot of a Java run-configuration dialog; no native element preserves its content."
+    },
+    {
+      "id": "vision-recovery-1649dbda62e6980d8c31",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 13,
+      "element_id": "p13-item149-0",
+      "asset_sha256": "5e3f73f408bfcecb51f5a26f1fdf181aa5c09c61131fc60d66cf320dc25ff2ea",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "adc555119bb26cbe793e3f708d6fe7efe9ad40eae0e01561ea26b52b9eda618a",
+      "qa_cache_key": "15aa48607d95bb77012ebfc1e67045bfa422b550ba8dd16459c7329ead460ed6",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "Output:\nHello\nWorld"
+        }
+      ],
+      "reason": "Output callout box with printed values; not preserved by native elements."
+    },
+    {
+      "id": "vision-recovery-ee2d9e992cc44d2e9619",
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 6,
+      "element_id": "p6-native-image3",
+      "asset_sha256": "5bc8beec7bbd2d626b8d778a3ead728605fa029216b0dcc1b5965bb8334d5ad6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "d826331a5f904668354907f29a8b5162015e23410ebac758540b19d3eedca4fc",
+      "qa_cache_key": "b47d439960e31259748f7b44f91b170fbb6f7fbd2c300c666acbb79e0cdb5f95",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Nested classes\n├── Inner classes\n│   ├── Inner classes\n│   ├── Method local Inner classes\n│   └── Anonymous Inner classes\n└── Static Nested classes"
+        }
+      ],
+      "reason": "Both images are substantially overlapping renderings of the same class-hierarchy diagram; the larger native image is canonical. The diagram's nodes and parent-child relationships are not preserved by any existing native element on this page."
+    },
+    {
+      "id": "vision-recovery-334c234e1b4d0026707a",
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 9,
+      "element_id": "p9-item82-0",
+      "asset_sha256": "da5a2cc61d03eb49afdff7da9cf28ae0bc2c16be1cc90afdc5d7ac4e16797221",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "7dd939e63447c79443340d30529ce70c50603a35e714e7c36377c5fae906ace6",
+      "qa_cache_key": "28b72c9fdc0c858043fe0260bc3a5860e709e51cacf412eb5bb201a9dc07c1b2",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Outer2: static members\n\nOuter2:\nx=0\n  MyInnerMember:\n    x=10\n    p=10\n\nOuter2:\nx=1\n  MyInnerMember:\n    x=10\n    p=10\n  MyInnerMember:\n    x=10\n    p=10"
+        }
+      ],
+      "reason": "Object diagram showing one static Outer2 area and two Outer2 instances (x=0 and x=1), each containing MyInnerMember objects with x=10 and p=10; no native element preserves this diagram."
+    },
+    {
+      "id": "vision-recovery-1c3839e4d856707415f9",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 17,
+      "element_id": "p17-item126-0",
+      "asset_sha256": "116e9f629050c3dcf40ab05f73db6ccb7a15deea64707a536f9740b198f63a1c",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "e29e3543c900e3420d5243a6e72b5a338567c62e7718eb4e19e516a63dc26971",
+      "qa_cache_key": "5107b763b00f37e7c34bfee6023908d4cef3e2da87212096e6fab837341c3d26",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Screenshot of a window titled \"Hello World GUI Demo\" with minimize, maximize and close buttons; inside the window the text \"Hello World GUI!\" is displayed."
+        }
+      ],
+      "reason": "Screenshot of the running GUI output; no native element preserves the window title bar, buttons and displayed label text."
+    },
+    {
+      "id": "vision-recovery-77263f1d277f814d13af",
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 39,
+      "element_id": "p39-item351-0",
+      "asset_sha256": "a3e86cdfdd0ca1a992aeb0c4610770320ab262249cbc2ce1eb6aa60acb667e52",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "4ac67f64b0936ded0e255695edeefd3733be702d03cce47da794bcf0b73150d6",
+      "qa_cache_key": "d0f044ec2caa9c447bcfded8fead88239994d9b83038f2acfdc6f64d8845c374",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "A\n|\nB\n\nx\nmethodA\n\ny\nmethodA"
+        }
+      ],
+      "reason": "Small class-diagram fragment showing classes A and B with inheritance link and members x, methodA, y, methodA; no native element preserves this diagram."
+    },
+    {
+      "id": "vision-recovery-5efa76686e9f548994de",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 15,
+      "element_id": "p15-item170-0",
+      "asset_sha256": "b60fd4daa7696825374784691e06616cd81089d6ad4e3ce832b8bb80faec4dd6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "e4eb16fdea9cc10983dabeebf252b4cb41564b5d5a9630b2acf168d5040f2ef2",
+      "qa_cache_key": "92b6da8b13493030383d551943d048830c92096373ad1a422457dd7de9cdab85",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "src reference box → array with indices 0,1,2 containing 1,2,3\ncopy reference box → array with indices 0,1,2 containing 1,2,0"
+        }
+      ],
+      "reason": "Diagram of src and copy arrays with index/value cells and reference arrows; no native element preserves this visual content."
+    },
+    {
+      "id": "vision-recovery-1930c7e72bd908c3f210",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 50,
+      "element_id": "p50-item454-0",
+      "asset_sha256": "352a28bdbb52445688d7bb848ce289c80cf489bb7a7287d1ceb884029c634316",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "5959f7009e14289fb72bfd030c990506e714e2c8b1284a40f427bbae36f0020d",
+      "qa_cache_key": "b8e0689b652fb07f478ae20447b8728714eca891bbf9655e71e175b0d0b0cd90",
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "public static void method(int n) {\n    int n =0;\n    int n = 5;\n}"
+        },
+        {
+          "kind": "text",
+          "text": "parameter (label pointing to int n in the method signature)"
+        },
+        {
+          "kind": "text",
+          "text": "Local variable (label pointing to int n =0;)"
+        },
+        {
+          "kind": "diagram",
+          "text": "Red X mark indicating a compile error on the duplicate declaration of n."
+        }
+      ],
+      "reason": "The image is a code snippet with annotation labels and an error marker; the native code element only contains the error message, not the full code, labels, or error marker, so it must be transcribed."
+    },
+    {
+      "id": "vision-recovery-a30ea02a57a4bb52b9ef",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 27,
+      "element_id": "p27-item299-0",
+      "asset_sha256": "943e3d8f4642d8a23a436b27e4c14d94c265c7dc9a0b7648112563cd946846d0",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "82ddf672824c5515631ee6745c159adea7cf4929dd8e5b7d3d1dedb37c14e112",
+      "qa_cache_key": "d4bfa73ed77a5bfa6443b95c36b7f928df6895030a3581cdd06a327876cd6d31",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "5\n7"
+        }
+      ],
+      "reason": "Small output box showing the printed values 5 and 7 for the first code snippet; no native element captures this output."
+    },
+    {
+      "id": "vision-recovery-61e02176fd59e9a7b30d",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 21,
+      "element_id": "p21-item196-0",
+      "asset_sha256": "c2fe89821895c6020c93a1a5ddac65e18812f7b504cde79c3b6ce9655e65d86b",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6114846208b0cc048fa84ea4fda1b3dc1b2c40592dfb427ebc5815d3bebb1655",
+      "qa_cache_key": "a08529e9c85b256dc54c3c3a8aafbf56aa2575d8a1e0780ad20a86141bc197f3",
+      "blocks": [
+        {
+          "kind": "output",
+          "text": "***\n**\n*"
+        }
+      ],
+      "reason": "Small output box showing the program's printed triangle of asterisks; no native element preserves this output, so it is transcribed as an output block."
+    },
+    {
+      "id": "vision-recovery-e50257ec3dee0db5a30d",
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 24,
+      "element_id": "p24-item233-0",
+      "asset_sha256": "9337138db7e91c14f63644fc09861f2be56240b29ab359475359e311039f9d12",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "1a0968c7953360420b236a0159288adbf5546204c79eae87edfdc1ad81ca234e",
+      "qa_cache_key": "09ce2fe31918614145f16d8753213398e3cf24204479651f2671fd92ad713719",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "UML class diagram with three separate annotation boxes.\n\nAnnotation box (separate, left of Person): \"Example: Person & Employee\"\n\nAnnotation box (separate, below-left of Person, near Employee): \"getSalary() – Additional method\"\n\nClass Person (top):\n#firstname : String\n#surname : String\n#irdNumber : String\n+Person(firstname : String, surname : Stri...\n+Person(firstname : String, surname : Stri...\n+getIRD() : String\n+getNames() : String\n\nClass Employee (below Person):\n-annualSalary : double\n+Employee(firstname : String, su...\n+getSalary() : double\n\nInheritance: open triangle at the top of the line points up to Person; the line runs from Employee up to Person (Employee inherits from Person).\n\nAnnotation box (separate, lower right): \"getIRD(), getNames(): inherit from Person\". A red connector line runs from the right side of Person (at the getIRD()/getNames() area) down to this callout box."
+        }
+      ],
+      "reason": "UML inheritance diagram with class members, open-triangle inheritance arrow from Employee up to Person, and separate annotation callouts; no native element preserves this diagram content."
+    },
+    {
+      "id": "vision-recovery-41c4410bf4625fd013f2",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 20,
+      "element_id": "p20-item148-0",
+      "asset_sha256": "b3d4c24f654a40b7e973b7a27d302afd3020c79f1957ecbeb886095f91ca0ffe",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "91db152ce5164b019693023a7a1d21a5d4c9065a78378c56905ff9120b93f897",
+      "qa_cache_key": "d45849c05288dd9d3e434a81bae69cd5af8ea331cd2baab9aa2e07763220f7ed",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Window title: BorderLayoutDemo\nTop: Button 1 (PAGE_START)\nMiddle row: Button 3 (LINE_START) | Button 2 (CENTER) | 5 (LINE_END)\nBottom: Long-Named Button 4 (PAGE_END)"
+        }
+      ],
+      "reason": "Screenshot of a BorderLayout demo window with labeled buttons; no native element preserves this content."
+    },
+    {
+      "id": "vision-recovery-05fe3b180d5cc572c8a5",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 20,
+      "element_id": "p20-item150-0",
+      "asset_sha256": "b3167fdc0b0ef0c8d601e3fe3a4dc886a7b1ece181ad41697ced1df153e48286",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "91db152ce5164b019693023a7a1d21a5d4c9065a78378c56905ff9120b93f897",
+      "qa_cache_key": "d45849c05288dd9d3e434a81bae69cd5af8ea331cd2baab9aa2e07763220f7ed",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Window title: BoxLayoutDemo\nVertical stack of buttons: Button 1, Button 2, Button 3, Long-Named Button 4, 5"
+        }
+      ],
+      "reason": "Screenshot of a BoxLayout demo window with stacked buttons; no native element preserves this content."
+    },
+    {
+      "id": "vision-recovery-f55e8fd0af02144dd85d",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 20,
+      "element_id": "p20-item152-0",
+      "asset_sha256": "1ee994e45c8585da612ffc944bb091c0ecd0621c2f4fa6d9db39cd24a1673abf",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "91db152ce5164b019693023a7a1d21a5d4c9065a78378c56905ff9120b93f897",
+      "qa_cache_key": "d45849c05288dd9d3e434a81bae69cd5af8ea331cd2baab9aa2e07763220f7ed",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Window title: FlowLayoutDemo\nSingle row of buttons: Button 1, Button 2, Button 3, Long-Named Button 4, 5"
+        }
+      ],
+      "reason": "Screenshot of a FlowLayout demo window with a single row of buttons; no native element preserves this content."
+    },
+    {
+      "id": "vision-recovery-98ffc8bb2a87f8e6ec34",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 20,
+      "element_id": "p20-item154-0",
+      "asset_sha256": "9e8a2b1b02bf34b2a0dc8828449e36770106e48af661b4434d40508b8f2fcb7b",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "91db152ce5164b019693023a7a1d21a5d4c9065a78378c56905ff9120b93f897",
+      "qa_cache_key": "d45849c05288dd9d3e434a81bae69cd5af8ea331cd2baab9aa2e07763220f7ed",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Window title: GridLayoutDemo\nGrid rows:\nRow 1: Button 1 | Button 2\nRow 2: Button 3 | Long-Named Button 4\nRow 3: 5 | (empty)"
+        }
+      ],
+      "reason": "Screenshot of a GridLayout demo window with a 3x2 grid of buttons; no native element preserves this content."
+    },
+    {
+      "id": "vision-recovery-b6d48e1899aefe61a61b",
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 16,
+      "element_id": "p16-item136-0",
+      "asset_sha256": "fd278e24f94e9b3e6761cdb77976980f5be9b0f4b930e272284fa3c1d3960417",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "162a59f01e89340f1b8af6928cd1a55f262473a5242ad750cc052ce7aa706d7f",
+      "qa_cache_key": "9b5db9d97ba4fb97bb9f6184d71751a5e10832d86c917167ae0d003b256721db",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "obj → [ val: 2  A\n        val: 1  B\n        val: 4  A\n        val: 3  C ]"
+        }
+      ],
+      "reason": "Object memory layout diagram showing obj pointing to four val fields labeled A, B, A, C; no native element preserves this diagram."
+    },
+    {
+      "id": "vision-recovery-e62e2b7cd49cd662dab4",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 32,
+      "element_id": "p32-item297-0",
+      "asset_sha256": "78c1c6b92d656e2817a0237c6a80053245c2c69e0ef63c89faa37e7de4605b64",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "44e4482e59d2a617665e694345ad5667ed563f4608bc556c1751e75b91220a32",
+      "qa_cache_key": "5cc1cf9ef0a12906bba4a803f912fcfe9f3c8014627555a2c134d1d607df2f3d",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Blue box diagram: label \"String\" above a rectangle containing \"s2\"; an arrow points from the rectangle to an ellipse labeled \"String\" containing \"ABC\"."
+        }
+      ],
+      "reason": "Object-reference diagram for String s2 = s1.toUpperCase(); not preserved by any native element."
+    },
+    {
+      "id": "vision-recovery-86091d0f1d0b4b1af969",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 32,
+      "element_id": "p32-item298-0",
+      "asset_sha256": "3d98fdddc55ad3ba0242432b98698392bcfd9b819dd6d090418e8194bbd31fc6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "44e4482e59d2a617665e694345ad5667ed563f4608bc556c1751e75b91220a32",
+      "qa_cache_key": "5cc1cf9ef0a12906bba4a803f912fcfe9f3c8014627555a2c134d1d607df2f3d",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Blue box diagram: label \"String\" above a rectangle containing \"s1\"; an arrow points from the rectangle to an ellipse labeled \"String\" containing \"abc\"."
+        }
+      ],
+      "reason": "Object-reference diagram for String s1 = new String(\"abc\"); not preserved by any native element."
+    },
+    {
+      "id": "vision-recovery-036b9132596a4007f0eb",
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 7,
+      "element_id": "p7-item74-0",
+      "asset_sha256": "a8b78c5ba9c5d3268fedb91b5a81378b23c913802c10d3c8921277ffd754a386",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6f3112c2fd912a6a68fe2c8e96e5ccf1f2036dc61b6e129ad50b8bad61784790",
+      "qa_cache_key": "f64f91ac37ade0a6ab8370b099b3f9562aa653192ec5d75deb59719499cb7980",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Object reference diagram:\n\nbob (reference box) → Employee object with fields:\n- firstName → String object \"Bob\"\n- lastName → String object \"Blue\"\n- birthDate → Date object: year: 1949, month: 7, day: 24\n- hireDate → Date object: year: 1988, month: 12, day: 3"
+        }
+      ],
+      "reason": "The image is a memory/object reference diagram showing bob pointing to an Employee whose firstName and lastName reference String objects \"Bob\" and \"Blue\", and whose birthDate and hireDate reference Date objects with year/month/day values. The native code element p7-item73-0 lists the field names and values but does not preserve the reference arrows or the object-node structure, so the diagram is not fully represented by existing native elements."
+    },
+    {
+      "id": "vision-recovery-bc2b6c167a76efeca867",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 26,
+      "element_id": "p26-item243-0",
+      "asset_sha256": "1bb25eadb95654497fd17a99c15a66acbebe2f14eef2b374ff40b514634bb5f1",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "a5af7f8cbd41d6049b569c49d1f9beeb46d39650f555b9fe46f54dd8b53f35fd",
+      "qa_cache_key": "6e31a038cc411d5ad2d4550ea754b4debac48fe1565ff2c34ef6e522419c874b",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Top box label: randomNumbers.nextInt(6)\nValues: 0, 1, 2, 3, 4, 5\n\nBottom box label: 1 + randomNumbers.nextInt(6)\nValues: 1, 2, 3, 4, 5, 6"
+        }
+      ],
+      "reason": "Diagram of two number lines showing nextInt(6) producing 0-5 and 1 + nextInt(6) producing 1-6; no native element preserves this diagram."
+    },
+    {
+      "id": "vision-recovery-b2d0e9918b9055dd93db",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 25,
+      "element_id": "p25-item272-0",
+      "asset_sha256": "e462676eb3b16f879aed4c83d4975cfbeb6a17099bbdf7d80c1dede3f9d20dcb",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "166f41021f7a67132a0929415974c60dbff0fc5acac9964dcb88c4c167b0a57e",
+      "qa_cache_key": "bb0fed46e715c9ab89807978881de0bee4f8c9b8091b6d646296ce3e205d75bc",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "2x3 grid table:\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |"
+        }
+      ],
+      "reason": "Small table image showing the 2D array literal values {1,2,3},{4,5,6} as a 2-row, 3-column grid; no native element preserves this table layout."
+    },
+    {
+      "id": "vision-recovery-277c3019d190b7f03adb",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 6,
+      "element_id": "p6-item52-0",
+      "asset_sha256": "92e35fcbd419cc242a7ef717bee51dd69281e419a66271d11c2c6ab30c15b3c7",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2a34e004aca512199652ef7aca9da08d0fedb4884ad8902d91063c868327b227",
+      "qa_cache_key": "25e902c93efafc08a42d912ced754a0302197d65b87ddfc80506c096767f637b",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Callout labels with arrows pointing to parts of the code:\n- \"Array Name\" → points to \"courseMaks\"\n- \"Index\" → points to \"[2]\"\n- \"Value\" → points to \"95\"\n\nCode box (yellow highlight):\ncourseMaks[2]= 95;\n\nArray diagram (right side):\nindex 0: (blank cell)\nindex 1: (blank cell)\nindex 2: 95\nindex 3: (blank cell)"
+        }
+      ],
+      "reason": "The image is a teaching diagram showing callout labels (Array Name, Index, Value) with arrows pointing to the code expression courseMaks[2]= 95; and an array diagram with indices 0-3 where index 2 holds 95. No existing native element on this page preserves this diagram content, so it must be transcribed."
+    },
+    {
+      "id": "vision-recovery-08a4bf59e848631b8f21",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 52,
+      "element_id": "p52-item473-0",
+      "asset_sha256": "f3255c17f8e1df06b985c2a574e1d78d12c12b2e474b9c91b0ec05ba72decd41",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "c406f03db5b683cd1c0713762f7b033989c534bec0f75a5bfbe470b0c444995f",
+      "qa_cache_key": "768438119c4cd12ef29ab7e59cc681c82f116ca163dca8749be23d0c1b629265",
+      "blocks": [
+        {
+          "kind": "code",
+          "text": "static double    max(double a, double b)\n                 Returns the greater of two double values.\nstatic float     max(float a, float b)\n                 Returns the greater of two float values.\nstatic int       max(int a, int b)\n                 Returns the greater of two int values.\nstatic long      max(long a, long b)\n                 Returns the greater of two long values."
+        }
+      ],
+      "reason": "The image contains a table of overloaded Math.max method signatures with return types, parameter types and descriptions; this teaching content is not fully preserved by existing native elements."
+    },
+    {
+      "id": "vision-recovery-0d202238c2c09883e811",
+      "source": "Java_GUI_Event_Handling_GUI_Designs.pdf",
+      "source_sha256": "31297506aa352c2e8dd0468da75a4363894167b2ff679b1298d50a47acf1d788",
+      "page": 3,
+      "element_id": "p3-item13-0",
+      "asset_sha256": "ea3f0cbd32c8407623de098c36de93ded8775a971e38ce24a29481bf894cd69c",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6969130099a31c16764714011c036d35201b219a81adf850b676296e85b7919c",
+      "qa_cache_key": "a73725a4e733eee20bd105d4dc0124ced5c39cb8632c12388ff71880dfe770c5",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Window titled \"Palindrome detector\" with minimize, maximize, and close buttons.\nLabel: Word/phrase\nText field (empty)\nText: Please enter a word/phrase\nButton: Is palindrome\nButton: Quit"
+        }
+      ],
+      "reason": "Screenshot of the GUI window is teaching content not preserved by any native element; transcribed as a diagram description."
+    },
+    {
+      "id": "vision-recovery-98e9e2edbffa9b9f30bd",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 17,
+      "element_id": "p17-item108-0",
+      "asset_sha256": "7650ca02d334e53e6b22f8b643defde32168aca2b00b602297478442f14a5612",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ad70f98f325c61cb1dabb259df070c09afaac07bb03b983e774e87495ee2ea3b",
+      "qa_cache_key": "03c19c758a1cb290482d01575a721bc19488ebe1b74b388f21ee2b3d58af5ca8",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Lecturer [class box with two empty attribute compartments] —teaches▶— Course [class box with two empty attribute compartments]\nMultiplicity near Lecturer end: 1\nMultiplicity near Course end: 1*"
+        }
+      ],
+      "reason": "The diagram's class names, directed association label 'teaches', and multiplicities 1 and 1* are not preserved by any native element."
+    },
+    {
+      "id": "vision-recovery-52b0dcb84544c5c2a718",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 17,
+      "element_id": "p17-native-image2",
+      "asset_sha256": "eecdcea922e2723dca840443ab1e8d552f7a689ead0bcde444332a9aa4cb9327",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ad70f98f325c61cb1dabb259df070c09afaac07bb03b983e774e87495ee2ea3b",
+      "qa_cache_key": "03c19c758a1cb290482d01575a721bc19488ebe1b74b388f21ee2b3d58af5ca8",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Person [class box with two empty attribute compartments] —registers▶— Vehicle [class box with two empty attribute compartments]"
+        }
+      ],
+      "reason": "The two images overlap and show the same Person–Vehicle association diagram; the larger native image is canonical. The diagram's class names and directed association label are not preserved by any native element."
+    },
+    {
+      "id": "vision-recovery-42e2134d263592679eb7",
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 26,
+      "element_id": "p26-native-image3",
+      "asset_sha256": "88a0dff0ea0a401df478363e5eaa172a2708263caef29f1d774fe850579b0e03",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "25fde953f4ec8bb8b13d38b7bad138731b3dfb2851a8f70ba399408684c6ffde",
+      "qa_cache_key": "1b3da9e8deb69c0888b6850322ca5fd8a1276218c1813e8f0d33757598ccf9fc",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Flowchart (top to bottom):\n- Start node (filled circle)\n- Arrow down to process box: \"add grade to total\"\n- Arrow down to process box: \"add 1 to counter\"\n- Arrow down to end node (double circle)\n\nDashed arrow from \"add grade to total\" to annotation:\n\"Corresponding Java statement:\ntotal = total + grade;\"\n\nDashed arrow from \"add 1 to counter\" to annotation:\n\"Corresponding Java statement:\ncounter = counter + 1;\""
+        }
+      ],
+      "reason": "Both images are substantially overlapping renderings of the same flowchart with corresponding Java statement annotations; the complete native image is canonical and all visible teaching content is transcribed."
+    },
+    {
+      "id": "vision-recovery-ecaaa9d26cb133409c1b",
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 8,
+      "element_id": "p8-native-image5",
+      "asset_sha256": "274c9ce04107ee37b29f1bae1916afe0fa8886fc3f69a2254b6c34e23f024259",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6793d415e527a2b026ddc95585380355574f128bebf0e250b0477fc32ccbbefe",
+      "qa_cache_key": "47fdb8773bba7949e00bb99a15946020d41306c5bf2b79c854568a490dd7ccec",
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "AGGREGATION\nΣ Course total    88.68    1/287    -"
+        }
+      ],
+      "reason": "Overlapping grade report screenshots; canonical is the complete image."
+    },
+    {
+      "id": "vision-recovery-fc9bb4beb1aa3655935a",
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 8,
+      "element_id": "p8-native-image6",
+      "asset_sha256": "4e7f3d9f806d03b042d7411f45b26ee4d139d0b3f3713cb229f97dad76023020",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6793d415e527a2b026ddc95585380355574f128bebf0e250b0477fc32ccbbefe",
+      "qa_cache_key": "47fdb8773bba7949e00bb99a15946020d41306c5bf2b79c854568a490dd7ccec",
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Labs (20%)\n☑ Lab01 - Introductory Lab: Python fundamentals (Re-open for revision purpose)  ☑\n☑ Lab 02 - Modularity (Re-open for revision purpose)  ☑"
+        }
+      ],
+      "reason": "Overlapping Labs progress screenshots; canonical is the complete image."
+    },
+    {
+      "id": "vision-recovery-3dcfd289faa3b1c6aa61",
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 7,
+      "element_id": "p7-item72-0",
+      "asset_sha256": "143853869ddaa0805146fd3b13113ecbe1e8103344c7e451fc17efb9dd27c25c",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "adb8396c378b034bb10fdf047f640bcee960bdecd60815e7cc6f5426d5340586",
+      "qa_cache_key": "3b0f78cb40389ca1c65cdebd9a532b6cc8452200ab233cc3909302669233df5a",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Expected | Got\nHello, world | Hello ❌\nYour code must pass all tests to earn any marks. Try again.\nIncorrect\nMarks for this submission: 0.00/1.00."
+        }
+      ],
+      "reason": "CodeRunner feedback screenshot with test-case table and result text not present in native elements."
+    },
+    {
+      "id": "vision-recovery-acaad2e92d9753dfd9a8",
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 7,
+      "element_id": "p7-native-image4",
+      "asset_sha256": "c049caf75d517c888f98ca186b99568e93d93403c87201a94de390b141685d00",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "adb8396c378b034bb10fdf047f640bcee960bdecd60815e7cc6f5426d5340586",
+      "qa_cache_key": "3b0f78cb40389ca1c65cdebd9a532b6cc8452200ab233cc3909302669233df5a",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Expected | Got\nHello, world | Hello, world ✅\nPassed all tests! ✅\nCorrect\nMarks for this submission: 1.00/1.00."
+        }
+      ],
+      "reason": "Overlapping duplicate renderings of the same CodeRunner success screenshot; canonical is the complete native image."
+    },
+    {
+      "id": "vision-recovery-b5231ac399153c47a293",
+      "source": "JTable.pdf",
+      "source_sha256": "7fd2d10aee505e8f3462403baee6d4d02418590e548441fda821dfb1db8c59d7",
+      "page": 4,
+      "element_id": "p4-item22-0",
+      "asset_sha256": "ad4eed4ab8b1b24144e84406ec88eaeaea565efaf19093c8a533ee73b2da7583",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "027bb5966619266f1bf4a0774e9eec494a98b1fbcb2ad1481e1993a0deb39e74",
+      "qa_cache_key": "108ba788aa754074ff88de21625bc71e002ea0112742e6d66808ea2518876f51",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "<<interface>>\nTableModel\n\naddTableModelListener(TableModelListener)\nremoveTableModelListener(TableModelListener)\n\ngetColumnCount():int\ngetRowCount():int\ngetValueAt(row:int, col:int):Object\n\nisCellEditable(row:int,col:int):boolean\nsetValueAt(value:Object, row:int, col:int)\n\n[brace annotation for addTableModelListener/removeTableModelListener:] Implemented in AbstractTableModel to attach and remove listeners\n[brace annotation for getColumnCount/getRowCount/getValueAt:] Must be implement by AbstractTableModel subclasses for a JTable to extract sufficient data to build the visual representation of the model\n[brace annotation for isCellEditable/setValueAt:] Default implementations in AbstractTableModel. Should be overridden in subclasses\n\n[dashed realization arrow with hollow triangle pointing up from AbstractTableModel to TableModel]\n\nAbstractTableModel\n\nfireTableCellUpdated(row:int, col:int)\nfireTableDataChanged()\nfireTableRowsDeleted(startRow:int, endRow:int)\nfireTableRowsInserted(startRow:int, endRow:int)\nfireTableRowsUpdated(startRow:int, endRow:int)\n\n[brace annotation:] Implemented to provide a convenient facility for subclasses to fire TableModelEvents"
+        }
+      ],
+      "reason": "The slide's UML diagram, method signatures, brace annotations and the dashed realization arrow (AbstractTableModel implements TableModel) are not preserved by the native title element, so the image content is transcribed."
+    }
+  ],
+  "dispositions": [
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 9,
+      "element_id": "p9-item71-0",
+      "asset_sha256": "088fdad7c4ee386cc212f1b7f59134f9dd5903dcacc970542b46154605179e7a",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "e6a1640be9e0d23878136d554e062a6ffe3011a141e0daffb3344c568bd3566a",
+      "qa_cache_key": "3b194c6458bd45b67a45da8d8531a58ef7ffa70d7d3e44530ef4f12dd8267719",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Small cartoon illustration of a person cooking, used as decorative clip art for the slide; no teaching facts, labels, or relationships are conveyed."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 8,
+      "element_id": "p8-item68-0",
+      "asset_sha256": "b49819ed39ff4986608c8169f2276857049d6885bbbb8da3c07f5faf4b16eb28",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "44a043651b251b0119ff7a5fe70c682d3f713a4714089a12e6926c3e4b8ad9e3",
+      "qa_cache_key": "e3b0279ae61368be6130f3ba35e2aa406f56062684a162a6f4ba5a3557373fa8",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p8-native-image10"
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 8,
+      "element_id": "p8-native-image10",
+      "asset_sha256": "9b8d1bd1af3894e8eec7cea6d26f82ab3aa9146441144bcd3a0be27d096b8586",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "44a043651b251b0119ff7a5fe70c682d3f713a4714089a12e6926c3e4b8ad9e3",
+      "qa_cache_key": "e3b0279ae61368be6130f3ba35e2aa406f56062684a162a6f4ba5a3557373fa8",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Substantially overlapping duplicate renderings of the same decorative food-package photo; no teaching content beyond the already-present native output text."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 55,
+      "element_id": "p55-item566-0",
+      "asset_sha256": "8d785bfa3813d133254265b8329627c6f5e9fc91009962123dd9a46bf4c3f262",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "92a1727de3f8c1c5abff0d958225bb55645641f6070499d84d16f5e488c26d7a",
+      "qa_cache_key": "920e4608c2ade3f8bc79c2e3d3299d0aab666448c53476bf3d0231c3fc7606bb",
+      "action": "represented",
+      "represented_by": [
+        "p55-native-image3"
+      ],
+      "reason": "Verified duplicate rendering of p55-native-image3"
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 29,
+      "element_id": "p29-item276-0",
+      "asset_sha256": "c0a2b5970dccb667783defa5bb12989ff3811f671d32084bf5fa46041061005e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "305781e8ac8874aa39b84467e0532327dbc6bba38838221223f020d6da619f69",
+      "qa_cache_key": "b9fa028883f7d070ef868e661941aa6032c86aa934faa0e9b3f03b75f1e70390",
+      "action": "represented",
+      "represented_by": [
+        "p29-native-image9"
+      ],
+      "reason": "Verified duplicate rendering of p29-native-image9"
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 11,
+      "element_id": "p11-item57-0",
+      "asset_sha256": "9a299bcdcd9e3be2acafec6660e02e0252a1666af17f293eb6114dccc31e556f",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6d872ebc9dd849926eae00ba4d3a402f811173f2f3ff52d8ecc32fe69cf57c56",
+      "qa_cache_key": "bf8d30de32b3b9c2532b4533a60835727f86c09c0bec939a5cbaca1c8de1963e",
+      "action": "represented",
+      "represented_by": [
+        "p11-native-image2"
+      ],
+      "reason": "Verified duplicate rendering of p11-native-image2"
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 38,
+      "element_id": "p38-native-image11",
+      "asset_sha256": "e1dbefe1f3473012de906d8ea250b6e9ee1d44783c49bf91aa21e157794282b6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "f890100244b6b6a13312570ed8cb3d70d3929a67ae33dfb56d3ea955a6a956ae",
+      "qa_cache_key": "3fe4c04418c86f9b276cd9bf1b7775a255247228e4724fd2929bd8c1606a315b",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Document icon ornament for Class1; label already present as native text 'class: Class1'."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 38,
+      "element_id": "p38-native-image12",
+      "asset_sha256": "e1dbefe1f3473012de906d8ea250b6e9ee1d44783c49bf91aa21e157794282b6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "f890100244b6b6a13312570ed8cb3d70d3929a67ae33dfb56d3ea955a6a956ae",
+      "qa_cache_key": "3fe4c04418c86f9b276cd9bf1b7775a255247228e4724fd2929bd8c1606a315b",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Document icon ornament for Class2; label already present as native text 'class: Class2'."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 38,
+      "element_id": "p38-native-image9",
+      "asset_sha256": "e1dbefe1f3473012de906d8ea250b6e9ee1d44783c49bf91aa21e157794282b6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "f890100244b6b6a13312570ed8cb3d70d3929a67ae33dfb56d3ea955a6a956ae",
+      "qa_cache_key": "3fe4c04418c86f9b276cd9bf1b7775a255247228e4724fd2929bd8c1606a315b",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Folder icon ornament for package p1; no teaching content beyond the native text 'Directory/package: p1'."
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-item43-0",
+      "asset_sha256": "71360d2a3876dad526b7d76539a2dd07e2314c55e7a711de5e7ec81d197ca1ea",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2b6d42c89b1c32bbeffe72ab86867dfaf728d2140dd54441c747ce5e53cf2a22",
+      "qa_cache_key": "ce3cd7fef09a8a70c57f645a93646118bb3dbe63f5a335d15e5043d28b7fbf4e",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p5-native-image4"
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-native-image4",
+      "asset_sha256": "4c3953fec7ec32505af4ac84c40abd9a16bafe4a9fbbd1b3b8775b4c005f698a",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2b6d42c89b1c32bbeffe72ab86867dfaf728d2140dd54441c747ce5e53cf2a22",
+      "qa_cache_key": "ce3cd7fef09a8a70c57f645a93646118bb3dbe63f5a335d15e5043d28b7fbf4e",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Butterfly ornament/decoration, not teaching content."
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 58,
+      "element_id": "p58-item523-0",
+      "asset_sha256": "1e7d6d6c7619f6f0393933201a15ebcb0cd2deb38705c537e966201d3180d92f",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "c64f9af7d8a01b6d1c477a4a12f5a2eda69fbf8ea396fd80f43b1c5f87af4d33",
+      "qa_cache_key": "8978b6f76a6f2a944a9fded1583e101b43a6c2dbe75403bf19ff2a3859decc92",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross-out mark used as a visual annotation, not teaching content."
+    },
+    {
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 58,
+      "element_id": "p58-native-image16",
+      "asset_sha256": "381295172da7d8e0697b6d6440ce9145d36215d8e2da98fcfe3cd061e92083f5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "c64f9af7d8a01b6d1c477a4a12f5a2eda69fbf8ea396fd80f43b1c5f87af4d33",
+      "qa_cache_key": "8978b6f76a6f2a944a9fded1583e101b43a6c2dbe75403bf19ff2a3859decc92",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross-out mark used as a visual annotation, not teaching content."
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 28,
+      "element_id": "p28-item267-0",
+      "asset_sha256": "ad8902989d0424b1c6b48cb61b2d2260245eab1f6e52e4671b91a177dd01d0eb",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "93179bcf6177ae56b804e02ef2cf09a7cd9d336728e8f7fc509ff4cea54873d5",
+      "qa_cache_key": "202092f59e8dccb21e5f9dfd8ad742ad0600d29c02cd4067749c68de80421fc2",
+      "action": "represented",
+      "represented_by": [
+        "p28-native-image7"
+      ],
+      "reason": "Verified duplicate rendering of p28-native-image7"
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 46,
+      "element_id": "p46-item458-0",
+      "asset_sha256": "bf4fa006f96c323b2c0f99792b057bed145706c186d020b37a4a9bc0927631a7",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "653507c31094058740eb9532458dadf47d42ebaca1d89e8469d24ccbcf042cdb",
+      "qa_cache_key": "9d70adaafbe20809fd279f45a85a51b6bc0086107caad547bf14aaad25e30cdb",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "This is a green checkmark icon used as a visual marker, not teaching content."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 46,
+      "element_id": "p46-native-image6",
+      "asset_sha256": "b9f52eefd71380a0ce75477eed00f76260056bd2e1311a807d3d2b47e75981a0",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "653507c31094058740eb9532458dadf47d42ebaca1d89e8469d24ccbcf042cdb",
+      "qa_cache_key": "9d70adaafbe20809fd279f45a85a51b6bc0086107caad547bf14aaad25e30cdb",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "This is a red X icon used as a visual marker, not teaching content."
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 20,
+      "element_id": "p20-item241-0",
+      "asset_sha256": "db8b354fa4341d3b488bd40f447fa89d885f32d35ffa8e0a00e16d4a3d7b9c47",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "749a8765c42747f243e968990c92c5ef7f0b59aecdc8bbad07534136fe78bab6",
+      "qa_cache_key": "7998fce19dfe8214587d42089adb5aaa2de3114b7365544a80a23f68bc57dc66",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Small red cross/X mark used as a visual annotation next to the code snippet; no teaching content of its own."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 16,
+      "element_id": "p16-item176-0",
+      "asset_sha256": "734634801193c03e33c01f575993e93e2473b4f54f94fccfa31357cfc1711868",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "c1e41fd75b180199105336d3edd5d8cb9b0943e54add3242050f0892d2def8fd",
+      "qa_cache_key": "c12b91049b096cac83478d67db336202fe61c9aa68b2954e6954ea4283a14425",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross mark used as a visual annotation next to the compile-error call; no teaching content of its own."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 16,
+      "element_id": "p16-native-image11",
+      "asset_sha256": "b9f52eefd71380a0ce75477eed00f76260056bd2e1311a807d3d2b47e75981a0",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "c1e41fd75b180199105336d3edd5d8cb9b0943e54add3242050f0892d2def8fd",
+      "qa_cache_key": "c12b91049b096cac83478d67db336202fe61c9aa68b2954e6954ea4283a14425",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green check mark annotation indicating valid method calls; purely ornamental emphasis."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 16,
+      "element_id": "p16-native-image12",
+      "asset_sha256": "7c1cdda4b21dc0bcd36c0aa7117d4e9877afda52db5f25855093838b020f7af5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "c1e41fd75b180199105336d3edd5d8cb9b0943e54add3242050f0892d2def8fd",
+      "qa_cache_key": "c12b91049b096cac83478d67db336202fe61c9aa68b2954e6954ea4283a14425",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green check mark annotation indicating the valid p1.cookDinner() call; purely ornamental emphasis."
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 54,
+      "element_id": "p54-item513-0",
+      "asset_sha256": "ccf61038a6903952b13a41d7396f808ed0733e5545de0d2fdde32f21dc6f1b33",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "bfea021f4535227efcdc3e0eb8cc17354847cbfccf358270468c05927401da03",
+      "qa_cache_key": "df6929961cbd63d9fd9b3ff87afcf605e727505075a817d4c9dbf66a3f2d95b7",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p54-native-image3"
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 54,
+      "element_id": "p54-native-image3",
+      "asset_sha256": "16cd98e1c75676dcf32b7603fd615987c1ed32cef2ab620185f25c39dae22551",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "bfea021f4535227efcdc3e0eb8cc17354847cbfccf358270468c05927401da03",
+      "qa_cache_key": "df6929961cbd63d9fd9b3ff87afcf605e727505075a817d4c9dbf66a3f2d95b7",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Both images are the same DEMO badge/logo ornament in the top-right corner; no teaching content."
+    },
+    {
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "page": 6,
+      "element_id": "p6-item57-0",
+      "asset_sha256": "51350ed474cc4174fa4ab6ed389111c210a0a47f5c6c5183bcfadb5d0c60eca1",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "d826331a5f904668354907f29a8b5162015e23410ebac758540b19d3eedca4fc",
+      "qa_cache_key": "b47d439960e31259748f7b44f91b170fbb6f7fbd2c300c666acbb79e0cdb5f95",
+      "action": "represented",
+      "represented_by": [
+        "p6-native-image3"
+      ],
+      "reason": "Verified duplicate rendering of p6-native-image3"
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 20,
+      "element_id": "p20-item189-0",
+      "asset_sha256": "bf0cf10f6cdf97480eb86997121884b1b75dda4a20e9978271eee31384deb5a0",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "0ce4a2a1717a460b39e778e3717c463df6272111318b2e3f39be1285e53ab851",
+      "qa_cache_key": "78158aa59cf24957336a0b0ee8ca5c320ce538846c88575a2085986ff73229d9",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p20-native-image7"
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 20,
+      "element_id": "p20-native-image7",
+      "asset_sha256": "703316bb66d489438d00e9592498481590a46b2579f6e2790851f77626d31a23",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "0ce4a2a1717a460b39e778e3717c463df6272111318b2e3f39be1285e53ab851",
+      "qa_cache_key": "78158aa59cf24957336a0b0ee8ca5c320ce538846c88575a2085986ff73229d9",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Substantially overlapping renderings of the same 'DEMO' badge icon; a non-teaching decorative logo/ornament."
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 31,
+      "element_id": "p31-native-image9",
+      "asset_sha256": "381295172da7d8e0697b6d6440ce9145d36215d8e2da98fcfe3cd061e92083f5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "19422b7f674defa24213cccdd3537202f2b37ccf803b1d0102ec096be29e40d8",
+      "qa_cache_key": "db3d755494ed75fd6fb767f205e6129f374d6405e2004b485207a0c953f96be4",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X mark used as a visual warning indicator; no teaching content of its own."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 4,
+      "element_id": "p4-item25-0",
+      "asset_sha256": "ed8bed20eb167db1e9896879c7c9f31d49919ff663aa2d8c9ba82c5a094bde34",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "436d791404672f457af3cc36386bf006e2dab5a791996fd365a58434a0bfd297",
+      "qa_cache_key": "a1d09e7afe09fabc84b8b3090063317cf3453b7009557cdb836c31fb58f52f37",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p4-native-image2"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 4,
+      "element_id": "p4-item28-0",
+      "asset_sha256": "e4bd35a69ac19c697e618eb7ed8b383bdb960f2643f6d3e9230f19429ba9b14a",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "436d791404672f457af3cc36386bf006e2dab5a791996fd365a58434a0bfd297",
+      "qa_cache_key": "a1d09e7afe09fabc84b8b3090063317cf3453b7009557cdb836c31fb58f52f37",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green checkmark icon marking the solution; ornament/icon with no teaching content beyond the adjacent native text."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 4,
+      "element_id": "p4-native-image2",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "436d791404672f457af3cc36386bf006e2dab5a791996fd365a58434a0bfd297",
+      "qa_cache_key": "a1d09e7afe09fabc84b8b3090063317cf3453b7009557cdb836c31fb58f52f37",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon marking the bad example; ornament/icon with no teaching content beyond the adjacent native text."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 6,
+      "element_id": "p6-item41-0",
+      "asset_sha256": "91a80071e3b598be85f740aea005d5878b3b37202b0bec3cae1011d15db3e21d",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "bbc29cbc5d0f37b1a33a859906b9bb13e978970c3c77f5e5351958132f20e916",
+      "qa_cache_key": "217a4dc80356fbeab7d6563b3273ad8845e3e0798f0ccb646090bd4d631b737f",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p6-native-image2"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 6,
+      "element_id": "p6-item44-0",
+      "asset_sha256": "d852178e84a5c4488e776d44a2fdef8e8c181a6ffe324bb50408aa9c955d1a02",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "bbc29cbc5d0f37b1a33a859906b9bb13e978970c3c77f5e5351958132f20e916",
+      "qa_cache_key": "217a4dc80356fbeab7d6563b3273ad8845e3e0798f0ccb646090bd4d631b737f",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green check icon marking the solution; ornament only, no teaching content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 6,
+      "element_id": "p6-native-image2",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "bbc29cbc5d0f37b1a33a859906b9bb13e978970c3c77f5e5351958132f20e916",
+      "qa_cache_key": "217a4dc80356fbeab7d6563b3273ad8845e3e0798f0ccb646090bd4d631b737f",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross icon marking the bad example; ornament only, no teaching content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 7,
+      "element_id": "p7-item50-0",
+      "asset_sha256": "3976edecf5e96645da3443044f6fd19985d7d52d133ce9ca5ca3161218807926",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "9aba00bf637d9233759f73842395d1cff1e0995a5cccd401e7e57ddf50e49b43",
+      "qa_cache_key": "e73408c260183096039936676bd037e65852df4c0d1db0f58ae55ba6234b2146",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p7-native-image2"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 7,
+      "element_id": "p7-item53-0",
+      "asset_sha256": "ae2da7014fcfda73b8db933be4087124513449d6e73fff5f9f6aee2ee56dec8a",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "9aba00bf637d9233759f73842395d1cff1e0995a5cccd401e7e57ddf50e49b43",
+      "qa_cache_key": "e73408c260183096039936676bd037e65852df4c0d1db0f58ae55ba6234b2146",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green check icon marking the solution; ornament, not teaching content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 7,
+      "element_id": "p7-native-image2",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "9aba00bf637d9233759f73842395d1cff1e0995a5cccd401e7e57ddf50e49b43",
+      "qa_cache_key": "e73408c260183096039936676bd037e65852df4c0d1db0f58ae55ba6234b2146",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon marking the bad example; ornament, not teaching content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 11,
+      "element_id": "p11-item86-0",
+      "asset_sha256": "78d0027f869deecefffc2a6dc041de8f3d39086aeb232e4cd78405dac81debce",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "716380e3b6a9a3adcca36132e11fb00a0b89019ba01928f06c35b9bb2c7d63b4",
+      "qa_cache_key": "772ffc6cb4c5089fd13e9976632a9196688e0221fbe6ded5abc15d9a919a09a2",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p11-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 11,
+      "element_id": "p11-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "716380e3b6a9a3adcca36132e11fb00a0b89019ba01928f06c35b9bb2c7d63b4",
+      "qa_cache_key": "772ffc6cb4c5089fd13e9976632a9196688e0221fbe6ded5abc15d9a919a09a2",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon used as a decorative marker next to the 'Example:' heading; no teaching content of its own."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 9,
+      "element_id": "p9-item104-0",
+      "asset_sha256": "d943911d6c3a5a12fd0fea2d6bb26b94181c2188106ea3a91c0d485692eaac8a",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "48d1a91dc9c4bffb116a7df586a1f63ff856268794264549788a6b467b1da400",
+      "qa_cache_key": "0e9f74a100d80599d00c4f623c0a085400d56d25dc696a356e1ce0b2db47b798",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Small red X error marker icon; decorative indicator, no teaching content of its own."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 9,
+      "element_id": "p9-item110-0",
+      "asset_sha256": "270bafc20e0ed7035ec28a3bf1ea7c4aaae9cdbd701ad3157f3dac50cde6ffb7",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "48d1a91dc9c4bffb116a7df586a1f63ff856268794264549788a6b467b1da400",
+      "qa_cache_key": "0e9f74a100d80599d00c4f623c0a085400d56d25dc696a356e1ce0b2db47b798",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Small red X error marker icon; decorative indicator, no teaching content of its own."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 32,
+      "element_id": "p32-item349-0",
+      "asset_sha256": "6dc3ec2e1c363d787ed79b0b6d0876fc4302077ad7de8829cf1e29dd3d96e727",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "d791c40436d5ce403ebe8ccb2b10a80786bffd18f5b8c1bdf9c23208ae7c8a1b",
+      "qa_cache_key": "48a673c869c30555bf81c9c1f281343697ee3d6b0b913c4c2509174345040364",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "The pending image is the University of Auckland logo, a non-teaching institutional mark."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 11,
+      "element_id": "p11-item119-0",
+      "asset_sha256": "b58865e79539ff6c2092f0f721b0fd0a532450cf7391dac44d0c36ca5199f6ee",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "48b36a3dbe4ce535526ded693a1a432bcaa256d0859d731c311774eefb7ad0d4",
+      "qa_cache_key": "6a1192b917c985bd393801f42e0451ad75f0bff9e2e004ce7658ea7edb28d48d",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X mark over the old-version code; a non-teaching annotation/ornament."
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 11,
+      "element_id": "p11-native-image7",
+      "asset_sha256": "381295172da7d8e0697b6d6440ce9145d36215d8e2da98fcfe3cd061e92083f5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "48b36a3dbe4ce535526ded693a1a432bcaa256d0859d731c311774eefb7ad0d4",
+      "qa_cache_key": "6a1192b917c985bd393801f42e0451ad75f0bff9e2e004ce7658ea7edb28d48d",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X mark over the words.add(new Point...) line; a non-teaching annotation/ornament."
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 18,
+      "element_id": "p18-item169-0",
+      "asset_sha256": "bf0cf10f6cdf97480eb86997121884b1b75dda4a20e9978271eee31384deb5a0",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ba89a4039f6fe4df53c3463a180cea9504b5492ebd0a98dbf45cf1874aa0bb3f",
+      "qa_cache_key": "2f64cae7e0fb75c4ae5b7fe45149003bd378a23d7e307d22534181a0ed3ad467",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p18-native-image7"
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 18,
+      "element_id": "p18-native-image7",
+      "asset_sha256": "703316bb66d489438d00e9592498481590a46b2579f6e2790851f77626d31a23",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ba89a4039f6fe4df53c3463a180cea9504b5492ebd0a98dbf45cf1874aa0bb3f",
+      "qa_cache_key": "2f64cae7e0fb75c4ae5b7fe45149003bd378a23d7e307d22534181a0ed3ad467",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Both images are the same 'DEMO' badge icon in the top-right corner; a non-teaching ornament/logo."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 4,
+      "element_id": "p4-native-image4",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ee130f9dd994b2bd5f4dd79a9b56ce8ec588b85c836f13594280796cd29276d1",
+      "qa_cache_key": "939a5420ab94231734f720354c63ae1c8ae39e5df3edae9aa770c94472282720",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green checkmark icon is a decorative status marker; the associated code text is already present as native text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 4,
+      "element_id": "p4-native-image5",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ee130f9dd994b2bd5f4dd79a9b56ce8ec588b85c836f13594280796cd29276d1",
+      "qa_cache_key": "939a5420ab94231734f720354c63ae1c8ae39e5df3edae9aa770c94472282720",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon is a decorative status marker; the associated code text is already present as native text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 6,
+      "element_id": "p6-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "83df09dc41f832c5d2cbf0313fe7d48992550688d0b633a9d8bcbd04852a3f50",
+      "qa_cache_key": "5edd5f8c2796c3ff43616ca33a83dff378464f23ecdeb7e2a7229b56918def39",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon is a decorative status marker accompanying the existing native text 'String data1;'."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 6,
+      "element_id": "p6-native-image4",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "83df09dc41f832c5d2cbf0313fe7d48992550688d0b633a9d8bcbd04852a3f50",
+      "qa_cache_key": "5edd5f8c2796c3ff43616ca33a83dff378464f23ecdeb7e2a7229b56918def39",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon is a decorative status marker accompanying the existing native text 'String data2;'."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 7,
+      "element_id": "p7-native-image2",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "e1a62ff779a92c0131dba87a8e40ef950971354c27311bb32b640bc3f5ca630b",
+      "qa_cache_key": "45a6d834d90e37cc2e460573230961e9829a601e751ee8154ad0ed3c7fc4c6a9",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross bullet marker; decorative icon, no teaching content beyond the adjacent native text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 7,
+      "element_id": "p7-native-image4",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "e1a62ff779a92c0131dba87a8e40ef950971354c27311bb32b640bc3f5ca630b",
+      "qa_cache_key": "45a6d834d90e37cc2e460573230961e9829a601e751ee8154ad0ed3c7fc4c6a9",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross bullet marker; decorative icon, no teaching content beyond the adjacent native text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 10,
+      "element_id": "p10-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "d51950193759d7133aad0cab020a73e34609c529809cb6ceec4ab1d2c4af534c",
+      "qa_cache_key": "9b2299a53dd86637105e105ee112ac86919fbbfb8704bf77010d5e8082070be7",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross icon is a non-teaching status marker; the associated code line is already present as native text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 10,
+      "element_id": "p10-native-image5",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "d51950193759d7133aad0cab020a73e34609c529809cb6ceec4ab1d2c4af534c",
+      "qa_cache_key": "9b2299a53dd86637105e105ee112ac86919fbbfb8704bf77010d5e8082070be7",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red cross icon is a non-teaching status marker; the associated code line is already present as native text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 5,
+      "element_id": "p5-item34-0",
+      "asset_sha256": "9b180c7c74ed8558c19e48a2cb678b0d8c75c88956f371835bc02df9af3da199",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "eda8d26397b5d5c401a51de92527bc859ef4b26f4d0bd672db42b37b1a0f41fe",
+      "qa_cache_key": "db81f13edb59797d7cfe327d015a37d1c1fb12de13b3743c3833ac9eae0ed7f7",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green checkmark icon marking the correct example; ornament only, no teaching content beyond the adjacent native code text."
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 5,
+      "element_id": "p5-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "eda8d26397b5d5c401a51de92527bc859ef4b26f4d0bd672db42b37b1a0f41fe",
+      "qa_cache_key": "db81f13edb59797d7cfe327d015a37d1c1fb12de13b3743c3833ac9eae0ed7f7",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon marking the incorrect example; ornament only, no teaching content beyond the adjacent native code text."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 10,
+      "element_id": "p10-item76-0",
+      "asset_sha256": "9f6d6365f6395d21616206f30d3acfee820f3984defb48eb8d475fcc6be9b4fa",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "7af4af40e9cde05db9b56c826db0a070b2561c1422f05507a02a5a250b235034",
+      "qa_cache_key": "e9e7c1bfafa085b1386686b25581648562feee78b1428444ca0d3a5e54c92caf",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p10-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 10,
+      "element_id": "p10-item80-0",
+      "asset_sha256": "d4685983a036fae47d22b4c061c9590ec1902436db42890f9e469430a62b88da",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "7af4af40e9cde05db9b56c826db0a070b2561c1422f05507a02a5a250b235034",
+      "qa_cache_key": "e9e7c1bfafa085b1386686b25581648562feee78b1428444ca0d3a5e54c92caf",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green checkmark icon used as a bullet/ornament next to the 'Solution:' heading; no teaching content of its own."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 10,
+      "element_id": "p10-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "7af4af40e9cde05db9b56c826db0a070b2561c1422f05507a02a5a250b235034",
+      "qa_cache_key": "e9e7c1bfafa085b1386686b25581648562feee78b1428444ca0d3a5e54c92caf",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon used as a bullet/ornament next to the 'Example:' heading; no teaching content of its own."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-item137-0",
+      "asset_sha256": "74c547e25e74107253fd4241f25459052608537847d2f464534aaca9271d1231",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "538f0421040df98ca6bcbedc6acacac75939e578cda8f90531eb9b5634123090",
+      "qa_cache_key": "df6bf22f50a54bfa21c6981ec32057bacf7ac80eee77ed1060795d8100f9084e",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Product photo of a microwave dinner box used as illustration; no teaching content beyond the already-present native text list."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-item138-0",
+      "asset_sha256": "0697d6d0c9b0d3aec3b24715ff65b2bb3a525ca9171a0cc54e0ce2e2472569b5",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "538f0421040df98ca6bcbedc6acacac75939e578cda8f90531eb9b5634123090",
+      "qa_cache_key": "df6bf22f50a54bfa21c6981ec32057bacf7ac80eee77ed1060795d8100f9084e",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Roast chicken dinner photo used as illustration; no teaching facts."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-native-image5",
+      "asset_sha256": "96229d0b3086ec183292136e19389034cd1b4b449129ad9676a1761183539227",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "538f0421040df98ca6bcbedc6acacac75939e578cda8f90531eb9b5634123090",
+      "qa_cache_key": "df6bf22f50a54bfa21c6981ec32057bacf7ac80eee77ed1060795d8100f9084e",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Pizza product photo used as illustration; no teaching facts."
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-native-image7",
+      "asset_sha256": "9b8d1bd1af3894e8eec7cea6d26f82ab3aa9146441144bcd3a0be27d096b8586",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "538f0421040df98ca6bcbedc6acacac75939e578cda8f90531eb9b5634123090",
+      "qa_cache_key": "df6bf22f50a54bfa21c6981ec32057bacf7ac80eee77ed1060795d8100f9084e",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Fried chicken photo used as illustration; no teaching facts."
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 17,
+      "element_id": "p17-item106-0",
+      "asset_sha256": "fb98ca62b731ca685bd0284d4b26cc31c5332647022048f008cc24a9b6e848a4",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ad70f98f325c61cb1dabb259df070c09afaac07bb03b983e774e87495ee2ea3b",
+      "qa_cache_key": "03c19c758a1cb290482d01575a721bc19488ebe1b74b388f21ee2b3d58af5ca8",
+      "action": "represented",
+      "represented_by": [
+        "p17-native-image2"
+      ],
+      "reason": "Verified duplicate rendering of p17-native-image2"
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 26,
+      "element_id": "p26-item242-0",
+      "asset_sha256": "f8a6fc9159b3a3fb65112f4de2896300703a5346c847ff562df5c2f03dcf0004",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "25fde953f4ec8bb8b13d38b7bad138731b3dfb2851a8f70ba399408684c6ffde",
+      "qa_cache_key": "1b3da9e8deb69c0888b6850322ca5fd8a1276218c1813e8f0d33757598ccf9fc",
+      "action": "represented",
+      "represented_by": [
+        "p26-native-image3"
+      ],
+      "reason": "Verified duplicate rendering of p26-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 8,
+      "element_id": "p8-item59-0",
+      "asset_sha256": "ad201eb4f5f5ba135082413626578487e1319be38e47d79590a77760899047f9",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "85f25a7d51d2f9bdfb47752631ed0a04f1a1702146127318fad43bac76e10ed7",
+      "qa_cache_key": "cd1fe793641924cd24da79911a4d3e9690e3a8812a6508fe3ea43647ac2f155c",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p8-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 8,
+      "element_id": "p8-item62-0",
+      "asset_sha256": "d69044538d55f3ac13382aea61dd32af6921c59ca8d54fb9eae0e2f758481367",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "85f25a7d51d2f9bdfb47752631ed0a04f1a1702146127318fad43bac76e10ed7",
+      "qa_cache_key": "cd1fe793641924cd24da79911a4d3e9690e3a8812a6508fe3ea43647ac2f155c",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Small green checkmark icon marking the Solution heading; decorative ornament with no additional teaching content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 8,
+      "element_id": "p8-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "85f25a7d51d2f9bdfb47752631ed0a04f1a1702146127318fad43bac76e10ed7",
+      "qa_cache_key": "cd1fe793641924cd24da79911a4d3e9690e3a8812a6508fe3ea43647ac2f155c",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Substantially overlapping renderings of the same small red X icon marking the Example heading; decorative teaching ornament."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 12,
+      "element_id": "p12-item95-0",
+      "asset_sha256": "0c7c4ae69c0e8ace39e6f1846d2b9b10fb8ea2528082f411f9674daed5d1f639",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2920bece25558a28cb93d40d3e6b56764394aebccc9cf5793381e56104e278f0",
+      "qa_cache_key": "cc37e6b90e8791609fedcf9bdc9df2a96478215dca62746b8d704a6cc970641d",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p12-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 12,
+      "element_id": "p12-item98-0",
+      "asset_sha256": "8dcd4302397815815d2705c8287c7a8e8a314fb5fb49215621d5ed589a275ba2",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2920bece25558a28cb93d40d3e6b56764394aebccc9cf5793381e56104e278f0",
+      "qa_cache_key": "cc37e6b90e8791609fedcf9bdc9df2a96478215dca62746b8d704a6cc970641d",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green check icon marking the good solution; decorative teaching ornament, no textual content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 12,
+      "element_id": "p12-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "2920bece25558a28cb93d40d3e6b56764394aebccc9cf5793381e56104e278f0",
+      "qa_cache_key": "cc37e6b90e8791609fedcf9bdc9df2a96478215dca62746b8d704a6cc970641d",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon marking the bad example; decorative teaching ornament, no textual content."
+    },
+    {
+      "source": "01ExpressionsSelection.pdf",
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "page": 22,
+      "element_id": "p22-item213-0",
+      "asset_sha256": "968c1a56a8e772a61743f9ae185172a83a33a93cb85be8c7722e0c0d0091b2cc",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "ab08bcd0e37f8a70f06e64b258e5d11d199d451068416166a115ea32c455ddf4",
+      "qa_cache_key": "a960a13bc43836f0dae0f7ee8020bf6379e8453b0c9438266da9f0a1bc932d33",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red exclamation-mark warning icon is a decorative ornament, not teaching content; the precedence table is already preserved by native table element p22-item215-0."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 5,
+      "element_id": "p5-item33-0",
+      "asset_sha256": "a9ab7ac9e02b2a73f491346a85fdc7a7212ec572bfbf769fba792b983d7cd9fa",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "07e2a8c93a7f78f2198fbb9da92fe9a0b0f4fa1770bdb3711f5a72427c6e7d90",
+      "qa_cache_key": "7bf04b9a701a9876562447532d0d626de7b1619beaff94b94a0f9c87c5987271",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p5-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 5,
+      "element_id": "p5-item36-0",
+      "asset_sha256": "4fcf8bf085ad645b3acabad469df434ae4a8d86c17765a941872ec2409564139",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "07e2a8c93a7f78f2198fbb9da92fe9a0b0f4fa1770bdb3711f5a72427c6e7d90",
+      "qa_cache_key": "7bf04b9a701a9876562447532d0d626de7b1619beaff94b94a0f9c87c5987271",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green checkmark icon used as a visual marker for the Solution heading; no teaching content beyond the adjacent native text."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 5,
+      "element_id": "p5-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "07e2a8c93a7f78f2198fbb9da92fe9a0b0f4fa1770bdb3711f5a72427c6e7d90",
+      "qa_cache_key": "7bf04b9a701a9876562447532d0d626de7b1619beaff94b94a0f9c87c5987271",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon used as a visual marker for the Example heading; no teaching content beyond the adjacent native text."
+    },
+    {
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 8,
+      "element_id": "p8-item87-0",
+      "asset_sha256": "48e57bdcd4b680d2f72953fd947eb2801f1d5395bc331a3b596e9e58ab56f093",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6793d415e527a2b026ddc95585380355574f128bebf0e250b0477fc32ccbbefe",
+      "qa_cache_key": "47fdb8773bba7949e00bb99a15946020d41306c5bf2b79c854568a490dd7ccec",
+      "action": "represented",
+      "represented_by": [
+        "p8-native-image5"
+      ],
+      "reason": "Verified duplicate rendering of p8-native-image5"
+    },
+    {
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 8,
+      "element_id": "p8-item91-0",
+      "asset_sha256": "088d28dcabd7a32745c743cb077ec20141813b7e2f9e974d65d1472a095c2b90",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "6793d415e527a2b026ddc95585380355574f128bebf0e250b0477fc32ccbbefe",
+      "qa_cache_key": "47fdb8773bba7949e00bb99a15946020d41306c5bf2b79c854568a490dd7ccec",
+      "action": "represented",
+      "represented_by": [
+        "p8-native-image6"
+      ],
+      "reason": "Verified duplicate rendering of p8-native-image6"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 9,
+      "element_id": "p9-item68-0",
+      "asset_sha256": "d90ba87f18ec2109e54fd89797bdb3843a50d2478e3e9122eb511bdaa7aa22b6",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "900cfe27dc6ddb3fdd4a12919c2d364b53797e2004b273e6a11f9433609763b1",
+      "qa_cache_key": "d9b36cc3d9761d147c05d7829ee46b3922935d2ac1dce4e92c5705e64a6dc23a",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Verified duplicate rendering of p9-native-image3"
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 9,
+      "element_id": "p9-item71-0",
+      "asset_sha256": "5c39883efa70fcf1b874555aa3861981cc6ca12d0d98a8ebb30ebc9e8ebfe230",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "900cfe27dc6ddb3fdd4a12919c2d364b53797e2004b273e6a11f9433609763b1",
+      "qa_cache_key": "d9b36cc3d9761d147c05d7829ee46b3922935d2ac1dce4e92c5705e64a6dc23a",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Green checkmark icon used as a bullet marker next to 'Solution:'; purely ornamental, no teaching content."
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 9,
+      "element_id": "p9-native-image3",
+      "asset_sha256": "29045f227b52762539f39b95a528ad6fb077a8b540dc653931df994fe27adb8e",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "900cfe27dc6ddb3fdd4a12919c2d364b53797e2004b273e6a11f9433609763b1",
+      "qa_cache_key": "d9b36cc3d9761d147c05d7829ee46b3922935d2ac1dce4e92c5705e64a6dc23a",
+      "action": "decorative",
+      "represented_by": [],
+      "reason": "Red X icon used as a bullet marker next to 'Example:'; purely ornamental, no teaching content."
+    },
+    {
+      "source": "00Course.pdf",
+      "source_sha256": "5f3d8792ab7ccca298a5d7214236077236d53f1550adffde8312da9d0e2b6a8b",
+      "page": 7,
+      "element_id": "p7-item73-0",
+      "asset_sha256": "f01440c190a4a422418697583094d7cfcb39711a05008e9c1c0d8f6bce6042fb",
+      "verified_against_image": true,
+      "verification_method": "deepseek_two_pass_visual_recovery",
+      "recovery_cache_key": "adb8396c378b034bb10fdf047f640bcee960bdecd60815e7cc6f5426d5340586",
+      "qa_cache_key": "3b0f78cb40389ca1c65cdebd9a532b6cc8452200ab233cc3909302669233df5a",
+      "action": "represented",
+      "represented_by": [
+        "p7-native-image4"
+      ],
+      "reason": "Verified duplicate rendering of p7-native-image4"
+    }
+  ]
+}
