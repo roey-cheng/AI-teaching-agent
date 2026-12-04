@@ -1,0 +1,12 @@
+{
+  "parent_target": 1200,
+  "parent_max": 2400,
+  "child_target": 256,
+  "child_max": 512,
+  "overlap": 0,
+  "max_window_pages": 4,
+  "max_model_requests": 20,
+  "model_budget_usd": 0.1,
+  "model": "deepseek-flash",
+  "model_max_output": 1200
+}

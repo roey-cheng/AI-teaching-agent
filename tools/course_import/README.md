@@ -49,6 +49,54 @@ uv run --project tools/course_import course-import report --output data/course_i
 
 本地 Docling 模型权重不包含在 Git 或缓存指纹中；如果手动更换了权重缓存，请使用新的 `--output` 目录重新解析，避免沿用旧模型结果。
 
+## 离线原生文字补全
+
+在 WSL 活跃项目根目录运行下面的命令，直接读取 PDF 原生文字层并与既有解析结果对照，不重跑 Docling，不执行 OCR 或任何模型/API 调用：
+
+```bash
+PYTHONPATH=tools/course_import/src \
+  ~/.local/share/ai-teaching-runtime/review-validation-venv/bin/python \
+  -m course_import.native_audit \
+  --source data/course_materials \
+  --parsed data/course_imports/phase1 \
+  --output data/course_imports/native-audit-20261123
+```
+
+结果写入独立派生目录，包含原生全文、文字对照、优先缺口清单和补全文字的文档；原解析缓存、原图和审核数据均不改动。派生文档的图片路径仍引用原解析目录中 `base_object` 对应对象下的资源，不相对于新的派生文档目录解析。原结果完全没有文字的页面可补入无坐标的原生全文；部分文字的差异只保留为候选，不盲目拼接正文，也不等于已确认缺失。文字匹配不证明图意、表格结构、可见性或阅读顺序完整，结果仍不可发布。
+
+## 优先缺口补充结果
+
+`data/course_imports/gap-fill-20261124/` 保存本轮 16 页的原页预览、页码与文件哈希，以及 AI 对照原图生成的表格、图中关系和不确定项。原生文字继续复用已有结果；这批需要补充的是图中的结构化内容。
+
+`gap_repair` 校验这些补充记录与原文件、原生提取版本的对应关系，输出独立派生文档：
+
+```bash
+PYTHONPATH=tools/course_import/src \
+  ~/.local/share/ai-teaching-runtime/review-validation-venv/bin/python \
+  -m course_import.gap_repair \
+  --source data/course_materials \
+  --audit data/course_imports/native-audit-20261123 \
+  --batch data/course_imports/gap-fill-20261124 \
+  --output data/course_imports/gap-fill-20261124/repaired
+```
+
+在 WSL 运行。派生页的 `supplemental_extractions` 保存补充内容及来源；原元素、原生全文和人工审核状态保持不变。`ai_checked` 表示 AI 已对照原图，仍不等于人工验收或整份课件完整。存在不确定项时单独标记；仅建议 OCR 而没有实际结果的记录保持待处理状态。
+
+本模块负责校验和汇总，不发起 OCR 或外部模型调用。本轮新增外部 API 调用为零；当前助手视觉处理和开发对话的 token 没有独立计量，不能据此宣称总模型成本为零。16 页只覆盖已有优先清单，未证明其余页面完整，也未接入 chunking 或检索。
+
+本地 OCR 对照工具 `ocr_probe` 在 WSL 独立环境 `~/.local/share/ai-teaching-runtime/course-ocr-venv` 运行；本轮实测版本为 RapidOCR 3.10.0 / ONNX Runtime 1.32.0，不修改后端或审核台依赖：
+
+```bash
+PYTHONPATH=tools/course_import/src \
+  ~/.local/share/ai-teaching-runtime/course-ocr-venv/bin/python \
+  -m course_import.ocr_probe \
+  --batch data/course_imports/gap-fill-20261124 \
+  --pages p01,p03,p04,p05,p06 \
+  --output data/course_imports/gap-fill-20261124/ocr-probe-new
+```
+
+输出包含裁剪区域、文字框坐标、识别置信度和耗时；输出目录必须不存在，以保留已有证据。它只验证文字识别，不自动恢复表格行列，也不替换视觉补充。实际对照结论保存在批次目录的 `results.md` 与 `ocr-assessment.json`；OCR 分数不作为内容完整性的证明。依赖与用法来源：[RapidOCR 官方项目](https://github.com/RapidAI/RapidOCR)。
+
 ## 看哪里
 
 | 输出 | 用途 |
@@ -65,21 +113,44 @@ PDF 的 `native_images` 另外保留文件里的原始图像流。若 Docling �
 
 ## 人工审核工作台
 
-不要在编辑器里阅读 `report.html` 源代码。启动本地工作台：
+不要在编辑器里阅读 `report.html` 源代码。当前审核入口是 Mac 的 <http://127.0.0.1:59642>，通过 SSH 转发到华硕 WSL 的 `127.0.0.1:18765`；Mac 只编辑代码和浏览页面。首次打开需使用含临时访问令牌的完整链接，保留 `#token=...`，不要公开分享。
+
+**当前开发机入口与重启：** 活跃目录是 WSL `/home/ruyi/projects/AI-teaching-agent-runtime`，读取其中的 `data/course_materials` 和 `data/course_imports/phase1`，今后的决定只写入 WSL。当前审核进程独立在后台运行，不是 systemd 服务，也不会随开机自动启动。启动日志及该次启动的新令牌位于 WSL `~/.local/share/ai-teaching-runtime/course-review/server.log`，PID 文件在同目录；Mac 隧道控制 socket 为 `/private/tmp/ai-teaching-course-review.sock`。
+
+需要重启时，先确认原审核进程已停止，再在 **WSL 终端**使用下面的启动入口（前台运行，`Ctrl+C` 停止；启动输出会给出新令牌）：
 
 ```bash
-uv run --project tools/course_import course-import review \
+cd /home/ruyi/projects/AI-teaching-agent-runtime
+PYTHONPATH=tools/course_import/src \
+  /home/ruyi/.local/share/ai-teaching-runtime/review-validation-venv/bin/python \
+  -m course_import.cli review \
   --source data/course_materials \
-  --output data/course_imports/phase1
+  --output data/course_imports/phase1 \
+  --port 18765 --no-open
 ```
 
-命令会打开浏览器并一直运行；终端按 `Ctrl+C` 停止。默认只列出未作整页决定且优先级至少 90 的页面，当前整批是 18 页，不要求先翻完 652 页。取消“只看高优先级”后可处理组合布局、普通图片候选、重复装饰和未触发检查规则的抽查页。未触发规则不代表内容无误或已审核。快捷键 `j` / `k` 切换下一项/上一项。
+这个轻量环境用于读取既有解析缓存，不代表完整 Docling 解析环境已经安装。普通代码同步不复制 `data/`。Mac 的原课件、解析结果和决定现在是切换备份，不应重新作为活跃审核台写入；切换前的 14 项决定已原样校验，备份保存在 Mac 项目下 `data/course_imports/phase1/review-backups/before-v2-20261123T110602Z/`。
 
-PDF 左侧显示本地生成的页面预览。PPTX 显示根据原生坐标重建的结构预览，不启动任何 Office 软件，也不声称等同于 PowerPoint 的最终画面。右侧可以对整页或单个元素选择“直接使用、排除、需要 OCR、视觉理解、整页理解”。“相同图片全部排除”适合确认后的重复校徽/装饰，决定按图片哈希作用于所有引用。
+左侧是 PDF 原页预览，右侧同时显示真正提取出的文字、代码、表格和图片。图片里看得见字，不表示这些字已经提取成文字。PPTX 左侧仍是按原生坐标重建的结构预览，不启动 Office 软件，也不等同于 PowerPoint 的最终画面；可见性和复杂布局需对照原文件确认。点击内容旁的“在原页定位”可以查看其位置，文字汇总保留提取出的换行。
 
-决定实时保存到 `review-decisions.json`，只存文档 ID、页码、元素 ID、决定、备注和时间；不改解析结果。审核工作台只绑定本机回环地址，使用临时访问令牌，不提供公网服务。它仍是本地管理员工具，不适合作为公开上传/多人协作系统。
+逐项核对时只需选择四个按钮之一，点击后立即保存：
 
-“已作整页决定”只统计有整页决定的页数，选择“需要 OCR/视觉理解/整页理解”也计入，不表示后续处理已完成；只对元素或重复图片作决定不会增加该页数。“已保存 … 项决定”则统计所有层级的决定。现有 `review-decisions.json` 格式及解析清单中的状态不变。
+- **内容正确**：保留这项内容。
+- **需要补充**：发现漏字、表格缺内容、图意缺失等问题，可备注具体位置。
+- **不需要**：排除装饰、重复校徽或不应用于检索的内容。
+- **暂不确定**：留下待复核项，不必马上判断。
+
+“补识别文字、解释这张图、结合整页解释”放在可选处理建议中，只记录意向，不执行 OCR 或模型请求。“相同图片都不需要”按图片哈希作用于引用该图片的各页，也可以撤销。现有整页、元素和同图决定及备注继续保留；生效优先级为 **元素决定 → 同图决定 → 旧整页意向**。旧整页决定单独展示，不要求再给整页选择一次技术处理方式。
+
+默认查看待核对且优先级至少 90 的页面。筛选可切换“已核对，待补处理”或“全部页面”，也可取消高优先级限制。未触发检查规则不代表内容无误。“只看未确认内容”默认关闭；开启后隐藏的内容仍计入整页进度。快捷键 `j` / `k` 对应先跳过/上一页，跳过不会保存为已核对。
+
+开启“全部内容逐项确认后自动下一页”时，只有本页**所有元素都有元素级或同图决定**才自动完成并前进；旧整页决定不计作逐项确认。有待补充项也可以完成这一轮核对，但页面仍保留在“已核对，待补处理”。尚未逐项看完时，可明确点击“保存待处理并下一页”，将本页核对状态单独记录为已核对，同时保留未确认数量和后续问题。空结果、空表格、缺失文字或尚未理解的教学图不会因此成为提取合格的内容。
+
+元素备注随该项按钮选择保存；“本页核对备注”在完成本页时保存，包括最后一项触发的自动下一页。保存失败时停留在当前页，未成功保存的决定不会计入进度。可从筛选返回已核对页，修改决定或点击“重新核对”。“已核对页数”只描述审核进度，“待补处理页数”描述仍需补充的内容，两者都不表示已经执行补提取或发布。
+
+内容决定仍保存到 schema 1 的 `review-decisions.json`，不改原解析结果；独立的 `review-progress.json` 保存主动完成/重新核对状态、页备注，以及源文件哈希、解析结果哈希和相关决定的签名，用于识别核对记录是否仍对应当前内容。旧决定保留可查；已有进度绑定的课件或解析版本变化后需要重新核对。不要把 `checked` 或界面中的“已核对”当成 `publishable`：目前没有执行 OCR、视觉模型、Embedding、数据库写入或 RAG 发布，解析结果仍未发布。
+
+审核工作台仅监听 WSL 回环地址，使用临时访问令牌；它是私有管理员工具，不是公网上传或多人协作系统。旧服务继续使用旧页面；新版页面连接到不支持新版协议的服务时会提示只读，需使用新版服务入口。
 
 HTML 是静态离线报告，转义文本、禁止脚本和远程资源；原始课件和所有报告默认 Git 忽略，不提交、不上传。不记录设备信息或本地绝对路径。报告包含课程原文，仍应视为私有资料。
 
@@ -109,3 +180,7 @@ uv run --project tools/course_import ruff format --check tools/course_import
 ```
 
 测试使用临时合成文件和模拟解析结果，不需要课程原件或模型服务。实际课件验证结果保存在忽略目录，不属于测试固件。
+
+## 父子切片入口
+
+主题父子切片、来源校验、预算控制及离线回取的运行方式见 [CHUNKING.md](CHUNKING.md)。新增 `chunk` / `resolve` 命令读取已有产物，不重新解析PDF，不接入向量库或聊天。

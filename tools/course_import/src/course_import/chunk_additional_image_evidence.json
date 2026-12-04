@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "scope": "Seven small UML relations transcribed from exact asset pixels; six verified teaching-equivalent diagrams mapped to exact native elements. No OCR-only inference and no external API call. The already-transcribed Object_Oriented_Software_Modelling p13 asset is intentionally omitted.",
+  "transcriptions": [
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 12,
+      "element_id": "p12-native-image2",
+      "id": "assistant-local-relations-da6e6f15e5646b2d1285",
+      "asset_sha256": "da6e6f15e5646b2d12857edfce1147e48777caeafd6ed911a7a001513c739529",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Class boxes: Borrower (name shown in italics), Student, Staff. Solid lines from Student and Staff join below Borrower and end in a hollow triangular arrowhead pointing to Borrower. Both Student and Staff are shown as specializations of Borrower."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 15,
+      "element_id": "p15-item97-0",
+      "id": "assistant-local-relations-9c7f21fb0420b488e2ba",
+      "asset_sha256": "9c7f21fb0420b488e2bae175e7986e12f6217b4ab616fdccbe3c2dd00bec11a0",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Four separate association examples, each drawn as a plain solid line between its class boxes:\n1. Customer — BankAccount. The association name owns has a small filled right-pointing triangle next to the name.\n2. Person — Vehicle. The association name registers has a small filled right-pointing triangle next to the name.\n3. Borrower — Book. The association name borrows has a small filled right-pointing triangle next to the name.\n4. Person — Vehicle. The role label registeredKeeper is placed near the Person end of the line.\nThe triangles beside owns/registers/borrows indicate the reading direction of the association names; no arrowheads are drawn at the class endpoints of these four lines."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 18,
+      "element_id": "p18-native-image2",
+      "id": "assistant-local-relations-ee4adb177ffade4a7126",
+      "asset_sha256": "ee4adb177ffade4a71263e75a0b2c70522b3c7b06e306e26e97d49c7f03bb3d6",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Degree — Course association. A hollow diamond is attached to the Degree end. The multiplicity label next to Degree is 1..*. The multiplicity label next to Course is 1..*. This diagram shows aggregation, with the hollow diamond at Degree; both endpoint labels are retained exactly as printed."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 19,
+      "element_id": "p19-native-image2",
+      "id": "assistant-local-relations-03ff17f77d20a9035693",
+      "asset_sha256": "03ff17f77d20a903569374733dfb6bdc911a1882fcbdd23d44b5fc7bedd4248d",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Degree — Course association. A filled black diamond is attached to the Degree end. The multiplicity label next to Degree is 1. The multiplicity label next to Course is 1..*. This diagram shows composition, with the filled diamond at Degree."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 21,
+      "element_id": "p21-item139-0",
+      "id": "assistant-local-relations-6f714bff9289eb288f42",
+      "asset_sha256": "6f714bff9289eb288f42e24f3893890d3fd614bf2ad92360c84e6542db79df80",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Object diagram with two separate sets of objects. At left, one underlined : Borrower object is connected by five separate solid lines to five distinct underlined : Book objects (upper-left, lower-left, bottom, lower-right, and upper-right). At right, a second underlined : Borrower object is connected by one solid line to one underlined : Book object. There is no line between the two Borrower objects or between the two sets of Book objects."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 17,
+      "element_id": "p17-native-image3",
+      "id": "assistant-local-relations-9d96622da1d283a7a33b",
+      "asset_sha256": "9d96622da1d283a7a33b7271064fcda09d108d40b1ca266aa9d53367da1e5364",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Lecturer — Course association. The label teaches has a small filled right-pointing triangle beside it, indicating that the association name reads from Lecturer to Course. The endpoint label next to Lecturer is 1. The endpoint label next to Course is printed as 1* in this image. The printed 1* is preserved as shown; no additional punctuation or answer to the accompanying questions is supplied."
+        }
+      ]
+    },
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 20,
+      "element_id": "p20-native-image2",
+      "id": "assistant-local-relations-7f1626ef84f5bc52c39d",
+      "asset_sha256": "7f1626ef84f5bc52c39d77507316ed632a000b2f45191bd5375871d78bb4e435",
+      "verified_against_image": true,
+      "verification_method": "assistant_read_exact_original_asset_and_compare_canonical_body_20261124",
+      "blocks": [
+        {
+          "kind": "diagram",
+          "text": "Relationship notation, from top to bottom:\n- Dependency: dashed line with an open arrowhead pointing right.\n- Association: plain solid line without an arrowhead.\n- Aggregation: solid line with a hollow diamond at the left end.\n- Composition: solid line with a filled black diamond at the left end.\nA large downward arrow on the left is labelled Increasing strength, ordering the four relationship kinds from Dependency down to Composition.\nOn the right are three separate plain solid lines, with the labels <Role name>, <Relationship name>, and <Multiplicity-constraint> placed above their respective lines."
+        }
+      ]
+    }
+  ],
+  "dispositions": [
+    {
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 16,
+      "element_id": "p16-item101-0",
+      "asset_sha256": "070064b43a1b677827a0d4af763578a1a3a991352ace4268bc0da455aa3194e9",
+      "action": "represented",
+      "represented_by": [
+        "p16-item102-0",
+        "p16-item103-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_comparison_of_complete_relationship_to_exact_native_elements",
+      "reason": "现有正文明确Book最多一位Borrower，Borrower最多5本Book；图示0..1/0..5可和这两条具体表述做本地来源绑定。 Exact image was visually inspected; this mapping is based on the complete teaching relationship in the cited code/prose, not OCR word overlap."
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 14,
+      "element_id": "p14-item155-0",
+      "asset_sha256": "1c951ce52b0f298c6b225aa64174ec7e0dd4e6dc8f518e7216ba3f13d80ee299",
+      "action": "represented",
+      "represented_by": [
+        "p14-item153-0",
+        "p14-item154-0",
+        "p14-item156-0",
+        "p14-item159-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_comparison_of_complete_relationship_to_exact_native_elements",
+      "reason": "a/b分别指向值均为0,1,2的不同数组；现有代码及说明明确两个独立数组、地址不相等、输出Not Equal，优先本地覆盖绑定。 Exact image was visually inspected; this mapping is based on the complete teaching relationship in the cited code/prose, not OCR word overlap."
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 19,
+      "element_id": "p19-item203-0",
+      "asset_sha256": "085aa75586f4c67a6c5f375d3ab210078ae97584621ea8287308d097a4571655",
+      "action": "represented",
+      "represented_by": [
+        "p19-item201-0",
+        "p19-item202-0",
+        "p19-item204-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_comparison_of_complete_relationship_to_exact_native_elements",
+      "reason": "图中justACopy重指向新StringBuffer，myString仍指向原testing；现有代码/输出/说明已完整表达此教学关系。具体地址是图示实例，需在来源备注保留而不能推导新地址。 Exact image was visually inspected; this mapping is based on the complete teaching relationship in the cited code/prose, not OCR word overlap. The diagram uses the context label changeMyString whereas the code names makeNewString; this source naming difference and illustrative memory addresses are preserved in this disposition record, without rewriting the original. The identical teaching relationship is parameter reassignment to a new object while the caller retains the original reference."
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 26,
+      "element_id": "p26-item283-0",
+      "asset_sha256": "c470ffd73719c64086e3b9a2f4161f584d596788c1256883448dae2e6731fb72",
+      "action": "represented",
+      "represented_by": [
+        "p26-item278-0",
+        "p26-item279-0",
+        "p26-item280-0",
+        "p26-item282-0",
+        "p26-item284-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_comparison_of_complete_relationship_to_exact_native_elements",
+      "reason": "a3两项引用a1/a2的共享关系已有明确原生说明与a3={a1,a2}及变更示例；优先本地绑定，不能把clone图与此图误合并。 Exact image was visually inspected; this mapping is based on the complete teaching relationship in the cited code/prose, not OCR word overlap."
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 32,
+      "element_id": "p32-item375-0",
+      "asset_sha256": "06c34209a6cea9900730694b06650e0890b0085318d8f5098daa35e368e32269",
+      "action": "represented",
+      "represented_by": [
+        "p32-item370-0",
+        "p32-item372-0",
+        "p32-item373-0",
+        "p32-item374-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_comparison_of_complete_relationship_to_exact_native_elements",
+      "reason": "p的0/1项指向两个Point，2项NULL；原生代码创建3项并只赋0/1，且段落明确默认null和存储引用，优先本地完整覆盖核对。 Exact image was visually inspected; this mapping is based on the complete teaching relationship in the cited code/prose, not OCR word overlap."
+    },
+    {
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "page": 34,
+      "element_id": "p34-item394-0",
+      "asset_sha256": "eaaf804fe0ec4acc3e756d745bbf22e91a5ddd9989661d874a66ca7aef6b7e85",
+      "action": "represented",
+      "represented_by": [
+        "p34-item393-0",
+        "p34-item395-0",
+        "p34-item396-0",
+        "p34-item397-0",
+        "p34-item398-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_comparison_of_complete_relationship_to_exact_native_elements",
+      "reason": "p/copy指向同一数组、第一Point的x由10变100；现有赋值/修改/输出及同一数组说明已表达，优先本地覆盖映射。 Exact image was visually inspected; this mapping is based on the complete teaching relationship in the cited code/prose, not OCR word overlap."
+    }
+  ]
+}

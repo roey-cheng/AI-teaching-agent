@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "scope": "Bindings and explicit uncertainty/exclusion ranges for 16 checked gap pages, source-bound image transcriptions and exact native-text layout recovery; source files are never rewritten.",
+  "supplements": [
+    {
+      "id": "p01",
+      "source": "01ExpressionsSelection.pdf",
+      "page": 14,
+      "source_sha256": "2b478f8daee7d41e0ca2c45dec0c05c802e4cd7ecf8a48b5959e38585181fd83",
+      "content_sha256": "af2424cdec8ad2a66c9b54e06367e03ac7cb741e57b71e6607a188309a37fe75",
+      "elements_sha256": "4647a21dac3a04b1ecbaabc30d1a5e2c1a0155ba941da68a41cb98936f525bd9",
+      "uncertainties": [
+        "原文的“相同优先级从左到右”与左表 unary、cast、assignment 的 Right to left 并存；此处忠实保留，未用外部知识修正课件。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "quotes": [
+            "- if operators have the same precedence, then evaluation is from left to right",
+            "| unary | ++, --, +, - | Right to left |",
+            "| cast | (type) | Right to left |",
+            "| assignment | =, +=, -=, *=, /=, %= | Right to left |",
+            "以上保留课件原文，不自动改写它与表中结合性之间的表述差异。"
+          ]
+        }
+      ],
+      "element_scopes": {
+        "p14-item138-0": {
+          "not_transcribed": true,
+          "reason": "左上角小图未转录成教学正文"
+        },
+        "p14-item146-0": {
+          "quotes": [
+            "右上角是 Kahoot! 界面小图，可读文字为 `Kahoot!`、`Game PIN`、`Enter`；没有具体 PIN。"
+          ]
+        },
+        "p14-native-image5": {
+          "quotes": [
+            "右上角是 Kahoot! 界面小图，可读文字为 `Kahoot!`、`Game PIN`、`Enter`；没有具体 PIN。"
+          ]
+        },
+        "p14-item143-0": {
+          "quotes": [
+            "| Operator type | Operator | Associates |\n| --- | --- | --- |\n| grouping | (expression) | Left to right |\n| unary | ++, --, +, - | Right to left |\n| cast | (type) | Right to left |\n| multiplicative | *, /, % | Left to right |\n| additive | +, - | Left to right |\n| assignment | =, +=, -=, *=, /=, %= | Right to left |"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "source": "Introduction_Part2.pdf",
+      "page": 3,
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "content_sha256": "309d4a1c30652aea511e815c39b1b0b9dc10c29748f18c511965f42c8bf894b6",
+      "elements_sha256": "f946d92b807560fb0e032e6b5f4820e8a79739e33ede18a1f8ed5e5da6f71ea2",
+      "uncertainties": [
+        "图像上方和下方有延伸出可见区域的干线，不能恢复被裁掉的节点或端点。",
+        "多数线没有箭头，交叉处也未标注连接点；以上无向连接不等于已验证的先修课程方向或规则。",
+        "335后的双星号在图中可见，但对应脚注不在此页。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "quotes": [
+            "320左侧有两条线向下延伸出图，端点未显示。"
+          ]
+        },
+        {
+          "uncertainty_index": 1,
+          "quotes": [
+            "图中多数课程连接使用无箭头的黑色折线；这里记录可见连接，不将它们改写为已确认的先修方向。"
+          ]
+        },
+        {
+          "uncertainty_index": 2,
+          "standalone": true,
+          "anchor": "| 335** | Web Programming and Distributed Services |",
+          "scope_note": "节点名称本身已核对；缺失的是图外脚注，不降低其他课程节点文字的状态。"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "source": "Introduction_Part2.pdf",
+      "page": 7,
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "content_sha256": "fc46ad1b53583d3b95081d4332d456eeeb050e9ac31ee9a016776afcdf44db16",
+      "elements_sha256": "59dd57c59d5d83ccdb1e4690d7935a6b9061806d67100dd2fbfa15c535ea519e",
+      "uncertainties": [
+        "第7周右格中主题下方短横线的含义未说明，未将它改成缺失课程或新表格行。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "quotes": [
+            "| 7 |  | 12 Object-oriented analysis and modelling<br>- |",
+            "第7周中间格为空；右格的主题下一行另有一个 `-`，按原图保留。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "source": "JTable.pdf",
+      "page": 6,
+      "source_sha256": "7fd2d10aee505e8f3462403baee6d4d02418590e548441fda821dfb1db8c59d7",
+      "content_sha256": "15a037136fe854a1135df3b1c0551b2f4ed6bea3dfe2aaeacee0aa3a136db61e",
+      "elements_sha256": "a5bd42c31274e1802bdf678872ab22cb7f852a2e7e8a69c628a5743c621bcade",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p05",
+      "source": "JTable.pdf",
+      "page": 7,
+      "source_sha256": "7fd2d10aee505e8f3462403baee6d4d02418590e548441fda821dfb1db8c59d7",
+      "content_sha256": "ce8fb40adb1fcf067119acbbffcd20016fc10c3d4fe668a90c58c0030b25c511",
+      "elements_sha256": "54ba3908c80c81295ef60204426f178362e8bc734e81d883c06cca76c121f8a3",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p06",
+      "source": "JTable.pdf",
+      "page": 9,
+      "source_sha256": "7fd2d10aee505e8f3462403baee6d4d02418590e548441fda821dfb1db8c59d7",
+      "content_sha256": "6229a5d235306ff3bf0dbb8ae4ce2857d94e7f6949cc084ad3b0182106bb4619",
+      "elements_sha256": "b2b3e19d26d56bb495390db840f59a76376c1fab0a279325595a79b9aa1239cc",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p07",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "page": 5,
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "content_sha256": "6f84a2360c0d1c18dc20173c5d69e72ac6ab5aee4a2df8954d285f2a16d6c1da",
+      "elements_sha256": "b7bf1d9cd35991dc04889b8809cbe9a5ac263e9bc701d36329d7a5c53f05ba6b",
+      "uncertainties": [
+        "GUI中内嵌的应用截图文字太小，未猜测其具体菜单、模型或类名。",
+        "灰色图形重叠且下方左端被遮挡，能验证局部箭头方向，但不能为每支灰箭头确定三层间的精确起终点。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "standalone": true,
+          "anchor": "GUI以倾斜的应用窗口平面表示",
+          "scope_note": "未转录的嵌入截图细字单独保留缺口，三层名称不是未知。"
+        },
+        {
+          "uncertainty_index": 1,
+          "quotes": [
+            "- 下方也有一组灰色 `access` 图形及向右箭头；其左端被GUI平面遮挡，不能仅凭层的位置确定每支箭头的起止层。",
+            "三层名称和左右排布可以确认；图没有给出可独立验证的逐层接口、调用方法或一条明确的 `Business Logic Layer → Data Access layer` 箭头，因而不补写该调用链。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "page": 9,
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "content_sha256": "1994cdd904569e68e35770aa1a205a94ca2ab3d548e713c4b9a28e7ff5419d0c",
+      "elements_sha256": "9d2b0912f7d57781de64aa67509b1b3e9453ff4447099403e0b86b201e1064c9",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p09",
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "page": 10,
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "content_sha256": "6ecaca1e6b8b0e73a66c7554fb630e02bc58eb1022d4be59b8acbff127bde9b6",
+      "elements_sha256": "9a895a58b9f0d1cb72ffa673660df66c7cf3c9941eb1c9c3a02a101bbf863e5e",
+      "uncertainties": [
+        "Favorite Food 单元格是低分辨率图片，没有文字名称；不据外观猜测具体食物。滑块数值未以文字给出，未将中间位置写成精确值。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "standalone": true,
+          "anchor": "## Component screenshots",
+          "scope_note": "食物名和滑块精确数值未转录；已核对的人名、标签和明确标为image的占位符不冒充未知内容。"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "source": "Java_GUI_Event_Handling_GUI_Designs.pdf",
+      "page": 16,
+      "source_sha256": "31297506aa352c2e8dd0468da75a4363894167b2ff679b1298d50a47acf1d788",
+      "content_sha256": "27547e6183b05b6c7a7c745fbb3a9f6e7f4f135ee62da5facad98cb16c12dac5",
+      "elements_sha256": "6e1b535a084cee0062d37405c4a60d0592a7ddd6e9f05eb09adef6532002457f",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p11",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "page": 39,
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "content_sha256": "b7d5d9926a57266d750a32398a9be2d0f4102556346ef39dfefb4671af4f66f5",
+      "elements_sha256": "45b256daad46ba77677cda7d417a78ea775a630d6f96089abb1f2dc34579e072",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p12",
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "page": 4,
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "content_sha256": "cf51edf5fab5f0ed00cb1be5df893291779bbec94f940cd407d9977523ac666f",
+      "elements_sha256": "b1040eed13d11be73418210002235ee5c80b0ee5deeb1f1c6bbb78ba6a21a360",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    },
+    {
+      "id": "p13",
+      "source": "MVC_Pattern_JList.pdf",
+      "page": 4,
+      "source_sha256": "84e3e84e82f2457c1b46db47eea24019e629cbe3dc15973ca3ba49186321d19d",
+      "content_sha256": "b75a0f4d165ab60a580ba666b8d25b9eb3d5117c119e3273975b571051968b39",
+      "elements_sha256": "865e2f8a9d3febb7da578714fd3ddec353b9c3fa9a5621eb5fbee766e586f0dd",
+      "uncertainties": [
+        "浏览器中示例网页的微小商品/导航文字不是本页 MVC 标注，未逐字转录；保留浏览器截图的教学角色。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "standalone": true,
+          "anchor": "- **Web browser**: left-hand box containing a browser screenshot.",
+          "scope_note": "缺失的是非MVC标注的微小网页文字，MVC节点与箭头并未因此不确定。"
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "page": 9,
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "content_sha256": "98c6ed4761063ad223684a119761b14c4f7262f7dc742a2072e8e888d0d00aa7",
+      "elements_sha256": "1ee8f076d36284c899ececeb1730f15dc3f07712e08ffc943b3a5a0ffc3a4085",
+      "uncertainties": [],
+      "uncertainty_scopes": [],
+      "element_scopes": {
+        "p9-native-image1": {
+          "not_transcribed": true,
+          "asset_sha256": "1b308a2f0f7b0715c04888c7ed3fd7e85acea4e99d3af0060a445de538901784",
+          "reason": "已对照整页p14预览及原资产：该元素仅为左上角校徽，补充正文没有转录校徽；四框UML正文属于独立的p9-native-image2。此映射保留image1的人工exclude，仅说明其排除范围不覆盖UML正文。",
+          "evidence_preview": "previews/p14.png"
+        }
+      }
+    },
+    {
+      "id": "p15",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "page": 10,
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "content_sha256": "c8becd77a9be53db949a80dd4b0ea45929f4059abc1f346e638341e20828b118",
+      "elements_sha256": "c063a6a25910a441ffa63683193757f5ac950be0d1c202347dc7ce78cc6c2cee",
+      "uncertainties": [
+        "右下状态图 borrowed() [not last copy] 的下方自环可见，但箭头尖不够清楚；仅记录其同状态自环，不推断弧线方向。左下时序图参与者未标姓名，不沿用其他象限的 Borrower 标签。"
+      ],
+      "uncertainty_scopes": [
+        {
+          "uncertainty_index": 0,
+          "quotes": [
+            "- Borrowable → Borrowable, lower self-loop: `borrowed() [not last copy]`; the loop is visibly associated with the same state, but the lower curve's arrowhead direction is not clear enough to assert."
+          ],
+          "scope_note": "未知箭头方向定位在状态图自环；时序图参与者明确记录为unnamed，不猜姓名。"
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "source": "TemplateMethodDesignPattern.pdf",
+      "page": 3,
+      "source_sha256": "b51ac1dc35692fedc5383669bc38975a8da0828bf4770e8612792f7b0a8c4e41",
+      "content_sha256": "2a52d25cc4ba774c7347af5589a80389915cfa12bab07ea8d313fd68b9c17376",
+      "elements_sha256": "3c949b1497fbd9e98baa333d05a3ad93935a7dec3c102599eac4fe7210282166",
+      "uncertainties": [],
+      "uncertainty_scopes": []
+    }
+  ],
+  "native_text_restorations": [
+    {
+      "id": "lab03-native-lines-7",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 7,
+      "element_id": "p7-item74-0",
+      "element_text_sha256": "baee8727f4f760e0c1500020d26bf5457f17946c605bdc66e6b870076bb86701",
+      "native_text_sha256": "1181fb6a8be445c7ad7be2986298625745d3d2b0b2040b0d808a594d83cff940",
+      "char_start": 560,
+      "char_end": 806
+    },
+    {
+      "id": "lab03-native-lines-8",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 8,
+      "element_id": "p8-item79-0",
+      "element_text_sha256": "c55345ed2a7ce6c017ce4435dede21f064be186f853281c5d2663740f357696b",
+      "native_text_sha256": "807b9ee75118e5e451b21cfe1150d8f9be78b4a599ea238cf0d5e9ab3da36e65",
+      "char_start": 194,
+      "char_end": 490
+    }
+  ],
+  "element_transcriptions": [
+    {
+      "id": "lab03-p8-native-image3",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 8,
+      "element_id": "p8-native-image3",
+      "asset_sha256": "204b176b9e9a8bcf08e183e2f1530260d0ce38a7f2079e150634dff59d90ae68",
+      "verified_against_image": true,
+      "kind": "output",
+      "text": "Enter grade or -1 to quit: 97\nEnter grade or -1 to quit: 88\nEnter grade or -1 to quit: 72\nEnter grade or -1 to quit: -1\n\nTotal of the 3 grades entered is 257\nClass average is 85.67"
+    },
+    {
+      "id": "lab03-p10-item100-0",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 10,
+      "element_id": "p10-item100-0",
+      "asset_sha256": "f611b35fc8f92c3ca9c9ef6cf45f43796c974051b78ee705f20ee81fc2eeed99",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "for (int counter = 1; counter <= 10; counter++)\n\nfor keyword → for\nControl variable → counter (in int counter = 1)\nRequired semicolon → ; after counter = 1\nRequired semicolon → ; after counter <= 10\nInitial value of control variable → 1\nLoop-continuation condition → counter <= 10\nIncrementing of control variable → counter++"
+    },
+    {
+      "id": "lab03-p10-native-image3",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 10,
+      "element_id": "p10-native-image3",
+      "asset_sha256": "0df375f445503a299dec69d2487bb2e5218089c937e22de3aa89260f80be9653",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "for (int counter = 1; counter <= 10; counter++)\n\nfor keyword → for\nControl variable → counter (in int counter = 1)\nRequired semicolon → ; after counter = 1\nRequired semicolon → ; after counter <= 10\nInitial value of control variable → 1\nLoop-continuation condition → counter <= 10\nIncrementing of control variable → counter++"
+    },
+    {
+      "id": "lab03-p11-item113-0",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 11,
+      "element_id": "p11-item113-0",
+      "asset_sha256": "ef1d3f2b1e89634297928a8f27295bc46e3319333bfdc6d40760533ec849a73f",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "for (int counter = 1; counter <= 10; counter++)\n\nfor keyword → for\nControl variable → counter (in int counter = 1)\nRequired semicolon → ; after counter = 1\nRequired semicolon → ; after counter <= 10\nInitial value of control variable → 1\nLoop-continuation condition → counter <= 10\nIncrementing of control variable → counter++"
+    },
+    {
+      "id": "lab03-p11-native-image3",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 11,
+      "element_id": "p11-native-image3",
+      "asset_sha256": "4ade1023331f59014e5076dc5ce5ce52d9acdd6dd2251c80f6d74f408cf7251e",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "for (int counter = 1; counter <= 10; counter++)\n\nfor keyword → for\nControl variable → counter (in int counter = 1)\nRequired semicolon → ; after counter = 1\nRequired semicolon → ; after counter <= 10\nInitial value of control variable → 1\nLoop-continuation condition → counter <= 10\nIncrementing of control variable → counter++"
+    },
+    {
+      "id": "lab03-p36-item337-0",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 36,
+      "element_id": "p36-item337-0",
+      "asset_sha256": "f94d70779802fe337cc57982c1f166b5eb47f9ec110686d2183e320184ab0194",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "Nodes: boss, worker1, worker2, worker3, worker4, worker5.\n\nboss ↔ worker1\nboss ↔ worker2\nboss ↔ worker3\nworker1 ↔ worker4\nworker1 ↔ worker5"
+    },
+    {
+      "id": "lab03-p36-native-image3",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "page": 36,
+      "element_id": "p36-native-image3",
+      "asset_sha256": "fb1c67af4fff24dc6b4ab8ccd78398ff0418f73d34b64165c89cc3ee0afad7bd",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "Nodes: boss, worker1, worker2, worker3, worker4, worker5.\n\nboss ↔ worker1\nboss ↔ worker2\nboss ↔ worker3\nworker1 ↔ worker4\nworker1 ↔ worker5"
+    },
+    {
+      "id": "modelling-p13-dependency-code-verified",
+      "source": "Object_Oriented_Software_Modelling.pdf",
+      "source_sha256": "f474cef3eeabb400b5063fe6b88aaa5d3ed2f52dc90e9f88f8cd6ac15b76fb78",
+      "page": 13,
+      "element_id": "p13-native-image2",
+      "asset_sha256": "743c246b1986339bf4ec4be577e13c9b75abf300fb181179f443eb676419aa9b",
+      "verified_against_image": true,
+      "kind": "diagram",
+      "text": "UML dependency: Y --→ X (dashed arrow directed towards X).\nX is the used class. Y shows methods m1(param : X), m2() : X, m3() : void.\n\nCode shown in the same image (ellipses are printed in the source):\n```java\npublic class Y {\n ...\n public void m1( X param ) {\n  ...\n }\n public X myMethod2() {\n  ...\n }\n public void myMethod3() {\n  X localVar ...\n }\n}\n```\n\nBlue annotation arrows:\nMethod argument → X in m1(X param).\nMethod return type → X in public X myMethod2().\nLocal variable → X localVar in myMethod3().\nThe class box uses m2/m3; the code uses myMethod2/myMethod3. Both source spellings are retained."
+    }
+  ]
+}

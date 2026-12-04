@@ -37,3 +37,11 @@ backend/dist/
 backend/.runtime/
 
 # uv.lock 和 package-lock.json 后续需要提交，不忽略它们
+
+# 本地评测产物包含课件正文，不随源码发布
+/data/embedding-eval-questions-*/
+
+# 根目录遗留的临时 SQL 片段
+/FROM
+/LIMIT
+/ORDER

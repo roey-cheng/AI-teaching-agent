@@ -1,13 +1,10 @@
 import argparse
 import fcntl
 import re
+import sys
 from pathlib import Path
 
 from .common import ImportProblem, Limits, atomic_json, read_json
-from .inventory import inventory
-from .pipeline import parse_manifest
-from .report import report
-from .review import serve_review
 
 
 def directories(source, output):
@@ -26,6 +23,16 @@ def directories(source, output):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in {"chunk", "resolve", "prepare-embedding"}:
+        from .chunk_cli import main as chunk_main
+
+        return chunk_main(argv)
+    from .inventory import inventory
+    from .pipeline import parse_manifest
+    from .report import report
+    from .review import serve_review
+
     parser = argparse.ArgumentParser(description="Offline, review-first PDF/PPTX importer")
     parser.add_argument("command", choices=["inventory", "parse", "report", "run", "review"])
     parser.add_argument("--source", type=Path, default=Path("data/course_materials"))

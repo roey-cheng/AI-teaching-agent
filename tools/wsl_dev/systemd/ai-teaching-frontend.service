@@ -1,0 +1,14 @@
+[Unit]
+Description=AI Teaching frontend (WSL runtime; edit on Mac)
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ruyi/projects/AI-teaching-agent-runtime/frontend
+ExecStart=/usr/bin/python3 /home/ruyi/projects/AI-teaching-agent-runtime/tools/wsl_dev/run_service.py frontend
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=default.target

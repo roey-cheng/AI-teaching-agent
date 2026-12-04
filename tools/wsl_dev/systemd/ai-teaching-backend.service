@@ -1,0 +1,16 @@
+[Unit]
+Description=AI Teaching backend (WSL runtime; edit on Mac)
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ruyi/projects/AI-teaching-agent-runtime/backend
+ExecStart=/home/ruyi/projects/AI-teaching-agent-runtime/backend/.venv/bin/python /home/ruyi/projects/AI-teaching-agent-runtime/tools/wsl_dev/run_service.py backend
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=360
+UMask=0077
+
+[Install]
+WantedBy=default.target

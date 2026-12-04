@@ -10,6 +10,8 @@ dependencies = [
     "deepagents>=0.7.30,<0.8",
     "fastapi>=0.141.1,<0.142",
     "httpx>=0.28.1,<0.29",
+    "numpy>=2.3,<3",
+    "tokenizers==0.23.3",
     "langchain-deepseek>=1,<2",
     "langgraph-checkpoint-mysql[asyncmy,pymysql]==3.0.0",
     "langsmith>=0.14.11,<0.15",

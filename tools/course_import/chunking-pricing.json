@@ -1,0 +1,6 @@
+{
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "checked_at": "2026-11-23T16:52:00Z",
+  "input_miss_per_million": 0.3,
+  "output_per_million": 1.2
+}

@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "scope": "Source-bound grouping decisions after reading the actual course text; no source text is rewritten and no extraction gap is approved.",
+  "adjudications": [
+    {
+      "id": "topic-audit-aae01e6374f3a774",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "scope": "pages",
+      "pages": [
+        5
+      ],
+      "title": {
+        "page": 5,
+        "text": "1.Introduction"
+      },
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "a class is a blueprint"
+        }
+      ],
+      "reason": "One page defines class versus instance, state and behaviour. The following page introduces a different concrete subtopic; this introductory definition has a complete local scope."
+    },
+    {
+      "id": "topic-audit-cf24bb3b02503d2e",
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "scope": "pages",
+      "pages": [
+        3
+      ],
+      "title": {
+        "page": 3,
+        "text": "Introduction"
+      },
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Meaningful names are a cornerstone"
+        }
+      ],
+      "reason": "Single introductory explanation of meaningful names. Subsequent pages enumerate separate naming practices."
+    },
+    {
+      "id": "topic-audit-09a3b6e0241043cb",
+      "source": "Lab03Slides_Loops_static_methods.pdf",
+      "source_sha256": "1014b9c8e0ff24c999d291dec0131264db4e5ac7ac1db6c7c07ec86cff92311c",
+      "scope": "pages",
+      "pages": [
+        32
+      ],
+      "title": {
+        "page": 32,
+        "text": "1.Introduction"
+      },
+      "evidence": [
+        {
+          "page": 32,
+          "quote": "divide and conquer"
+        }
+      ],
+      "reason": "Methods introduction explains decomposition and demonstrates String.toUpperCase locally. The next page specifically teaches instance-method invocation syntax."
+    },
+    {
+      "id": "topic-audit-5c14a1a472e806fe",
+      "source": "Lab04Arrays.pdf",
+      "source_sha256": "e93c45771a69868bf4bd6f46d2f9714215d61efcee4e0ca3fc602d6f7e86a999",
+      "scope": "pages",
+      "pages": [
+        4
+      ],
+      "title": {
+        "page": 4,
+        "text": "1.Introduction"
+      },
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Data structures - collections of related data items."
+        }
+      ],
+      "reason": "One-page overview enumerates arrays and the operations that the lecture will cover; it is a local overview, not a missing continuation."
+    },
+    {
+      "id": "topic-audit-df0b2e4d68718a7c",
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "scope": "pages",
+      "pages": [
+        23
+      ],
+      "title": {
+        "page": 23,
+        "text": "1.Introduction"
+      },
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "uses exceptions for error handling"
+        }
+      ],
+      "reason": "Exception introduction contains the purpose, examples of exception types and default handler output; subsequent pages introduce specific handling syntax."
+    },
+    {
+      "id": "topic-audit-4a066dc56b0ffea9",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "scope": "pages",
+      "pages": [
+        4
+      ],
+      "title": {
+        "page": 4,
+        "text": "1.Introduction"
+      },
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "key concept of polymorphism"
+        }
+      ],
+      "reason": "The page defines polymorphism through the actual object type and the same method call; the next page moves to the named Extensibility subtopic."
+    },
+    {
+      "id": "topic-audit-01420ca633e3088e",
+      "source": "Software_Domain_Analysis.pdf",
+      "source_sha256": "b6912f1017fc7d839b426c38f5f0fe4743dfd8c740abf4365c3906826730413a",
+      "scope": "pages",
+      "pages": [
+        3
+      ],
+      "title": {
+        "page": 3,
+        "text": "Introduction"
+      },
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Nouns and verbs help identify domain-level entities"
+        }
+      ],
+      "reason": "One-page introduction states the domain-analysis operation and its outputs. The following page introduces a separate worked domain description."
+    },
+    {
+      "id": "topic-audit-6cce18e2d0acfd76",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "scope": "pages",
+      "pages": [
+        43,
+        44
+      ],
+      "title": {
+        "page": 43,
+        "text": "1.Introduction"
+      },
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "Binding is the process"
+        },
+        {
+          "page": 43,
+          "quote": "static and dynamic binding"
+        },
+        {
+          "page": 44,
+          "quote": "Static binding uses Type information"
+        }
+      ],
+      "reason": "Both pages define and distinguish static/dynamic binding; the second continues with variables, final/static/private methods and overriding. They are one introductory teaching theme."
+    },
+    {
+      "id": "topic-audit-92a9973ba66e4af5",
+      "source": "06Abstract.pdf",
+      "source_sha256": "6e7e0bbe315bbd9d930733cae0025f82befc0295c8c07f671c52595c65429831",
+      "scope": "pages",
+      "pages": [
+        2,
+        3
+      ],
+      "title": {
+        "page": 2,
+        "text": "Review"
+      },
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Casting from Student to Person"
+        },
+        {
+          "page": 3,
+          "quote": "Casting from Student to Person"
+        },
+        {
+          "page": 2,
+          "quote": "Casting from Person to Student"
+        },
+        {
+          "page": 3,
+          "quote": "Casting from Person to Student"
+        }
+      ],
+      "reason": "The same casting review and Person/Student/Employee setup are repeated across these two pages; they belong to one review example rather than unrelated generic Review sections."
+    },
+    {
+      "id": "topic-audit-bcd271bae7641f3d",
+      "source": "06NestedClasses.pdf",
+      "source_sha256": "1153fea3e9cf21948c7c8c51d5e1ce96cdb3e0580a4f51862547eda8d62e73ff",
+      "scope": "pages",
+      "pages": [
+        26,
+        27
+      ],
+      "title": {
+        "page": 26,
+        "text": "NumberSequence"
+      },
+      "evidence": [
+        {
+          "page": 26,
+          "quote": "class NumberSequence"
+        },
+        {
+          "page": 27,
+          "quote": "class NumberSequence implements Iterable<Integer>"
+        },
+        {
+          "page": 27,
+          "quote": "NumberIterator"
+        }
+      ],
+      "reason": "The first page poses NumberSequence traversal using enhanced-for/Iterator; the next explicitly labelled Solution implements the same class and its inner iterator."
+    },
+    {
+      "id": "topic-audit-7d1374a077b74bcd",
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "scope": "pages",
+      "pages": [
+        10,
+        11
+      ],
+      "title": {
+        "page": 10,
+        "text": "Artefacts for Bounce Design #1"
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "class Shape"
+        },
+        {
+          "page": 10,
+          "quote": "DEFAULT_X_POS"
+        },
+        {
+          "page": 11,
+          "quote": "class Shape"
+        },
+        {
+          "page": 11,
+          "quote": "public void move"
+        },
+        {
+          "page": 11,
+          "quote": "g.drawRect"
+        }
+      ],
+      "reason": "The same Bounce Design #1 Shape class continues from fields/constructor to move/paint methods on the next page. Design #2 begins after these pages and is not included."
+    },
+    {
+      "id": "topic-audit-56a61d760e537008",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "scope": "pages",
+      "pages": [
+        20
+      ],
+      "title": {
+        "page": 20,
+        "text": "Instance Method: setXXX & getXXX"
+      },
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "System.out.println(b.color);"
+        },
+        {
+          "page": 20,
+          "quote": "Get methods are also commonly called accessor methods"
+        }
+      ],
+      "reason": "The short floating code label belongs to this page teaching accessors/mutators. Keep it with the only specific page subheading, not with a cross-page Creating Classes bucket."
+    },
+    {
+      "id": "topic-audit-2ffabc54c681bc7e",
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "scope": "pages",
+      "pages": [
+        21
+      ],
+      "title": {
+        "page": 21,
+        "text": "Using the this Keyword"
+      },
+      "evidence": [
+        {
+          "page": 21,
+          "quote": "Point b = new Point( 10, 20);"
+        },
+        {
+          "page": 21,
+          "quote": "Using \"this\" with a Constructor"
+        }
+      ],
+      "reason": "The floating Point instantiation belongs to the this-field/constructor example on this page. It is not a continuation of the preceding page accessor topic."
+    },
+    {
+      "id": "topic-audit-f68709ece447e913",
+      "source": "Software_Domain_Analysis.pdf",
+      "source_sha256": "b6912f1017fc7d839b426c38f5f0fe4743dfd8c740abf4365c3906826730413a",
+      "scope": "topics",
+      "pages": [
+        7,
+        8
+      ],
+      "title": {
+        "page": 7,
+        "text": "Restaurant:"
+      },
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "address (String)"
+        },
+        {
+          "page": 8,
+          "quote": "addMenuItem(MenuItem)"
+        }
+      ],
+      "reason": "The Attributes page and Methods page describe the same explicitly named domain class. Merge only this class; preserve other classes as separate topics.",
+      "match_titles": [
+        "Restaurant:"
+      ]
+    },
+    {
+      "id": "topic-audit-afcc9b974c908fae",
+      "source": "Software_Domain_Analysis.pdf",
+      "source_sha256": "b6912f1017fc7d839b426c38f5f0fe4743dfd8c740abf4365c3906826730413a",
+      "scope": "topics",
+      "pages": [
+        7,
+        8
+      ],
+      "title": {
+        "page": 7,
+        "text": "MenuItem:"
+      },
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "price (double)"
+        },
+        {
+          "page": 8,
+          "quote": "markAvailable()"
+        }
+      ],
+      "reason": "The Attributes page and Methods page describe the same explicitly named domain class. Merge only this class; preserve other classes as separate topics.",
+      "match_titles": [
+        "MenuItem:"
+      ]
+    },
+    {
+      "id": "topic-audit-85fc39389e9852ee",
+      "source": "Software_Domain_Analysis.pdf",
+      "source_sha256": "b6912f1017fc7d839b426c38f5f0fe4743dfd8c740abf4365c3906826730413a",
+      "scope": "topics",
+      "pages": [
+        7,
+        8
+      ],
+      "title": {
+        "page": 7,
+        "text": "User:"
+      },
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "username (String)"
+        },
+        {
+          "page": 8,
+          "quote": "placeOrder(Order)"
+        }
+      ],
+      "reason": "The Attributes page and Methods page describe the same explicitly named domain class. Merge only this class; preserve other classes as separate topics.",
+      "match_titles": [
+        "User:"
+      ]
+    },
+    {
+      "id": "topic-audit-e06b48f765122273",
+      "source": "Software_Domain_Analysis.pdf",
+      "source_sha256": "b6912f1017fc7d839b426c38f5f0fe4743dfd8c740abf4365c3906826730413a",
+      "scope": "topics",
+      "pages": [
+        7,
+        8
+      ],
+      "title": {
+        "page": 7,
+        "text": "Order:"
+      },
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "status (String)"
+        },
+        {
+          "page": 8,
+          "quote": "getTotalPrice()"
+        }
+      ],
+      "reason": "The Attributes page and Methods page describe the same explicitly named domain class. Merge only this class; preserve other classes as separate topics.",
+      "match_titles": [
+        "Order:"
+      ]
+    },
+    {
+      "id": "topic-audit-80b9b9f651e09e44",
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "scope": "topics",
+      "pages": [
+        7,
+        8
+      ],
+      "title": {
+        "page": 7,
+        "text": "Robustness"
+      },
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Software is robust if it can handle unusual conditions"
+        },
+        {
+          "page": 8,
+          "quote": "Verify parameter values in methods"
+        }
+      ],
+      "reason": "The definition of this named design objective is followed on the next page by techniques for that same objective. Other named objectives are not absorbed.",
+      "match_titles": [
+        "Robustness"
+      ]
+    },
+    {
+      "id": "topic-audit-f4c2b26ee6e83dfb",
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "scope": "topics",
+      "pages": [
+        7,
+        8
+      ],
+      "title": {
+        "page": 7,
+        "text": "Flexibility"
+      },
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Software should be easy to change"
+        },
+        {
+          "page": 8,
+          "quote": "Program to interfaces, not implementations"
+        }
+      ],
+      "reason": "The definition of this named design objective is followed on the next page by techniques for that same objective. Other named objectives are not absorbed.",
+      "match_titles": [
+        "Flexibility"
+      ]
+    },
+    {
+      "id": "topic-audit-1d25d09d1bdaef39",
+      "source": "Introduction_Part2.pdf",
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "scope": "topics",
+      "pages": [
+        5,
+        6
+      ],
+      "title": {
+        "page": 5,
+        "text": "Labs"
+      },
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Two 2-hour labs each week."
+        },
+        {
+          "page": 6,
+          "quote": "worth 1% each = 9%"
+        }
+      ],
+      "reason": "Course overview describes lab scheduling; assessment details add the marks for the same labs. This is one course-information topic.",
+      "match_titles": [
+        "Labs",
+        "Labs:"
+      ]
+    },
+    {
+      "id": "topic-audit-871fc80345851c76",
+      "source": "Introduction_Part2.pdf",
+      "source_sha256": "793e13092fe88d1aa49e845a6d9a5ad0ec4d7e35a82cb5ebcb784569679c9579",
+      "scope": "topics",
+      "pages": [
+        5,
+        6
+      ],
+      "title": {
+        "page": 5,
+        "text": "Assignment"
+      },
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "1 assignment (A2)"
+        },
+        {
+          "page": 6,
+          "quote": "Assignment 2 worth 6%"
+        }
+      ],
+      "reason": "The same Assignment 2 is described in the overview and then given its weight/focus. Other course overview and examination topics remain separate.",
+      "match_titles": [
+        "Assignment",
+        "Assignment:"
+      ]
+    },
+    {
+      "id": "topic-audit-1683ff074cd28806",
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "scope": "pages",
+      "pages": [
+        38,
+        39,
+        40
+      ],
+      "title": {
+        "page": 38,
+        "text": "4.public, private & protected"
+      },
+      "evidence": [
+        {
+          "page": 38,
+          "quote": "A private field or method is accessible only"
+        },
+        {
+          "page": 39,
+          "quote": "They can be accessed only through the public or protected methods"
+        },
+        {
+          "page": 40,
+          "quote": "public class ColoredSphere extends Sphere"
+        }
+      ],
+      "reason": "Access-modifier definitions continue into superclass/subclass visibility rules, followed by the Sphere/ColoredSphere example of protected/public members and super. The three pages explicitly carry the same topic heading."
+    },
+    {
+      "id": "topic-audit-86ae377cb8fae039",
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "scope": "pages",
+      "pages": [
+        56,
+        57
+      ],
+      "title": {
+        "page": 56,
+        "text": "5.Casting Object Types"
+      },
+      "evidence": [
+        {
+          "page": 56,
+          "quote": "Wider object reference assignment conversion"
+        },
+        {
+          "page": 57,
+          "quote": "Narrow object reference assignment"
+        },
+        {
+          "page": 57,
+          "quote": "Compile-time OK"
+        }
+      ],
+      "reason": "Both pages explicitly teach object-reference casting: widening then narrowing, with the same Base/Derived setup and compile-time/run-time distinctions. Keep floating diagram labels with this two-page theme; the preceding Primitive Types page and following Using Casting page are not absorbed."
+    },
+    {
+      "id": "topic-audit-d38779a2a6fec99f",
+      "source": "TemplateMethodDesignPattern.pdf",
+      "source_sha256": "b51ac1dc35692fedc5383669bc38975a8da0828bf4770e8612792f7b0a8c4e41",
+      "scope": "pages",
+      "pages": [
+        6,
+        7
+      ],
+      "title": {
+        "page": 6,
+        "text": "Template Method Pattern"
+      },
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "An operation (or underlying algorithm) comprises multiple steps"
+        },
+        {
+          "page": 7,
+          "quote": "skeleton of an algorithm"
+        },
+        {
+          "page": 7,
+          "quote": "allows subclasses to redefine certain steps"
+        }
+      ],
+      "reason": "The first page states the pattern context, problem and forces; the next explicitly labels the Solution and defines the algorithm skeleton and overridable steps. They form the same pattern teaching context."
+    },
+    {
+      "id": "topic-audit-pptx-design-patterns-p3-p6",
+      "source": "DesignPatterns_CompositePattern.pptx",
+      "source_sha256": "389b7bd186d65af74eefceb72b119088467621c8be7136d3422c15d2327311f6",
+      "scope": "pages",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "title": {
+        "page": 3,
+        "text": "Design Patterns"
+      },
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "A design pattern captures a proven solution to a common design problem"
+        },
+        {
+          "page": 4,
+          "quote": "Each pattern describes a problem that occurs over and over again"
+        },
+        {
+          "page": 5,
+          "quote": "Common design problems include"
+        },
+        {
+          "page": 6,
+          "quote": "Composite pattern"
+        }
+      ],
+      "reason": "Pages 3-6 all carry the exact title Design Patterns and form one introduction: definition, Christopher Alexander's definition, example problems, then the named patterns that solve those same examples. Page 7 changes to the distinct Gang of Four topic."
+    }
+  ]
+}

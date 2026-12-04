@@ -362,18 +362,19 @@ def test_review_http_requires_token_and_never_executes_document_html(roots):
         assert connection.getresponse().status == 403
         connection.request("GET", "/api/index", headers={"X-Review-Token": "secret"})
         response = connection.getresponse()
-        assert response.status == 200 and json.loads(response.read())["documents"]
+        index = json.loads(response.read())
+        assert response.status == 200 and index["documents"]
+        assert index["capabilities"]["review_workflow"] == 2
         connection.request("GET", "/")
         response = connection.getresponse()
         html = response.read().decode()
-        assert response.status == 200 and "课件审核工作台" in html
-        assert 'value="no_rule_flags"' in html and "未触发检查规则" in html
-        assert 'id="without-page-decision"' in html and "只看未作整页决定" in html
+        assert response.status == 200 and "课件核对工作台" in html
         connection.request("GET", "/app.js")
         script = connection.getresponse().read().decode()
         assert "innerHTML" not in script and "textContent" in script
-        assert "page_decision_count" in script and "已作整页决定" in script
-        assert "reviewed_pages" not in script and "无异常" not in script
+        connection.request("GET", "/workflow.js")
+        response = connection.getresponse()
+        assert response.status == 200 and response.read()
         connection.close()
     finally:
         server.shutdown()

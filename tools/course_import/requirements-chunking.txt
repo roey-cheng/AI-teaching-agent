@@ -1,0 +1,4 @@
+# Chunking loads tokenizer resources only, never transformers/torch/model weights.
+tokenizers==0.23.3
+# Offline verification; separate from the active review-server environment.
+pytest==9.1.1

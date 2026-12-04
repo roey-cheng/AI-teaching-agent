@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "dispositions": [
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-item98-0",
+      "asset_sha256": "a933fef237e9223e14fb251495a0d93442995fca13417cacb04c1d8c2f6c1a58",
+      "action": "represented",
+      "represented_by": [
+        "p10-item97-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_inspection_plus_native_code_comparison",
+      "inspection_index": 1364,
+      "reason": "Actual image is only the output word Pizza; the bound native cookDinner implementation prints exactly Pizza."
+    },
+    {
+      "source": "MVC_Pattern_JList.pdf",
+      "source_sha256": "84e3e84e82f2457c1b46db47eea24019e629cbe3dc15973ca3ba49186321d19d",
+      "page": 8,
+      "element_id": "p8-item58-0",
+      "asset_sha256": "f63deeefda38de25809c8351bf834bf14040573513595f5ea021e91f77959f2c",
+      "action": "represented",
+      "represented_by": [
+        "p8-item59-0"
+      ],
+      "verified_against_image": true,
+      "verification_method": "assistant_visual_inspection_plus_native_code_comparison",
+      "inspection_index": 1835,
+      "reason": "Actual image shows one plain JList column red, orange, yellow, with no selected entry or relation arrow; the bound native code adds exactly those entries in that order."
+    },
+    {
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 3,
+      "element_id": "p3-native-image3",
+      "asset_sha256": "2af41ef27f4fe053b19cf37593f2566f1b2a5b249c94b64e4b02ae5279ba75b8",
+      "verified_against_image": true,
+      "inspection_index": 608,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original raster and source page show only the blank rounded drop-shadow layer behind GUI example screenshots; the screenshots and their content remain separate image elements.",
+      "action": "decorative"
+    },
+    {
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 3,
+      "element_id": "p3-native-image7",
+      "asset_sha256": "2e299e608f5adf42c91c1174b5360c76ed6e7fa200cb45af22a379c35cd60199",
+      "verified_against_image": true,
+      "inspection_index": 624,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original raster and source page show only the blank rounded drop-shadow layer behind GUI example screenshots; the screenshots and their content remain separate image elements.",
+      "action": "decorative"
+    },
+    {
+      "source": "Java_GUI_AWT_Swing_Framework.pdf",
+      "source_sha256": "93e856e9d7322223411c48a4a815cf07fd987a57f1837dc60bd518955ae99af6",
+      "page": 3,
+      "element_id": "p3-native-image9",
+      "asset_sha256": "e8010bd7737d1a0d126c0eadc10eaa2c2240d594727b9cc96788aa45f196e049",
+      "verified_against_image": true,
+      "inspection_index": 1751,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original raster and source page show only the blank rounded drop-shadow layer behind GUI example screenshots; the screenshots and their content remain separate image elements.",
+      "action": "decorative"
+    },
+    {
+      "source": "TemplateMethodDesignPattern.pdf",
+      "source_sha256": "b51ac1dc35692fedc5383669bc38975a8da0828bf4770e8612792f7b0a8c4e41",
+      "page": 7,
+      "element_id": "p7-native-image2",
+      "asset_sha256": "65f9b28ba39d09a868efa399d9563db5f933ba5afbfb154d3561f8ae2a0f8174",
+      "verified_against_image": true,
+      "inspection_index": 971,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original raster and source page show only the blank rounded drop-shadow behind a class diagram; no class labels, connectors or semantic marks are present in this shadow asset.",
+      "action": "decorative"
+    },
+    {
+      "source": "ObserverDesignPattern.pdf",
+      "source_sha256": "78b22aeecc06c8240dcdf546c623ec9435b882b12118929fd7e8f26625ea3787",
+      "page": 7,
+      "element_id": "p7-native-image2",
+      "asset_sha256": "77cdf52d624e2a4e5cd83baf6fbb21e752d0cf056f75d57efc79049849e6a703",
+      "verified_against_image": true,
+      "inspection_index": 1089,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original raster and source page show only the blank rounded drop-shadow behind a class diagram; no class labels, connectors or semantic marks are present in this shadow asset.",
+      "action": "decorative"
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 15,
+      "element_id": "p15-native-image3",
+      "asset_sha256": "9a3a0fea0d3e4610e223d291d6966a1dbc3352712d4c435b8e4c071ed5097a8c",
+      "verified_against_image": true,
+      "inspection_index": 1283,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Original black irregular strip is the shadow/background under the JPanel label tile in the JDK libraries group on the full source page. The complete class design diagram is retained and transcribed separately.",
+      "action": "decorative"
+    },
+    {
+      "source": "Lab07Slides_AggregationInheritance.pdf",
+      "source_sha256": "8899b299bf85d6e8d8d93f670cee7d568d36d15d4a58c3ea0eed920e02105a8f",
+      "page": 46,
+      "element_id": "p46-item418-0",
+      "asset_sha256": "03b7126caf7e37cfb694d7dd1b7aeacdf210984890068d6d8298ef0f618a83ec",
+      "verified_against_image": true,
+      "inspection_index": 365,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Unnamed subclass branches below Object illustrate exactly the same-page statement that every Java class has Object as its superclass. No extra named subclass, cardinality or method is encoded.",
+      "action": "represented",
+      "represented_by": [
+        "p46-item419-0"
+      ]
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 5,
+      "element_id": "p5-native-image3",
+      "asset_sha256": "16f58004f58d8ceb1b043fd81e3de7be7d3f0a96e38aaa7bf0b67af5501c702e",
+      "verified_against_image": true,
+      "inspection_index": 491,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The painter icon is the Graphics-object icon within the same-page complete Bounce Object Interaction diagram. Its drawing role and the Drawing/painting message to Graphics are preserved by the image transcription of that complete diagram.",
+      "action": "represented",
+      "represented_by": [
+        "p5-item36-0"
+      ]
+    },
+    {
+      "source": "OOD_Objectives.pdf",
+      "source_sha256": "1fed37af9fcce7c5c7def514563d7a26b9f579f9b35e34a0c768b7ef28759fcf",
+      "page": 6,
+      "element_id": "p6-native-image6",
+      "asset_sha256": "16852b4b52b073a085095756622e4abd2f9f1ccfc008db205cb10199a4064ddf",
+      "verified_against_image": true,
+      "inspection_index": 489,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The entire visible UI-front panel is included as the frontmost panel of the same-page exploded software-system dependency illustration; inspected both original rasters. No independent labels or relationships are added by this crop.",
+      "action": "represented",
+      "represented_by": [
+        "p6-item40-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 7,
+      "element_id": "p7-item48-0",
+      "asset_sha256": "5585b02d9e7a5a2654cac939c5c35ead35b64d226af04101e2b664afeda680bc",
+      "verified_against_image": true,
+      "inspection_index": 874,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Kitchen photo with a question-mark person illustrates the explicitly stated person in the kitchen and the common cookDinner message producing different responses; photo adds no class names, links or values beyond that explanation.",
+      "action": "represented",
+      "represented_by": [
+        "p7-item50-0",
+        "p7-item51-0",
+        "p7-item52-0",
+        "p7-item53-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 8,
+      "element_id": "p8-item65-0",
+      "asset_sha256": "4a97e53544533b6ea1aab46b67d3569fb5317e825498f444d3af3e5d597f06ee",
+      "verified_against_image": true,
+      "inspection_index": 798,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "This generic person cooking is the same-page Person example illustration; the Person class and cookDinner role are already explicit. It adds no distinct class, relation, parameter or output.",
+      "action": "represented",
+      "represented_by": [
+        "p8-item56-0",
+        "p8-item57-0",
+        "p8-item61-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 8,
+      "element_id": "p8-native-image8",
+      "asset_sha256": "e7fe0606cd75c35874e98c218e74b3c6aab7cda14f15ab321c3e9b5d56ef47f3",
+      "verified_against_image": true,
+      "inspection_index": 1750,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "This generic person cooking is the same-page Person example illustration; the Person class and cookDinner role are already explicit. It adds no distinct class, relation, parameter or output.",
+      "action": "represented",
+      "represented_by": [
+        "p8-item56-0",
+        "p8-item57-0",
+        "p8-item61-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 8,
+      "element_id": "p8-item66-0",
+      "asset_sha256": "8f76a9b74949468652e90812cf7007c5b785deaf44d13934eaa4e4615321d595",
+      "verified_against_image": true,
+      "inspection_index": 1231,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Kitchen question-mark image and left-pointing arrow indicate the Person example depicted on this page. The adjacent Person superclass and cookDinner explanation explicitly supply the endpoint and role.",
+      "action": "represented",
+      "represented_by": [
+        "p8-item56-0",
+        "p8-item57-0",
+        "p8-item61-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 9,
+      "element_id": "p9-item80-0",
+      "asset_sha256": "dbddf94f52959b3b75cad9fe736d9a5f1e112e073e6507429745b8484b041d48",
+      "verified_against_image": true,
+      "inspection_index": 1680,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Kitchen question-mark image points left to the HouseWorker illustration; the same-page sentence explicitly says the kitchen now has a HouseWorker person.",
+      "action": "represented",
+      "represented_by": [
+        "p9-item72-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-native-image5",
+      "asset_sha256": "5da47d8aeb1f55e29509da3e69c353f0bd470f88d6d3920b67091d9bf4fb0310",
+      "verified_against_image": true,
+      "inspection_index": 913,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Pizza chef illustration corresponds exactly to the same-page Kitchen has a PizzaChef person and PizzaChef makes Pizza statements; no extra diagram relation or value is present.",
+      "action": "represented",
+      "represented_by": [
+        "p10-item88-0",
+        "p10-item92-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-item87-0",
+      "asset_sha256": "7f881d9d82d208189e5264a13b4c79f75c2ac53b40569d5d0946f0f558dc3a65",
+      "verified_against_image": true,
+      "inspection_index": 1136,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Pizza chef illustration corresponds exactly to the same-page Kitchen has a PizzaChef person and PizzaChef makes Pizza statements; no extra diagram relation or value is present.",
+      "action": "represented",
+      "represented_by": [
+        "p10-item88-0",
+        "p10-item92-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 9,
+      "element_id": "p9-item84-0",
+      "asset_sha256": "cb063c96d820984332af500bce48f2d2024d61293b4d642afe993ab2d17a256a",
+      "verified_against_image": true,
+      "inspection_index": 1575,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Roast chicken photo illustrates the exact dinner named by the native HouseWorker explanation, cookDinner implementation and shown output.",
+      "action": "represented",
+      "represented_by": [
+        "p9-item78-0",
+        "p9-item79-0",
+        "p9-item83-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 11,
+      "element_id": "p11-item112-0",
+      "asset_sha256": "c9eaab6924f54560e6a8d1a75388998e373929605414a3bb2618b02e92efcb78",
+      "verified_against_image": true,
+      "inspection_index": 1568,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Fried chicken photo illustrates the exact dinner named by the native KFCChef explanation, cookDinner implementation and shown output.",
+      "action": "represented",
+      "represented_by": [
+        "p11-item106-0",
+        "p11-item107-0",
+        "p11-item111-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-item140-0",
+      "asset_sha256": "77e4c94db4e941cdc88953b59cf8a4933c1dfeb2b63859cf597d3683cecdec1b",
+      "verified_against_image": true,
+      "inspection_index": 1090,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Dish photo illustrates the matching KFC Chicken or Fried Rice item in the explicit same-page output and Person-array cookDinner example; no extra semantic relation is introduced.",
+      "action": "represented",
+      "represented_by": [
+        "p13-item128-0",
+        "p13-item136-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-item141-0",
+      "asset_sha256": "8557100cb0b9d3020ec7b38da0a10876ae0b2c71cabb4f285565dd5eaef3825d",
+      "verified_against_image": true,
+      "inspection_index": 1170,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Dish photo illustrates the matching KFC Chicken or Fried Rice item in the explicit same-page output and Person-array cookDinner example; no extra semantic relation is introduced.",
+      "action": "represented",
+      "represented_by": [
+        "p13-item128-0",
+        "p13-item136-0"
+      ]
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 4,
+      "element_id": "p4-item42-0",
+      "asset_sha256": "a3b0222a817abd7a7048793ecb8ffdb9211b5de556e54676e0ee75e79a101469",
+      "verified_against_image": true,
+      "inspection_index": 1334,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "VCR and remote-control photo illustrates the native VCR everyday-interface example and its explicitly named loadTape/eject/play/pause/stop operations. No readable additional teaching text or relationship is encoded.",
+      "action": "represented",
+      "represented_by": [
+        "p4-item41-0",
+        "p4-item43-0"
+      ]
+    },
+    {
+      "source": "06Interfaces.pdf",
+      "source_sha256": "fe832ad5a3465fbba861159cbcb4c67cc2f856b939e496cedfe917be066c9676",
+      "page": 4,
+      "element_id": "p4-native-image5",
+      "asset_sha256": "d8918f4da42dba45b4fa5c07d3592794ff97e46251c2c4f4ca3790c59948158c",
+      "verified_against_image": true,
+      "inspection_index": 1653,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "VCR and remote-control photo illustrates the native VCR everyday-interface example and its explicitly named loadTape/eject/play/pause/stop operations. No readable additional teaching text or relationship is encoded.",
+      "action": "represented",
+      "represented_by": [
+        "p4-item41-0",
+        "p4-item43-0"
+      ]
+    },
+    {
+      "source": "OOD_SOLID_Principles.pdf",
+      "source_sha256": "4a422cf6032967c5b036789d191bb0118695d6fd802ce2ed1e8ec3c8a8d27c0d",
+      "page": 3,
+      "element_id": "p3-item13-0",
+      "asset_sha256": "c9e3c817f2d9d15db379c9e6ec29bdfa78756ae28c7a6e846a2bf4213d000e0b",
+      "verified_against_image": true,
+      "inspection_index": 1567,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Illustrative portrait next to the native Robert Martin publication citation; no identity inferred from facial appearance and no diagram, data or additional teaching proposition in the photo.",
+      "action": "represented",
+      "represented_by": [
+        "p3-item14-0"
+      ]
+    },
+    {
+      "source": "06Abstract.pdf",
+      "source_sha256": "6e7e0bbe315bbd9d930733cae0025f82befc0295c8c07f671c52595c65429831",
+      "page": 6,
+      "element_id": "p6-item74-0",
+      "asset_sha256": "cc7f6f80fb833ff37e126f2d76c9e2d4f20063a8782f05cf06a931ea4a9f7993",
+      "verified_against_image": true,
+      "inspection_index": 1583,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Triangle, square and circle icons with dotted outer boxes illustrate the three explicitly named subclasses and common top-left Point. No measurements or relationships beyond those native statements are encoded.",
+      "action": "represented",
+      "represented_by": [
+        "p6-item77-0",
+        "p6-item82-0"
+      ]
+    },
+    {
+      "source": "Lab06Slides_ArrayListsException.pdf",
+      "source_sha256": "913542ce76bafd9dee1e7277719895cc99468fd4fd586fa7a1946d203254eb70",
+      "page": 34,
+      "element_id": "p34-item374-0",
+      "asset_sha256": "9bd21366bc49bdf28b567aadccd469687f140d9511ac30ac7d56b49851993767",
+      "verified_against_image": true,
+      "inspection_index": 1293,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Arrow ending at a red stop bar marks termination at Integer.parseInt(c) in the shown uncaught-exception example. Native code identifies the call and NumberFormatException, and the note explicitly states no matching catch terminates the program.",
+      "action": "represented",
+      "represented_by": [
+        "p34-item375-0",
+        "p34-item376-0",
+        "p34-item378-0"
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 23,
+      "element_id": "p23-native-image11",
+      "asset_sha256": "5548e9748d16788762fcf576aa2cdfa47b3a8ca637b0aab4812157f16cb54f0c",
+      "verified_against_image": true,
+      "inspection_index": 872,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Brown pointer highlights the standard Time(int h,int m,int s) constructor. Its three-argument signature, Standard constructor label and setTime(h,m,s) body are present in the linked native elements; pointer adds no independent control flow.",
+      "action": "represented",
+      "represented_by": [
+        "p23-item285-0",
+        "p23-item286-0",
+        "p23-item287-0"
+      ]
+    },
+    {
+      "source": "OOD_SOLID_Principles.pdf",
+      "source_sha256": "4a422cf6032967c5b036789d191bb0118695d6fd802ce2ed1e8ec3c8a8d27c0d",
+      "page": 9,
+      "element_id": "p9-item40-0",
+      "asset_sha256": "06c0a2b82aad365d4a551454a1e20d988d4c34472ef8b692f6757b3015aab5f2",
+      "verified_against_image": true,
+      "inspection_index": 384,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Folding-phone photo directly illustrates the native FoldingPhone extends Phone example and its explicit folding-phone requirement; no extra diagram or teaching text.",
+      "action": "represented",
+      "represented_by": [
+        "p9-item39-0",
+        "p9-item41-0"
+      ]
+    },
+    {
+      "source": "OOD_SOLID_Principles.pdf",
+      "source_sha256": "4a422cf6032967c5b036789d191bb0118695d6fd802ce2ed1e8ec3c8a8d27c0d",
+      "page": 8,
+      "element_id": "p8-item35-0",
+      "asset_sha256": "3810440643d49047f65e2351917590bd3934870c4bd71b0649b4ab92e8ad67a5",
+      "verified_against_image": true,
+      "inspection_index": 689,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Unlabelled phone photograph illustrates the native Phone class example, without additional values or relations.",
+      "action": "represented",
+      "represented_by": [
+        "p8-item34-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 34,
+      "element_id": "p34-item336-0",
+      "asset_sha256": "36776e915fff030b5a10a38a47423d6a78b750de4f9447c390c45ae265031700",
+      "verified_against_image": true,
+      "inspection_index": 680,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Folder icon is the package(folder) metaphor explicitly stated by the native text and caption MyOwnPackage; it adds no filesystem hierarchy.",
+      "action": "represented",
+      "represented_by": [
+        "p34-item335-0",
+        "p34-item337-0"
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-item44-0",
+      "asset_sha256": "4b81ac4c93c396482353d6710ff3418974f1086fd978e9e0cee151f84bf1db0b",
+      "verified_against_image": true,
+      "inspection_index": 802,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Butterfly collage illustrates a class having multiple distinct instances. No taxonomic labels, counts used as data, or relations are drawn.",
+      "action": "represented",
+      "represented_by": [
+        "p5-item47-0",
+        "p5-item48-0"
+      ]
+    },
+    {
+      "source": "03Classes.pdf",
+      "source_sha256": "f2f487cf2863f975786111ea035c96ad2a121b083cd004917d2b4b6a21dd6fbb",
+      "page": 5,
+      "element_id": "p5-native-image3",
+      "asset_sha256": "f530668205af633929967d9de46fe5c29b5c187d1622b2d38b2dd448fe97eee4",
+      "verified_against_image": true,
+      "inspection_index": 1826,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "Exact same butterfly collage appears as native and parsed image instances; it illustrates the explicitly stated class-instance example, without labels or additional relations.",
+      "action": "represented",
+      "represented_by": [
+        "p5-item47-0",
+        "p5-item48-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 13,
+      "element_id": "p13-item139-0",
+      "asset_sha256": "91fdec42a1b3288ef17f2567fc239a9b3709b56b186a2227f10e97e6d696b4f3",
+      "verified_against_image": true,
+      "inspection_index": 1253,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The image crop contains only a pizza; it illustrates the Pizza result printed by the native Person-array cookDinner example. Promotional text outside this crop is not part of this asset.",
+      "action": "represented",
+      "represented_by": [
+        "p13-item128-0",
+        "p13-item136-0"
+      ]
+    },
+    {
+      "source": "Lab08Slides_PolymorphismBinding.pdf",
+      "source_sha256": "1aa0da74b44d400085f97755b356dd39b4c57653c32350016ff27e2002aa6d52",
+      "page": 10,
+      "element_id": "p10-item99-0",
+      "asset_sha256": "ff1ae0e99c62b644d0a53163a65adbf3263ccd781a2f15d0eb91d713b9c5a0e7",
+      "verified_against_image": true,
+      "inspection_index": 1889,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The image crop contains only a pizza and background dots; it illustrates the explicit PizzaChef makes Pizza statement and cookDinner output. Promotional text outside this crop is not part of this asset.",
+      "action": "represented",
+      "represented_by": [
+        "p10-item92-0",
+        "p10-item97-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 4,
+      "element_id": "p4-native-image3",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p4-item29-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 5,
+      "element_id": "p5-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p5-item37-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 6,
+      "element_id": "p6-native-image3",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p6-item45-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 7,
+      "element_id": "p7-native-image3",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p7-item54-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 8,
+      "element_id": "p8-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p8-item63-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 9,
+      "element_id": "p9-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p9-item72-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 10,
+      "element_id": "p10-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p10-item79-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 11,
+      "element_id": "p11-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p11-item90-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 12,
+      "element_id": "p12-native-image2",
+      "asset_sha256": "03bb5a96af5779749cce305087f7e1f78d4f6013dd8ca1cc37a3c9839dd28931",
+      "verified_against_image": true,
+      "inspection_index": 8,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check is immediately beside the explicit native Solution/Fix paragraph. The paragraph already states the preferred change; the marker adds no additional judgement or relation.",
+      "action": "represented",
+      "represented_by": [
+        "p12-item99-0"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 4,
+      "element_id": "p4-item24-0",
+      "asset_sha256": "226cca30ed7fd99930b8f958db02b946c9363544931953a3f3a43837c0f30c8d",
+      "verified_against_image": true,
+      "inspection_index": 565,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "This is the parsed-image crop of the same green check beside numberOfStudents; the native-image occurrence has the complete contextual mark transcription.",
+      "action": "represented",
+      "represented_by": [
+        "p4-native-image2"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices1.pdf",
+      "source_sha256": "2574049c3a3e31b9f6c0cfc1bc2c776895461fa29c4df3655e66a6dd26119c95",
+      "page": 8,
+      "element_id": "p8-item51-0",
+      "asset_sha256": "67a3868bc5b78b61f9b0adb9bdae30968311af032ce0ca3d30cffe564fc7c032",
+      "verified_against_image": true,
+      "inspection_index": 988,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "This is the parsed-image crop of the same green check beside generatedYearsOfExperience; the native-image occurrence has the complete contextual mark transcription.",
+      "action": "represented",
+      "represented_by": [
+        "p8-native-image2"
+      ]
+    },
+    {
+      "source": "Clean_Code_Practices2.pdf",
+      "source_sha256": "7058ff46eb5b54ce193e33e899f0ff592f1001f7782995a4be3f3960ad188100",
+      "page": 11,
+      "element_id": "p11-item89-0",
+      "asset_sha256": "6ff6c8016e8d7225a8f3626318e158b463f8e5d1aff6c9052ab0b9c097144999",
+      "verified_against_image": true,
+      "inspection_index": 1038,
+      "verification_method": "assistant_read_original_asset_and_source_page_pixels_20261124",
+      "reason": "The green check marks the native Fix statement about Law of Demeter and a delegation method; that preferred status is explicit in the text.",
+      "action": "represented",
+      "represented_by": [
+        "p11-item90-0"
+      ]
+    }
+  ]
+}
