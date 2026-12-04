@@ -1,15 +1,25 @@
 """Native StoreBackend + SQLAlchemy Store boundary, without external services."""
 
+import json
 import unittest
 from datetime import datetime
-from unittest.mock import MagicMock
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock, patch
 
-from deepagents.backends import StoreBackend
-from langgraph.store.base import PutOp
+from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
+from langgraph.store.base import GetOp, PutOp
 from sqlalchemy.dialects import mysql
 
-from app.agent.profile_store import PROFILE_MEMORY_PATH, ProfileStore, topic_path
+from app.agent.profile_store import (
+    PROFILE_FACTS_PATH,
+    PROFILE_MEMORY_PATH,
+    ProfileStore,
+    render_profile_facts,
+    topic_path,
+)
+from app.agent.run_context import ChatRunDependencies, ProfileSnapshotStoreRouter
 from app.models import AgentMemory
+from testing_support import require_value
 
 
 class ProfileStoreTest(unittest.TestCase):
@@ -117,3 +127,104 @@ class AsyncProfileStoreTest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(RuntimeError):
             await store.aget(store.namespace, PROFILE_MEMORY_PATH)
         session.scalars.assert_not_called()
+
+
+class ProfileFileRouteTest(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.store = ProfileStore.read_only_snapshot(7, "index", strip_memory_mount_prefix=True)
+        self.namespace = self.store.namespace
+        self.router = ProfileSnapshotStoreRouter()
+        self.attempt = MagicMock(
+            profile_writer=SimpleNamespace(can_edit=True),
+            profile_file_read=True,
+            profile_facts={"preference.language": "中文"},
+            persist_profile_file=AsyncMock(),
+        )
+        self.context = ChatRunDependencies(MagicMock(), self.store, self.attempt)
+        self.runtime = patch(
+            "app.agent.run_context.require_chat_run_dependencies", return_value=self.context
+        )
+        self.mock_runtime = self.runtime.start()
+        self.addCleanup(self.runtime.stop)
+        self.backend = CompositeBackend(
+            default=StateBackend(),
+            routes={
+                "/memories/": StoreBackend(store=self.router, namespace=lambda _: self.namespace)
+            },
+        )
+
+    async def test_native_edit_uses_the_canonical_commit_for_all_subsequent_reads(self):
+        proposed = (
+            '[{"memory_key":"preference.language","summary":"中文","source_quote":"quote-marker"}]'
+        )
+        self.assertEqual(
+            (await self.backend.adownload_files([PROFILE_FACTS_PATH]))[0].content, b"[]"
+        )
+        result = await self.backend.aedit(PROFILE_FACTS_PATH, "[]", proposed)
+        self.assertIsNone(result.error)
+        self.assertEqual(result.path, PROFILE_FACTS_PATH)
+        self.assertEqual(result.occurrences, 1)
+        self.attempt.persist_profile_file.assert_awaited_once_with(proposed)
+        files = await self.backend.adownload_files(
+            [PROFILE_FACTS_PATH, PROFILE_MEMORY_PATH, topic_path("preference.language")]
+        )
+        data, index, topic = [require_value(f.content).decode() for f in files]
+        self.assertEqual(
+            json.loads(data), [{"memory_key": "preference.language", "summary": "中文"}]
+        )
+        self.assertIn("中文", index)
+        self.assertEqual(topic, "中文")
+        self.assertNotIn("quote-marker", data + index + topic)
+        self.assertIsNotNone((await self.backend.aedit(PROFILE_FACTS_PATH, "absent", "")).error)
+        self.attempt.persist_profile_file.assert_awaited_once()
+
+    def test_virtual_document_has_one_sorted_json_object_per_line(self):
+        facts = {"preference.language": "中文\n英文", "learning.goal": 'JSON "strings"'}
+        document = render_profile_facts(facts)
+        rows = json.loads(document)
+        self.assertEqual([row["memory_key"] for row in rows], sorted(facts))
+        self.assertEqual([row["summary"] for row in rows], [facts[k] for k in sorted(facts)])
+        self.assertEqual(len(document.splitlines()), 4)
+
+    async def test_failed_write_preserves_the_prior_view(self):
+        self.attempt.persist_profile_file.side_effect = ValueError("conflict")
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            await self.backend.aedit(PROFILE_FACTS_PATH, "[]", "proposed")
+        self.assertEqual(
+            (await self.backend.adownload_files([PROFILE_FACTS_PATH]))[0].content, b"[]"
+        )
+
+    async def test_only_one_scoped_utf8_async_put_after_a_complete_permitted_read_is_accepted(self):
+        value = {"content": "[]", "encoding": "utf-8"}
+        op = PutOp(self.namespace, "/facts.json", value)
+        for ops in [
+            [op, op],
+            [GetOp(self.namespace, op.key), op],
+            [op._replace(namespace=("users", "8", "profile"))],
+            [op._replace(key=PROFILE_FACTS_PATH)],
+            [op._replace(key="/profile.md")],
+            [op._replace(value=None)],
+            [op._replace(ttl=1)],
+            [op._replace(index=False)],
+            [op._replace(value={**value, "encoding": "base64"})],
+            [op._replace(value={**value, "unknown": True})],
+            [op._replace(value={**value, "modified_at": []})],
+            [op._replace(value={**value, "content": []})],
+        ]:
+            with self.subTest(ops=ops), self.assertRaises((PermissionError, ValueError)):
+                await self.router.abatch(ops)
+        with self.assertRaises(PermissionError):
+            self.router.batch([op])
+        with self.assertRaises(PermissionError):
+            await self.store.abatch([op])
+        self.attempt.profile_file_read = False
+        with self.assertRaises(PermissionError):
+            await self.router.abatch([op])
+        self.attempt.profile_file_read = True
+        self.attempt.profile_writer.can_edit = False
+        with self.assertRaises(PermissionError):
+            await self.router.abatch([op])
+        self.mock_runtime.return_value = ChatRunDependencies(MagicMock(), self.store)
+        with self.assertRaises(PermissionError):
+            await self.router.abatch([op])
+        self.attempt.persist_profile_file.assert_not_awaited()

@@ -42,7 +42,8 @@ def main():
     os.environ.update(environment)
     # The online reader reuses the importer's lightweight, hash-verified resolver.
     os.environ["PYTHONPATH"] = str(ROOT / "tools/course_import/src")
-    rag_index = ROOT / "data/course_imports/rag-index-openai-large-20261124"
+    default_index = ROOT / "data/course_imports/rag-index-openai-large-20261124"
+    rag_index = Path(os.environ.get("RAG_INDEX_PATH") or default_index)
     if action == "backend" and rag_index.is_dir():
         key_file = STATE / "openrouter.env"
         if key_file.stat().st_mode & 0o077:

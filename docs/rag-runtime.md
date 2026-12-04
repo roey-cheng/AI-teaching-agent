@@ -1,8 +1,8 @@
 # 课件 RAG 运行链路
 
-后端启动时加载已验证的只读向量索引。用户提出课件问题后，现有教学 Agent 调用
+后端启动时校验当前课件快照。用户提出课件问题后，现有教学 Agent 调用
 `retrieve_course_context`，将当前问题通过 OpenRouter 的 `openai/text-embedding-3-large`
-转换为 3072 维向量，在内存里做余弦相似度搜索，取前 20 个子块，再按命中顺序回取最多
+转换为 3072 维向量，在 Milvus 或本地 NumPy 矩阵上做余弦相似度搜索，取前 20 个子块，再按命中顺序回取最多
 4 个不同父块。工具正文、引用和元数据合计不超过 6000 个固定词表 token；放不下的父块
 整体省略，不截断代码或表格。每轮最多检索两次。
 
@@ -37,12 +37,43 @@ PDF 在新标签页定位到原文件对应页，多页引用分别链接。PPTX
 | 运行索引 | `data/course_imports/rag-index-openai-large-20261124/` |
 | 验收结果 | `data/course_imports/rag-acceptance-20261124/` |
 | 索引构建/搜索/父块回取 | `backend/app/rag/index.py` |
+| Milvus 导入、核验和检索 | `backend/app/rag/milvus.py` |
 | 问题向量化和 Agent 工具 | `backend/app/rag/service.py` |
 | 生命周期和 Agent 注入 | `backend/app/main.py`、`backend/app/agent/factory.py` |
 | 每轮工具权限和次数限制 | `backend/app/agent/orchestrator.py` |
 | 验收脚本 | `backend/scripts/check_course_rag.py` |
 
 ## 运行与验证
+
+### WSL 本地 Milvus
+
+在 WSL 的项目根目录执行以下命令。独立 Compose 项目将服务绑定到回环地址，
+用 Docker 命名卷保存数据。导入器直接使用已归一化的 `vectors.npy` 和子块 ID，
+核对写入的向量和父块映射后发布与快照对应的集合。父块正文、页码及引用仍由 `RAG_INDEX_PATH` 提供。
+
+```sh
+docker compose -f compose.milvus.yaml up -d --wait
+export PYTHONPATH=backend:tools/course_import/src
+export RAG_INDEX_PATH="$PWD/data/course_imports/rag-index-openai-large-20261124"
+export RAG_MILVUS_URI=http://127.0.0.1:19530
+backend/.venv/bin/python -m app.rag.milvus --index "$RAG_INDEX_PATH" --uri "$RAG_MILVUS_URI"
+backend/.venv/bin/python -m scripts.compare_course_rag_milvus --index "$RAG_INDEX_PATH" --uri "$RAG_MILVUS_URI"
+```
+
+回归命令使用 30 个缓存问题向量，逐题比较有序的前 20 个子块、回取父块和页码引用。
+输出包含两套检索器的命中题数及存在差异的题号，发现差异时退出码为 1。
+2026-12-04 在本地 Milvus 2.6.9 上验证了 1,612 条 3,072 维向量。重复导入复用了已发布的集合。
+在上述 30 题中，两套检索器的子块顺序、父块和引用逐题一致。前 20 个子块命中标注答案 30/30，回取标注父块 29/30。
+新课件快照应先完成导入和验证，再让后端指向新快照。
+
+启动 FastAPI 的进程需同时收到 `RAG_INDEX_PATH`、`RAG_MILVUS_URI` 和原有的查询向量凭据。
+启用认证的 Milvus 可通过 `RAG_MILVUS_TOKEN` 提供凭据。
+本机 WSL 的 `ai-teaching-backend.service` 从
+`~/.config/systemd/user/ai-teaching-backend.service.d/95-rag-milvus.conf` 读取 Milvus 地址。
+回退到 NumPy 时，移除该配置文件，保留本地向量文件，然后依次执行 `systemctl --user daemon-reload`
+和 `systemctl --user restart ai-teaching-backend.service`。
+
+### 构建索引与 NumPy 验证
 
 代码在 Mac 编辑，通过 `tools/wsl_dev/local.py sync` 同步。所有以下 Python 命令在 WSL 执行。
 依赖使用 `backend/uv.lock`；不加载 embedding 模型权重，不需要 GPU 或向量数据库。
@@ -71,7 +102,7 @@ WSL 启动器发现运行索引后，设置 `RAG_INDEX_PATH`，并从权限 0600
 不把密钥同步回 Mac。通用启动环境需要把 `tools/course_import/src` 加入 `PYTHONPATH`，
 并设置相同的索引路径和凭据。未设置索引路径时保持原有聊天能力。
 
-运行时只在启动阶段读索引，单次提问只上传检索问题到 OpenRouter；选中的课件父块作为上下文
+每次检索将问题发给 OpenRouter 获取向量。Milvus 模式将查询向量发送给配置的 Milvus 服务，选中的课件父块作为上下文
 发送给现有 DeepSeek 聊天模型。课件正文是工具数据，不能改变工具权限、系统身份或记忆写入规则。
 
 临时关闭 RAG 时，在 Mac 的 WSL 启动器停用索引环境变量注入并同步、重启；保留索引和源产物。

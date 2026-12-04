@@ -1,6 +1,7 @@
 """Opt-in disposable MySQL integration tests. Never reads .env or an application DB."""
 
 import asyncio
+import json
 import os
 import unittest
 from datetime import timedelta
@@ -335,14 +336,18 @@ class MemoryMySQLTest(unittest.TestCase):
 
     def test_exact_source_and_privacy_validation(self):
         mid = self.enqueue()
+        opted_out = self.enqueue("我喜欢中文解释，但不要记住这条。")
         job = require_value(self.claim())
         for fact in (
             self.candidate(mid + 1),
             self.candidate(mid, quote="invented"),
             self.candidate(mid, text="password secret"),
+            self.candidate(opted_out),
         ):
             with self.assertRaises(ValueError):
                 finish_memory_job(self.factory, job, [fact])
+        with self.factory() as session:
+            self.assertEqual(ProfileStore(self.user.user_id, session).facts(), {})
 
     def test_new_activity_and_active_generation_defer(self):
         self.enqueue()
@@ -467,8 +472,28 @@ class MemoryMySQLTest(unittest.TestCase):
         async def run():
             provider = SessionChatGraphCache(InMemorySaver())
             registry = GenerationRegistry()
+            preference = "我一直偏好用中文讲解编程"
+            fact = {
+                "memory_key": "preference.language",
+                "summary": "偏好中文讲解",
+                "source_quote": preference,
+            }
             models = [
-                MemoryModel(responses=[answer("A answer one"), answer("A answer two")]),
+                MemoryModel(
+                    responses=[
+                        answer(tool="read_file", args={"file_path": "/memories/facts.json"}),
+                        answer(
+                            tool="edit_file",
+                            args={
+                                "file_path": "/memories/facts.json",
+                                "old_string": "[]",
+                                "new_string": json.dumps([fact], ensure_ascii=False),
+                            },
+                        ),
+                        answer("A answer one"),
+                        answer("A answer two"),
+                    ]
+                ),
                 MemoryModel(responses=[answer("B answer one")]),
             ]
 
@@ -483,7 +508,7 @@ class MemoryMySQLTest(unittest.TestCase):
                 ) as constructor,
             ):
                 for chat_id, content in [
-                    (str(self.chat.chat_session_id), "session-A-first"),
+                    (str(self.chat.chat_session_id), f"session-A-first：{preference}。"),
                     (other_chat_id, "session-B-first"),
                     (str(self.chat.chat_session_id), "session-A-second"),
                 ]:
@@ -506,8 +531,9 @@ class MemoryMySQLTest(unittest.TestCase):
 
                     self.assertIsInstance(result, MessageDoneData)
                 self.assertEqual(constructor.call_count, 2)
-            self.assertEqual(len(models[0]._seen), 2)
+            self.assertEqual(len(models[0]._seen), 4)
             self.assertEqual(len(models[1]._seen), 1)
+            self.assertIn("偏好中文讲解", models[1]._seen[0][0].text)
             self.assertIn("session-A-first", str(models[0]._seen[-1]))
             self.assertNotIn("session-B-first", str(models[0]._seen))
             self.assertNotIn("session-A-first", str(models[1]._seen))
@@ -517,14 +543,31 @@ class MemoryMySQLTest(unittest.TestCase):
 
     def test_real_execution_persists_protocol_and_replays_it(self):
         async def run():
-            fact = {
-                "memory_key": "learning.goal",
-                "summary": "热爱学习",
-                "source_quote": "我热爱学习",
-            }
+            facts = [
+                {
+                    "memory_key": "learning.goal",
+                    "summary": "热爱学习",
+                    "source_quote": "我热爱学习",
+                },
+                {
+                    "memory_key": "preference.language",
+                    "summary": "偏好中文",
+                    "source_quote": "偏好中文",
+                },
+            ]
             model = MemoryModel(
                 responses=[
-                    answer("Checking", tool="save_profile_facts", args={"facts": [fact]}),
+                    answer(
+                        "Checking", tool="read_file", args={"file_path": "/memories/facts.json"}
+                    ),
+                    answer(
+                        tool="edit_file",
+                        args={
+                            "file_path": "/memories/facts.json",
+                            "old_string": "[]",
+                            "new_string": json.dumps(facts, ensure_ascii=False),
+                        },
+                    ),
                     answer("已记住"),
                     answer("follow up"),
                 ]
@@ -544,7 +587,7 @@ class MemoryMySQLTest(unittest.TestCase):
                     "app.agent.deepseek_protocol.ReasoningReplayChatDeepSeek", return_value=model
                 ) as constructor,
             ):
-                for text in ("请记住我热爱学习", "what do you remember?"):
+                for text in ("请记住我热爱学习，偏好中文", "what do you remember?"):
                     result = await execute_chat_turn(
                         user,
                         str(self.chat.chat_session_id),
@@ -574,7 +617,7 @@ class MemoryMySQLTest(unittest.TestCase):
                         self.factory,
                     )
                     self.assertTrue(reasoning.available)
-                    self.assertEqual(len(reasoning.steps), 2 if text.startswith("请") else 1)
+                    self.assertEqual(len(reasoning.steps), 3 if text.startswith("请") else 1)
                     self.assertTrue(all(s.text == "provider-reasoning" for s in reasoning.steps))
                     from app.services.errors import MessageNotFoundError
 
@@ -597,12 +640,12 @@ class MemoryMySQLTest(unittest.TestCase):
                             self.factory,
                         )
             constructor.assert_called_once()
-            self.assertEqual(len(model._seen), 3)
+            self.assertEqual(len(model._seen), 4)
             self.assertNotIn("热爱学习", model._seen[0][0].text)
             self.assertIn("热爱学习", model._seen[-1][0].text)
             self.assertEqual(
                 [e.step for e in events if e.event_name == "model_step" and e.phase == "start"],
-                [1, 2, 1],
+                [1, 2, 3, 1],
             )
             self.assertTrue(any(isinstance(m, ToolMessage) for m in model._seen[-1]))
             self.assertTrue(any(e.event_name == "model_step" and e.phase == "tool" for e in events))
@@ -611,12 +654,15 @@ class MemoryMySQLTest(unittest.TestCase):
                     select(AgentTurnRecord).where(AgentTurnRecord.user_id == self.user.user_id)
                 ).all()
                 self.assertEqual(len(records), 2)
-                self.assertEqual(len(records[0].messages), 3)
+                self.assertEqual(len(records[0].messages), 5)
                 self.assertIn("provider-reasoning", str(records[0].messages))
-                saved = session.scalar(
+                saved = session.scalars(
                     select(AgentMemory).where(AgentMemory.user_id == self.user.user_id)
+                ).all()
+                self.assertEqual(
+                    {row.memory_key: row.summary for row in saved},
+                    {"learning.goal": "热爱学习", "preference.language": "偏好中文"},
                 )
-                self.assertEqual(require_value(saved).summary, "热爱学习")
                 self.assertEqual(
                     len(
                         require_value(

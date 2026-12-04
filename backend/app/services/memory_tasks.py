@@ -258,7 +258,7 @@ def recover_memory_jobs(factory):
 
 def finish_memory_job(factory, claimed, candidates, now=None):
     """Validated candidates + revisions + cursor + job result are a single commit."""
-    from app.agent.profile_memory_tool import contains_sensitive_memory
+    from app.agent.profile_memory_tool import contains_sensitive_memory, memory_source_allowed
     from app.services.profile_memory import ProfileFact
 
     now = now or utcnow()
@@ -271,7 +271,7 @@ def finish_memory_job(factory, claimed, candidates, now=None):
             item.source_message_id not in sources
             or not quote.strip()
             or quote not in sources[item.source_message_id]
-            or contains_sensitive_memory(sources[item.source_message_id])
+            or not memory_source_allowed(sources[item.source_message_id])
             or contains_sensitive_memory(quote + "\n" + fact.summary)
         ):
             raise ValueError("Invalid memory evidence")

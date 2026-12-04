@@ -2,13 +2,16 @@
 
 import asyncio
 import json
+import logging
 import os
+from contextlib import ExitStack
 from pathlib import Path
 
 import httpx
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.core.async_work import complete_in_thread
 from app.rag.index import DIMENSIONS, MODEL, CourseIndex
 
 RAG_PROMPT = """
@@ -79,7 +82,7 @@ class CourseRetrieval:
     async def retrieve(self, question):
         try:
             vector, _ = await self.embed(question)
-            return await asyncio.to_thread(self.index.context, vector)
+            return await complete_in_thread(lambda: self.index.context(vector))
         except httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError, IndexError:
             return {
                 "status": "unavailable",
@@ -100,15 +103,36 @@ class CourseRetrieval:
         )
 
     async def aclose(self):
-        await self.client.aclose()
+        try:
+            await self.client.aclose()
+        finally:
+            await complete_in_thread(self.index.close)
 
 
 async def open_course_retrieval():
     path = os.environ.get("RAG_INDEX_PATH")
+    uri = os.environ.get("RAG_MILVUS_URI")
+    token = os.environ.get("RAG_MILVUS_TOKEN")
     if not path:
+        if uri:
+            raise ValueError("Milvus course retrieval requires RAG_INDEX_PATH for source metadata")
         return None
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise ValueError("RAG query embedding credentials missing")
-    index = await asyncio.to_thread(CourseIndex, Path(path))
-    return CourseRetrieval(index, key)
+    with ExitStack() as cleanup:
+        def load_index():
+            index = CourseIndex(Path(path), milvus_uri=uri, milvus_token=token)
+            cleanup.callback(index.close)
+            return index
+
+        index = await complete_in_thread(load_index)
+        service = CourseRetrieval(index, key)
+        cleanup.pop_all()  # The service now owns the index and closes it on shutdown.
+    if uri:
+        logging.getLogger("uvicorn.error").info(
+            "Milvus course retrieval ready: %s children, snapshot %s.",
+            len(index.ids),
+            index.resolver.snapshot_id,
+        )
+    return service

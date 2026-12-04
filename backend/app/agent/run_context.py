@@ -1,14 +1,14 @@
 """每次图运行单独提供的服务端依赖；不把用户资料固定保存在可复用的图里。"""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from threading import Lock
 from typing import TYPE_CHECKING
 
 from langgraph.runtime import get_runtime
-from langgraph.store.base import BaseStore, Op, Result
+from langgraph.store.base import BaseStore, Op, PutOp, Result
 
-from app.agent.profile_store import PROFILE_MEMORY_PATH, ProfileStore
+from app.agent.profile_store import PROFILE_FACTS_PATH, PROFILE_MEMORY_PATH, ProfileStore
 from app.services.agent_input import ChatAdmissionSnapshot
 
 if TYPE_CHECKING:
@@ -72,4 +72,44 @@ class ProfileSnapshotStoreRouter(BaseStore):
         return require_chat_run_dependencies().profile_snapshot_store.batch(ops)
 
     async def abatch(self, ops: Iterable[Op]) -> list[Result]:
-        return await require_chat_run_dependencies().profile_snapshot_store.abatch(ops)
+        dependencies = require_chat_run_dependencies()
+        snapshot = dependencies.profile_snapshot_store
+        operations = list(ops)
+        if not any(isinstance(op, PutOp) for op in operations):
+            return await snapshot.abatch(operations)
+
+        # The native StoreBackend issues a single PutOp after matching the edit.
+        if len(operations) != 1 or not isinstance(op := operations[0], PutOp):
+            raise PermissionError("Only one profile file edit is permitted")
+        attempt = dependencies.attempt_state
+        if (
+            attempt is None
+            or not attempt.profile_writer.can_edit
+            or not attempt.profile_file_read
+            or op.namespace != snapshot.namespace
+            or op.key != PROFILE_FACTS_PATH.removeprefix("/memories")
+            or op.ttl is not None
+            or op.index is not None
+        ):
+            raise PermissionError("Profile file edit is not permitted")
+        value = op.value
+        if (
+            not isinstance(value, Mapping)
+            or set(value) - {"content", "encoding", "created_at", "modified_at"}
+            or value.get("encoding") != "utf-8"
+            or not isinstance(content := value.get("content"), str)
+            or any(
+                not isinstance(value[key], str)
+                for key in ("created_at", "modified_at")
+                if key in value
+            )
+        ):
+            raise ValueError("Invalid profile file value")
+
+        await attempt.persist_profile_file(content)
+        from app.agent.orchestrator import compact_profile
+
+        snapshot.refresh_graph_snapshot(
+            compact_profile(attempt.profile_facts), attempt.profile_facts
+        )
+        return [None]

@@ -10,12 +10,12 @@ HTTP / CLI：身份、消息幂等、额度、同会话串行
       原生 checkpointer：逐步持久化到 MySQL
       CompositeBackend
         默认：StateBackend，会话文件与历史归档
-        /memories/：StoreBackend，只读画像快照
+        /memories/：StoreBackend，按用户读取画像，校验后提交 facts.json 的编辑
         /skills/：只读教学技能
   → 回答成功：一个业务事务提交回答 + 新的已发布 checkpoint_id
 ```
 
-`ChatRunDependencies` 仅携带本轮依赖、只读画像和工具执行边界，不再负责保存会话历史。图缓存没有用户历史副本，回收缓存不会删除 checkpoint。
+`ChatRunDependencies` 携带本轮的画像快照和工具执行权限。会话历史由 checkpointer 保存，回收图缓存后仍可恢复。
 
 职责划分依据：[LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) 区分会话 checkpoint 与跨会话 Store；[Deep Agents backends](https://docs.langchain.com/oss/python/deepagents/backends) 提供 StateBackend、StoreBackend 及 CompositeBackend 路由。
 
@@ -40,7 +40,7 @@ HTTP / CLI：身份、消息幂等、额度、同会话串行
 - 历史归档在会话 StateBackend 中，长期画像不会被历史文件覆盖。最终模型请求仍执行包含工具定义、框架提示和记忆的预算检查。
 - 首次导入的旧历史可能大于普通聊天预算，摘要请求单独受已配置的供应商容量上限保护；超过该限制会失败，不会悄悄丢掉旧记录。超大型旧会话需要另行分批迁移。
 
-不是全仓库所有 `checkpointer=None` 都机械替换：`check.py` 是一次性连通性探针，`consolidation.py` 是独立、输入有界的后台画像提取任务；它们不承担多轮会话。旧 `memory_workflow.py` 目前没有被正式 HTTP/CLI 聊天执行链路调用。本次必须持久化的是 `factory.py` 创建的正式聊天图，该入口已经强制要求 checkpointer。
+不是全仓库所有 `checkpointer=None` 都机械替换：`check.py` 是一次性连通性探针，`consolidation.py` 是独立、输入有界的后台画像提取任务；它们不承担多轮会话。HTTP 和 CLI 使用同一套原生画像文件工具，旧的独立记忆图已移除。本次必须持久化的是 `factory.py` 创建的正式聊天图，该入口已经强制要求 checkpointer。
 
 ## 存储依赖与部署
 

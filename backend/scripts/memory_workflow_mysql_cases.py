@@ -10,11 +10,12 @@ from uuid import uuid4
 
 from langchain_core.messages import AIMessageChunk, HumanMessage, ToolMessage
 from langchain_core.outputs import ChatGenerationChunk
+from langgraph.checkpoint.memory import InMemorySaver
 from sqlalchemy import Engine, event, select
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.agent.factory import SessionChatGraphCache
 from app.agent.input_policy import policy_for_model
-from app.agent.profile_memory_tool import contains_sensitive_memory, is_explicit_memory_request
 from app.core.config import ModelSettings, TracingSettings
 from app.db.session import build_session_factory
 from app.models import AgentMemory, Message
@@ -31,7 +32,7 @@ from app.services.chat_sessions import create_chat_session
 from app.services.errors import MemoryUnavailableError
 from app.services.generation_registry import GenerationRegistry
 from app.services.profile_memory import list_profile_memory
-from testing_support import require_type, require_value
+from testing_support import profile_edit_args, require_type, require_value
 
 
 class MemoryWorkflowMySQLTest(unittest.IsolatedAsyncioTestCase):
@@ -51,12 +52,13 @@ class MemoryWorkflowMySQLTest(unittest.IsolatedAsyncioTestCase):
         )
         self.chat = create_chat_session(self.user, self.factory)
         self.registry = GenerationRegistry()
+        self.graphs = SessionChatGraphCache(InMemorySaver())
         self.policy = policy_for_model("deepseek-v4-pro")
         self.settings = ModelSettings.from_sources(
             _env_file=None, provider="deepseek", name=self.policy.model_name, api_key="fake-only"
         )
         self.tracing = TracingSettings.from_sources(_env_file=None, tracing=False, api_key=None)
-        self.question = "请记住：以后请用中文解释"
+        self.question = "我一直喜欢用中文理解编程例子。"
         self.request = SendMessageRequest.model_validate(
             {"client_message_key": str(uuid4()), "content": self.question}
         )
@@ -74,24 +76,13 @@ class MemoryWorkflowMySQLTest(unittest.IsolatedAsyncioTestCase):
             start = max(i for i, m in enumerate(messages) if isinstance(m, HumanMessage))
             current = messages[start:]
             completed = {m.name for m in current if isinstance(m, ToolMessage)}
-            if (
-                self.facts
-                and is_explicit_memory_request(current[0].text)
-                and not contains_sensitive_memory(current[0].text)
-                and "save_profile_facts" not in completed
-            ):
-                self.assertEqual(
-                    {t["function"]["name"] for t in kwargs["tools"]},
-                    {"read_profile_topics", "save_profile_facts"},
-                )
-                existing = [
-                    f["memory_key"] for f in self.facts if f["memory_key"] in messages[0].text
-                ]
-                if existing and "read_profile_topics" not in completed:
-                    name, args = "read_profile_topics", {"topics": existing}
+            if self.facts and "edit_file" not in completed:
+                if "read_file" not in completed:
+                    name, args = "read_file", {"file_path": "/memories/facts.json"}
                 else:
-                    name, args = "save_profile_facts", {"facts": self.facts}
+                    name, args = "edit_file", profile_edit_args(current[-1].text, self.facts)
                     self.memory_inputs.append(messages)
+                self.assertIn(name, {t["function"]["name"] for t in kwargs["tools"]})
                 yield ChatGenerationChunk(
                     message=AIMessageChunk(
                         content="",
@@ -142,6 +133,7 @@ class MemoryWorkflowMySQLTest(unittest.IsolatedAsyncioTestCase):
             input_policy=self.policy,
             check_new_message=lambda _: None,
             on_event=self.emit,
+            session_graph_cache=self.graphs,
         )
 
     def rows(self):
@@ -150,7 +142,7 @@ class MemoryWorkflowMySQLTest(unittest.IsolatedAsyncioTestCase):
                 select(AgentMemory).where(AgentMemory.user_id == int(self.user.user_id))
             ).all()
 
-    async def test_tool_persists_and_new_chat_uses_profile_without_other_chat_messages(self):
+    async def test_implicit_preference_persists_and_new_chat_loads_it_without_old_messages(self):
         result = await self.execute()
         self.assertEqual(require_type(result, MessageDoneData).event_name, "message_done")
         self.assertEqual([row.summary for row in self.rows()], ["喜欢用中文解释"])
@@ -209,6 +201,7 @@ class MemoryWorkflowMySQLTest(unittest.IsolatedAsyncioTestCase):
         self.request = SendMessageRequest.model_validate(
             {"client_message_key": str(uuid4()), "content": "我的密码是example-only"}
         )
+        self.facts = []
         await self.execute()
         self.assertEqual(self.memory_inputs, [])
         self.assertEqual(self.rows(), [])

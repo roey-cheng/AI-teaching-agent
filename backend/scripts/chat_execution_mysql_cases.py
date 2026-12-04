@@ -78,7 +78,7 @@ class ChatExecutionMySQLTest(unittest.IsolatedAsyncioTestCase):
             self.inputs.append(messages)
             self.assertEqual(
                 {tool["function"]["name"] for tool in kwargs["tools"]},
-                {"read_profile_topics", "save_profile_facts", "read_file"},
+                {"read_file", "edit_file"},
             )
             self.assertEqual(kwargs["max_tokens"], self.policy.output_tokens)
             self.started.set()

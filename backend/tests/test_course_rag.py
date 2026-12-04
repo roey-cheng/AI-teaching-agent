@@ -21,7 +21,7 @@ from app.agent.orchestrator import ChatAttemptState, validate_protocol
 from app.agent.run_context import build_chat_run_dependencies
 from app.agent.teaching_skill import TEACHING_SKILL_PATH
 from app.rag.index import DIMENSIONS, MODEL, CourseIndex, summarize_gaps, verified_manifest
-from app.rag.service import CourseRetrieval
+from app.rag.service import CourseRetrieval, open_course_retrieval
 from app.services.agent_input import InputMessage
 from app.services.message_submission import AcceptedMessage
 from scripts import check_course_rag as acceptance
@@ -61,10 +61,20 @@ class RealBundleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         root = Path(__file__).resolve().parents[2]
-        path = root / "data/course_imports/rag-index-openai-large-20261124"
-        if not path.exists():
+        cls.path = root / "data/course_imports/rag-index-openai-large-20261124"
+        if not cls.path.exists():
             raise unittest.SkipTest("Run the offline index builder first for real-artifact tests")
-        cls.index = CourseIndex(path)
+        cls.index = CourseIndex(cls.path)
+
+    def test_remote_snapshot_failure_cannot_fall_back_to_local_vectors(self):
+        with (
+            patch("app.rag.milvus.MilvusStore", autospec=True) as store,
+            patch.object(np, "load", side_effect=AssertionError("read local vector matrix")),
+        ):
+            store.return_value.verify.side_effect = ValueError("snapshot unavailable")
+            with self.assertRaisesRegex(ValueError, "snapshot unavailable"):
+                CourseIndex(self.path, milvus_uri="http://localhost:19530")
+            store.return_value.close.assert_called_once()
 
     def test_every_indexed_child_is_ready_and_resolves_to_its_parent(self):
         for cid in self.index.ids:
@@ -102,6 +112,7 @@ class RealBundleTests(unittest.TestCase):
 class IndexTests(unittest.TestCase):
     def setUp(self):
         self.index = CourseIndex.__new__(CourseIndex)
+        self.index._milvus = None
         self.index.ids = ["a", "b", "c"]
         self.index.matrix = np.zeros((3, DIMENSIONS), dtype=np.float32)
         self.index.matrix[0, 0] = 1
@@ -152,6 +163,13 @@ class IndexTests(unittest.TestCase):
 
 
 class ProviderTests(unittest.IsolatedAsyncioTestCase):
+    async def test_milvus_selection_requires_matching_local_course_metadata(self):
+        with (
+            patch.dict("os.environ", {"RAG_MILVUS_URI": "http://localhost:19530"}, clear=True),
+            self.assertRaises(ValueError),
+        ):
+            await open_course_retrieval()
+
     async def service(self, payload, status=200):
         self.requests = []
 
