@@ -19,8 +19,8 @@ from langsmith import tracing_context
 from app.agent.budget_middleware import ProfilePromptBudgetMiddleware
 from app.agent.conversation_context import build_summary_middleware
 from app.agent.input_policy import AgentInputPolicy, policy_for_model
-from app.agent.orchestrator import ORCHESTRATOR_PROMPT, TeachingChatMiddleware, memory_tools
-from app.agent.profile_store import PROFILE_MEMORY_PATH
+from app.agent.orchestrator import ORCHESTRATOR_PROMPT, TeachingChatMiddleware
+from app.agent.profile_store import PROFILE_FACTS_PATH, PROFILE_MEMORY_PATH
 from app.agent.run_context import (
     ChatRunDependencies,
     ProfileSnapshotStoreRouter,
@@ -107,25 +107,32 @@ def compile_chat_graph(
     with tracing_context(enabled=False):
         from app.rag.service import RAG_PROMPT
 
+        permissions = [
+            FilesystemPermission(
+                operations=["write"], paths=["/memories/**", "/skills/**"], mode="deny"
+            )
+        ]
+        if enable_chat_tools:
+            # Deep Agents applies the first matching rule.
+            permissions.insert(
+                0,
+                FilesystemPermission(
+                    operations=["write"], paths=[PROFILE_FACTS_PATH], mode="allow"
+                ),
+            )
         chat_graph = create_deep_agent(
             model=model_client,
             system_prompt=policy.system_prompt
             + (ORCHESTRATOR_PROMPT if enable_chat_tools else "")
             + (RAG_PROMPT if enable_chat_tools and course_retrieval is not None else ""),
-            tools=(
-                memory_tools() + ([course_retrieval.tool()] if course_retrieval is not None else [])
-            )
-            if enable_chat_tools
+            tools=[course_retrieval.tool()]
+            if enable_chat_tools and course_retrieval is not None
             else [],
             subagents=[],
             skills=[SKILLS_ROOT] if enable_chat_tools else None,
             memory=[PROFILE_MEMORY_PATH],
             backend=file_backend,
-            permissions=[
-                FilesystemPermission(
-                    operations=["write"], paths=["/memories/**", "/skills/**"], mode="deny"
-                ),
-            ],
+            permissions=permissions,
             middleware=middleware,
             checkpointer=checkpointer,  # 会话状态由 LangGraph 按 thread_id 持久化。
             context_schema=ChatRunDependencies,  # 框架 context 参数承载运行依赖，不是模型历史。

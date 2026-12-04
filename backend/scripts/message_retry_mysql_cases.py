@@ -12,10 +12,12 @@ from uuid import uuid4
 
 from langchain_core.messages import AIMessageChunk, HumanMessage, ToolMessage
 from langchain_core.outputs import ChatGenerationChunk
+from langgraph.checkpoint.memory import InMemorySaver
 from sqlalchemy import Engine, Table, event, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.agent.factory import SessionChatGraphCache
 from app.agent.input_policy import policy_for_model
 from app.core.config import ModelSettings, TracingSettings
 from app.db.session import build_session_factory
@@ -54,7 +56,7 @@ from app.services.message_submission import (
     accept_user_message,
 )
 from app.services.profile_memory import ProfileFact, save_profile_facts
-from testing_support import require_type, require_value
+from testing_support import profile_edit_args, require_type, require_value
 
 
 class MessageRetryMySQLTest(unittest.IsolatedAsyncioTestCase):
@@ -74,6 +76,7 @@ class MessageRetryMySQLTest(unittest.IsolatedAsyncioTestCase):
         )
         self.chat = create_chat_session(self.user, self.factory)
         self.registry = GenerationRegistry()
+        self.graphs = SessionChatGraphCache(InMemorySaver())
         self.policy = policy_for_model("deepseek-v4-pro")
         self.settings = ModelSettings.from_sources(
             _env_file=None, provider="deepseek", name=self.policy.model_name, api_key="fake-only"
@@ -92,26 +95,21 @@ class MessageRetryMySQLTest(unittest.IsolatedAsyncioTestCase):
             start = max(i for i, m in enumerate(messages) if isinstance(m, HumanMessage))
             current = messages[start:]
             completed = {m.name for m in current if isinstance(m, ToolMessage)}
-            if self.save_memory and "save_profile_facts" not in completed:
-                if (
-                    "preference.language" in messages[0].text
-                    and "read_profile_topics" not in completed
-                ):
-                    name, args = "read_profile_topics", {"topics": ["preference.language"]}
+            if self.save_memory and "edit_file" not in completed:
+                if "read_file" not in completed:
+                    name, args = "read_file", {"file_path": "/memories/facts.json"}
                 else:
                     self.memory_inputs.append(messages)
-                    name, args = (
-                        "save_profile_facts",
+                    name = "edit_file"
+                    facts = [
                         {
-                            "facts": [
-                                {
-                                    "memory_key": "preference.language",
-                                    "summary": "喜欢中文解释",
-                                    "source_quote": self.request.content,
-                                }
-                            ]
-                        },
-                    )
+                            "memory_key": "preference.language",
+                            "summary": "喜欢中文解释",
+                            "source_quote": self.request.content,
+                        }
+                    ]
+                    args = profile_edit_args(current[-1].text, facts)
+                self.assertIn(name, {t["function"]["name"] for t in kwargs["tools"]})
                 yield ChatGenerationChunk(
                     message=AIMessageChunk(
                         content="",
@@ -198,6 +196,7 @@ class MessageRetryMySQLTest(unittest.IsolatedAsyncioTestCase):
             input_policy=self.policy,
             check_retry=self.check,
             on_event=kwargs.pop("on_event", self.emit),
+            session_graph_cache=self.graphs,
             **kwargs,
         )
 

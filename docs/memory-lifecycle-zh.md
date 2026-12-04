@@ -1,13 +1,13 @@
 # 记忆生命周期：即时工具 + 空闲整理
 
-2026-10-12 起的实现，按 2026-11-23 的会话存档和命名核查更新。本文替代旧文档中“每轮先运行独立 Memory Agent”的流程描述；历史设计保留用于追溯。
+2026-12-05 更新。本文描述正式聊天使用的 Deep Agents 原生长期记忆，以及可选的后台整理流程。
 
 ## 现在谁负责回答、谁负责记忆
 
-正式聊天只有一个 Teaching Orchestrator（Deep Agents 图）。它保持 DeepSeek thinking 模式，自己回答，也可以调用后端绑定的两种工具：
+正式聊天由 Teaching Orchestrator（Deep Agents 图）回答。它通过框架的原生文件工具访问当前用户的画像。
 
-- `read_profile_topics`：按主题读取本人的完整 Profile 快照。
-- `save_profile_facts`：处理用户明确要求记住、保存或更正的长期事实；数据库提交确认后才返回成功。
+- `read_file` 可以读取 `/memories/facts.json`，其中包含该用户各主题的完整摘要。
+- 用户在聊天中说出稳定的学习偏好、目标或编程背景时，Agent 会在本轮主动读取画像，再用 `edit_file` 更新。比如“我平时喜欢先看例子再听原理”就可以触发保存，无需额外说“记住”。一次编辑可以更新多个主题，MySQL 在同一事务中提交这些变化。
 
 普通问答通常一次模型调用；读记忆、保存、再回答属于同一图的工具循环，不是保证只请求模型一次。每轮最多四次模型请求、两次读取、一次写入批次；第四次只能回答。保持原有整轮 120 秒总期限、每次输出 4096 tokens 和不自动重试模型请求的限制。新预算是“聊天轮次”配额，不能把一次轮次当成一次供应商收费请求。
 
@@ -15,31 +15,31 @@
 flowchart TD
     U[用户消息] --> O[Teaching Orchestrator]
     I[小型 Profile 索引 + 本会话协议历史] --> O
-    O -->|需要细节| R[read_profile_topics]
+    O -->|需要细节| R[read_file]
     R --> O
-    O -->|明确保存或更正| W[校验原话、权限和版本]
-    W --> SB[原生 StoreBackend]
-    SB --> S[事务绑定 ProfileStore]
+    O -->|edit_file| SB[原生 StoreBackend]
+    SB --> W[校验原话、权限和版本]
+    W --> S[事务绑定 ProfileStore]
     S --> DB[(MySQL agent_memory)]
     DB -->|提交回执| O
     O --> A[最终回答 + 内部协议原子落库]
     A --> Q[记录待整理消息 ID]
     Q -->|空闲至少 10 分钟且无正在生成的聊天| C[一次后台模型提取]
     C --> V[来源校验 + 版本比较]
-    V --> SB
+    V --> S
 ```
 
 这借鉴了“任务内即时更新、任务间整理、按需读取”的记忆生命周期，并不意味着采用了 ChatGPT 的内部实现。存储仍是项目自己的 MySQL，不是 OpenAI 服务。画像文件接口采用原生 Deep Agents `StoreBackend`，主图配置 `store=profile_store_router`；会话状态另由持久化 checkpointer 管理。失败后仍需明确重试，从已发布存档重新运行，不自动恢复任意工具副作用。
 
-## StoreBackend 与持久化存储（2026-10-24 更新）
+## StoreBackend 与持久化存储
 
 - `factory.py` 直接实例化框架的 `StoreBackend`；已移除自写的 `ProfileMemoryBackend`。读取、分页、目录和文件搜索由框架实现。共享 `ProfileSnapshotStoreRouter` 没有用户状态，只把操作转交给当前运行上下文的 Store。
 - `app/agent/profile_store.py` 的 `ProfileStore` 实现 LangGraph `BaseStore`，把已有 MySQL `agent_memory` 表映射成文件数据。它是项目自己的数据库适配层，不是假设框架自带 MySQL 驱动。
 - 每用户 namespace 为 `("users", str(verified_user_id), "profile")`。用户 ID 来自认证后的业务上下文，不能由模型参数指定。
 - `/memories/topics/<topic>.md` 对应一条已有主题记录；`/memories/profile.md` 是这些记录派生的展示内容，正式模型看到的仍是每轮最多 4 KiB 的简短索引。索引不另外落库、不成为第二份权威数据。
-- Store 有两种明确生命周期：**事务绑定实例**使用调用方的 SQLAlchemy Session 访问 MySQL；**本轮快照实例**只提供固定的只读内容给图。快照内部的 `InMemoryStore` 是临时读取视图，不是长期记忆数据库；数据库读取时也复用其最多 26 个文件的过滤/分页逻辑。
+- 事务绑定的 Store 用 SQLAlchemy Session 访问 MySQL。每轮图运行读取自己的快照，确认提交后，后端用数据库返回的值刷新本轮快照。
 - 即时保存和空闲整理都经过 `StoreBackend → 事务绑定 ProfileStore → agent_memory`。Store 不自行提交事务；事实审核、版本检查、记忆写入、任务结算仍由业务层控制，相关数据一起提交或回滚。
-- 图上的画像 Store 不允许写入；Agent 仍调用 `save_profile_facts`，不开放 `write_file/edit_file` 绕过审核。教学 Skill 由独立的只读 FilesystemBackend 提供，不再复制进画像快照。
+- 新用户首次读取 `/memories/facts.json` 会得到 `[]`。每条记录包含 `memory_key` 和 `summary`。新增或更正的记录要附上 `source_quote`，供后端核对用户原话。已保存的画像文件只展示主题和摘要。教学 Skill 和画像索引保持只读。
 
 画像 Store 的改造本身没有搬迁旧画像；之后的会话存档改造增加了依赖和存档相关表，需按[迁移说明](langgraph-state-refactor.md)处理。画像 Store 不是通用沙箱存储：任意文件写入、删除、TTL 和向量搜索仍未启用。未来的上传资料/沙箱产物不能塞进受限的 Profile 主题表。
 
@@ -53,7 +53,7 @@ FastAPI 的 `BackendRuntime.session_graph_cache` 按已校验归属的 `(user_id
 配置不同的应用实例不共享图；配置运行中改变时要求重启，不缓存多份密钥或静默套用旧策略。
 
 每次执行通过 `build_chat_run_dependencies(admission_snapshot, attempt_state)` 创建独立 `ChatRunDependencies`，再传入
-`chat_graph.astream(..., context=run_dependencies)`。它包含当前用户的准入快照、只读画像 Store 和本次生成尝试的 `ChatAttemptState`，不是聊天历史。
+`chat_graph.astream(..., context=run_dependencies)`。它包含当前用户的准入快照、画像 Store 和本次生成尝试的 `ChatAttemptState`。
 会话图内跨轮复用的中间件不持有上次尝试对象；工具通过 LangGraph runtime 找到本次 `attempt_state`。
 StoreBackend 的 namespace 和 Store 操作同样从 runtime 获取，因此不会用到上一轮过期的记忆快照。
 
@@ -64,7 +64,7 @@ StoreBackend 的 namespace 和 Store 操作同样从 runtime 获取，因此不�
 
 ## 渐进读取与工具协议
 
-每轮初始只向模型提供最多 4 KiB 的确定性索引：主题、前 32 个字符预览、是否截断。它不是第二份可编辑记忆。模型需要完整内容时调用读取工具；更新已有主题前，工具强制要求先读完整主题。每个主题仍是最多 500 字符的完整摘要，保存时应保留未被更正的旧事实。
+每轮初始向模型提供最多 4 KiB 的索引，包含主题、前 32 个字符预览和截断标记。编辑前需要在本轮完整读取画像文件。每个主题最多保存 500 字符，更新时保留此前仍然有效的事实。
 
 `/memories/profile.md` 仍是只读虚拟文件，装的是索引，不是宿主机磁盘路径。没有开放 shell、任意文件、子 Agent 委派或模型指定 user_id 的能力。输入检查会计算框架提示、实际工具 schema、历史推理和工具结果；长历史由原生摘要中间件压缩并归档，最终请求仍检查预算，不静默截断当前问题。
 
@@ -74,7 +74,7 @@ DeepSeek thinking + tools 需要回传模型实际返回的 `reasoning_content` 
 
 ## 两种保存时机
 
-即时保存：例如“请记住我喜欢中文解释”“请更新记忆：以后用英文”。后端要求明确保存意图、允许的主题、当前或最近一条用户消息中的原话、敏感规则和有效生成编号；已有主题还要检查读取记录和版本。引用必须真的出现，但引用校验不等于完整语义证明。保存失败或提交结果不明确时，不返回成功；已提交记忆不会因随后回答失败而回滚。
+当轮自动保存以当前用户消息中的原话为依据。模型判断该陈述是否属于长期教学画像，例如“以后都用中文解释”可以更新语言偏好，“这道题用中文回答”只用于当次作答。后端校验来源、允许的主题、敏感内容和版本，提交后界面才显示“已更新个人记忆”。用户也可以明确要求记住上一条自己说过的内容，或说“这条不要记”让这条信息留在聊天里。
 
 空闲整理：成功聊天的用户消息 ID 在回答提交时进入持久队列。只有用户至少 10 分钟没有活动、没有正在生成的消息，并且全站没有前台生成或其他整理任务时才领取。后台只读本次待处理的成功用户消息及已有 Profile，不用助手回答推断用户事实。不同会话带 `session_id`，提示禁止跨会话解析代词。只整理明确、长期、第一人称事实，不推断能力、性格或“问过某题所以有某种兴趣”。
 
@@ -124,7 +124,7 @@ uv run --no-sync python -m app.db.migrate
 MEMORY_BACKGROUND_ENABLED=false
 ```
 
-先验收普通问答、明确保存、已有主题更新、跨会话读取、失败重试和流式前导文字。即时工具循环没有独立开关，属于此次主路径更新。第二阶段确认真实模型兼容性、质量和费用后再启用：
+当轮自动保存与后台开关独立。可用同一账号开两个会话验证：在第一个会话表达平时的讲解偏好，在第二个会话询问自己的偏好。需要空闲时批量整理对话时，可额外启用后台任务。
 
 ```dotenv
 MEMORY_BACKGROUND_ENABLED=true

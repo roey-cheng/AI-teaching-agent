@@ -22,6 +22,7 @@ from app.agent.run_context import build_chat_run_dependencies
 from app.agent.teaching_skill import TEACHING_SKILL_PATH
 from app.services.agent_input import InputMessage
 from app.services.message_submission import AcceptedMessage
+from testing_support import profile_edit_args
 
 
 class InterleavedModel(MemoryModel):
@@ -43,19 +44,20 @@ class InterleavedModel(MemoryModel):
         if steps == 0:
             response = answer(tool="read_file", args={"file_path": TEACHING_SKILL_PATH})
         elif steps == 1:
-            response = answer(tool="read_profile_topics", args={"topics": ["learning.goal"]})
+            response = answer(tool="read_file", args={"file_path": "/memories/facts.json"})
         elif steps == 2:
             response = answer(
-                tool="save_profile_facts",
-                args={
-                    "facts": [
+                tool="edit_file",
+                args=profile_edit_args(
+                    messages[-1].text,
+                    [
                         {
                             "memory_key": "learning.goal",
                             "summary": question,
                             "source_quote": question,
                         }
-                    ]
-                },
+                    ],
+                ),
             )
         else:
             response = answer("done: " + question)
@@ -88,11 +90,11 @@ def run_context(uid, marker):
     attempt_state.profile_facts = {"learning.goal": marker}
 
     async def save(facts):
-        attempt_state.profile_write_tool.status = "saved"
-        attempt_state.profile_write_tool.current_facts = {"learning.goal": question}
+        attempt_state.profile_writer.status = "saved"
+        attempt_state.profile_writer.current_facts = {"learning.goal": question}
         return "saved for " + str(uid)
 
-    attempt_state.profile_write_tool.save = AsyncMock(side_effect=save)
+    attempt_state.profile_writer.save = AsyncMock(side_effect=save)
     snapshot = replace(snapshot, profile_memory=compact_profile(attempt_state.profile_facts))
     return build_chat_run_dependencies(snapshot, attempt_state)
 
@@ -136,7 +138,7 @@ class ReusableGraphTest(unittest.IsolatedAsyncioTestCase):
             await self.invoke(context)
             self.assertEqual(context.attempt_state.model_call_count, 4)
             self.assertEqual(context.attempt_state.profile_read_count, 1)
-            cast(AsyncMock, context.attempt_state.profile_write_tool.save).assert_awaited_once()
+            cast(AsyncMock, context.attempt_state.profile_writer.save).assert_awaited_once()
             self.assertEqual(len(context.attempt_state.protocol_messages), 7)
         self.assertIn("violet-only", "\n".join(m.text for m in self.model._seen[-1]))
         self.assertIn("orange-only", self.model._seen[-1][0].text)
@@ -167,9 +169,7 @@ class ReusableGraphTest(unittest.IsolatedAsyncioTestCase):
                     assert context.attempt_state is not None
                     self.assertIn(marker, result["messages"][-1].text)
                     self.assertEqual(context.attempt_state.model_call_count, 4)
-                    cast(
-                        AsyncMock, context.attempt_state.profile_write_tool.save
-                    ).assert_awaited_once()
+                    cast(AsyncMock, context.attempt_state.profile_writer.save).assert_awaited_once()
             self.assertEqual(constructor.call_count, 2)
         for model, excluded in zip(
             models, [("orange-only", "green-only"), ("violet-only", "blue-only")]
@@ -187,11 +187,11 @@ class ReusableGraphTest(unittest.IsolatedAsyncioTestCase):
             assert context.attempt_state is not None
             self.assertIn(marker, result["messages"][-1].text)
             self.assertEqual(context.attempt_state.model_call_count, 4)
-            call = cast(AsyncMock, context.attempt_state.profile_write_tool.save).call_args
+            call = cast(AsyncMock, context.attempt_state.profile_writer.save).call_args
             assert call is not None
             saved = call.args[0]
             self.assertIn(marker, saved[0].summary)
-            self.assertEqual(context.attempt_state.read_topic_keys, {"learning.goal"})
+            self.assertTrue(context.attempt_state.profile_file_read)
             other = "orange-only" if marker == "violet-only" else "violet-only"
             self.assertNotIn(other, "\n".join(m.text for m in result["messages"]))
 
@@ -205,8 +205,8 @@ class ReusableGraphTest(unittest.IsolatedAsyncioTestCase):
         task.cancel()
         with self.assertRaises(asyncio.CancelledError):
             await task
-        cast(AsyncMock, held.attempt_state.profile_write_tool.save).assert_not_called()
-        cast(AsyncMock, healthy.attempt_state.profile_write_tool.save).assert_awaited_once()
+        cast(AsyncMock, held.attempt_state.profile_writer.save).assert_not_called()
+        cast(AsyncMock, healthy.attempt_state.profile_writer.save).assert_awaited_once()
         self.assertIn("healthy-only", result["messages"][-1].text)
         self.assertEqual(healthy.attempt_state.model_call_count, 4)
 
@@ -218,7 +218,7 @@ class ReusableGraphTest(unittest.IsolatedAsyncioTestCase):
         assert failed.attempt_state is not None and healthy.attempt_state is not None
         await self.invoke(healthy)
         self.assertEqual(healthy.attempt_state.model_call_count, 4)
-        cast(AsyncMock, failed.attempt_state.profile_write_tool.save).assert_not_called()
+        cast(AsyncMock, failed.attempt_state.profile_writer.save).assert_not_called()
 
     async def test_missing_mismatched_or_reused_context_fails_closed(self):
         with self.assertRaises(TypeError):

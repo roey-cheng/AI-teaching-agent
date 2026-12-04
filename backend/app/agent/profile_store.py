@@ -22,6 +22,7 @@ from app.agent.teaching_skill import TEACHING_SKILL_PATH
 from app.models.agent_memory import MEMORY_TOPIC_TYPES, AgentMemory
 
 PROFILE_MEMORY_PATH = "/memories/profile.md"
+PROFILE_FACTS_PATH = "/memories/facts.json"
 TOPICS_ROOT = "/memories/topics/"
 
 
@@ -41,6 +42,18 @@ def render_profile(facts: Mapping[str, str]) -> str:
         )
         + "\n"
     )
+
+
+def render_profile_facts(facts: Mapping[str, str]) -> str:
+    if not facts:
+        return "[]"
+    rows = [
+        json.dumps({"memory_key": key, "summary": summary}, ensure_ascii=False)
+        for key, summary in sorted(facts.items())
+    ]
+    # Native read_file paginates with str.splitlines(), including Unicode separators.
+    document = "[\n" + ",\n".join(rows) + "\n]"
+    return document.translate({0x85: r"\u0085", 0x2028: r"\u2028", 0x2029: r"\u2029"})
 
 
 class ProfileStore(BaseStore):
@@ -85,6 +98,8 @@ class ProfileStore(BaseStore):
         instance = cls(user_id)
         view = InMemoryStore()
         files = {PROFILE_MEMORY_PATH: profile_text}
+        if strip_memory_mount_prefix:
+            files[PROFILE_FACTS_PATH] = render_profile_facts(facts or {})
         files.update({topic_path(key): value for key, value in (facts or {}).items()})
         if skill_text is not None:
             files[TEACHING_SKILL_PATH] = skill_text
@@ -96,6 +111,14 @@ class ProfileStore(BaseStore):
             view.put(instance.namespace, path, {"content": content, "encoding": "utf-8"})
         instance._snapshot = view
         return instance
+
+    def refresh_graph_snapshot(self, profile_text: str, facts: Mapping[str, str]) -> None:
+        """Publish all read projections together after the transaction confirms its result."""
+        if self._snapshot is None:
+            raise RuntimeError("A graph snapshot is required")
+        self._snapshot = self.read_only_snapshot(
+            self.user_id, profile_text, facts=facts, strip_memory_mount_prefix=True
+        )._snapshot
 
     def backend(self) -> StoreBackend:
         namespace = self.namespace

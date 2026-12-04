@@ -1,5 +1,7 @@
 """离线/临时 MySQL 测试的显式断言与运行环境，不读取 .env 或连接数据库。"""
 
+import json
+
 from langgraph.checkpoint.memory import InMemorySaver
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -15,6 +17,20 @@ from app.services.startup_cleanup import StartupCleanupResult
 class TestDatabaseGuard:
     def require_held(self) -> None:
         return None
+
+
+def profile_edit_args(read_result: str, updates: list[dict]) -> dict[str, str]:
+    """Build the fake model's edit using only the preceding native read_file result."""
+    header, separator, old_content = read_result.partition("@@\n")
+    if not separator or not header.startswith("@@"):
+        raise AssertionError(f"Expected complete read_file result, got {read_result!r}")
+    records = {entry["memory_key"]: entry for entry in json.loads(old_content)}
+    records.update((entry["memory_key"], entry) for entry in updates)
+    return {
+        "file_path": "/memories/facts.json",
+        "old_string": old_content,
+        "new_string": json.dumps(list(records.values()), ensure_ascii=False),
+    }
 
 
 def require_value[T](value: T | None) -> T:

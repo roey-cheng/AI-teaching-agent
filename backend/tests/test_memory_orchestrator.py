@@ -1,9 +1,11 @@
 """Real Deep Agents graphs and provider serialization with fake models; no network."""
 
 import asyncio
+import json
 import threading
 import unittest
 from contextlib import contextmanager
+from dataclasses import replace
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import uuid4
@@ -24,12 +26,15 @@ from app.agent.deepseek_protocol import ReasoningReplayChatDeepSeek
 from app.agent.factory import compile_chat_graph
 from app.agent.orchestrator import ChatAttemptState, compact_profile, validate_protocol
 from app.agent.profile_memory_tool import contains_sensitive_memory, is_explicit_memory_request
+from app.agent.profile_store import PROFILE_FACTS_PATH, render_profile_facts
 from app.agent.run_context import build_chat_run_dependencies
 from app.agent.teaching_skill import TEACHING_SKILL_PATH, load_teaching_skill
 from app.core.config import MemorySettings, TracingSettings
+from app.services.agent_input import InputMessage
 from app.services.errors import ContextTooLargeError
 from app.services.memory_tasks import ClaimedConsolidationJob
 from app.services.message_submission import AcceptedMessage
+from app.services.profile_memory import MemorySaveResult
 from testing_support import make_runtime
 
 
@@ -39,6 +44,24 @@ def answer(text="answer", *, tool=None, args=None, ident="call-1"):
         additional_kwargs={"reasoning_content": "provider-reasoning"},
         response_metadata={"finish_reason": "tool_calls" if tool else "stop"},
         tool_calls=[{"name": tool, "args": args or {}, "id": ident}] if tool else [],
+    )
+
+
+def read_profile(ident="read", **window):
+    return answer(tool="read_file", args={"file_path": PROFILE_FACTS_PATH, **window}, ident=ident)
+
+
+def edit_profile(facts, old=None, ident="edit"):
+    return answer(
+        tool="edit_file",
+        args={
+            "file_path": PROFILE_FACTS_PATH,
+            "old_string": render_profile_facts(
+                old if old is not None else {"learning.goal": "likes reading"}
+            ),
+            "new_string": json.dumps(facts, ensure_ascii=False),
+        },
+        ident=ident,
     )
 
 
@@ -85,19 +108,30 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
         self.network = patch("socket.socket.connect", side_effect=AssertionError("No network"))
         self.network.start()
         self.addCleanup(self.network.stop)
-        accepted = AcceptedMessage("1", "10", str(uuid4()), prepared())
+        self.set_question("How does a Python list work?")
+        self.fact = {
+            "memory_key": "learning.goal",
+            "summary": "likes reading and learning",
+            "source_quote": "I like learning",
+        }
+
+    def set_question(self, question):
+        snapshot = replace(prepared(), messages=(InputMessage("user", question),))
+        accepted = AcceptedMessage("1", "10", str(uuid4()), snapshot)
         self.attempt_state = ChatAttemptState(accepted, MagicMock(), MagicMock(), AsyncMock())
+        self.attempt_state.profile_facts = {"learning.goal": "likes reading"}
 
     async def run_graph(self, responses):
         model = MemoryModel(responses=responses)
-        self.attempt_state.profile_facts = {"learning.goal": "likes reading"}
-        input_messages = [HumanMessage(content="Remember that I like learning")]
+        snapshot = replace(
+            self.attempt_state.accepted.admission_snapshot,
+            profile_memory=compact_profile(self.attempt_state.profile_facts),
+        )
         with patch("app.agent.deepseek_protocol.ReasoningReplayChatDeepSeek", return_value=model):
-            snapshot = prepared(compact_profile(self.attempt_state.profile_facts))
             agent = compile_chat_graph(settings(), snapshot.policy, checkpointer=InMemorySaver())
         events = []
         async for item in agent.astream(
-            {"messages": input_messages},
+            {"messages": snapshot.to_langchain_messages()},
             {"configurable": {"thread_id": "orchestrator-test"}},
             stream_mode=["messages", "custom"],
             context=build_chat_run_dependencies(snapshot, self.attempt_state),
@@ -111,9 +145,8 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.attempt_state.protocol_messages), 1)
         validate_protocol(self.attempt_state.protocol_messages)
         self.assertEqual([v["phase"] for k, v in events if k == "custom"], ["start", "final"])
-        self.assertEqual(
-            set(model._tools[0]), {"save_profile_facts", "read_profile_topics", "read_file"}
-        )
+        self.assertEqual(set(model._tools[0]), {"read_file", "edit_file"})
+        self.assertFalse(self.attempt_state.profile_writer.called)
 
     async def test_skill_is_discovered_and_read_on_demand_in_real_graph(self):
         model, _ = await self.run_graph(
@@ -146,29 +179,26 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
             )
 
     async def test_skill_read_memory_read_save_and_answer_fit_four_calls(self):
-        self.attempt_state.profile_write_tool.explicit_request = True
-        self.attempt_state.profile_write_tool.save = AsyncMock(
-            return_value="Memory save confirmed."
-        )
-        fact = {
-            "memory_key": "learning.goal",
-            "summary": "likes reading and learning",
-            "source_quote": "I like learning",
-        }
-        model, _ = await self.run_graph(
-            [
-                answer(tool="read_file", args={"file_path": TEACHING_SKILL_PATH}, ident="skill"),
-                answer(
-                    tool="read_profile_topics",
-                    args={"topics": ["learning.goal"]},
-                    ident="profile",
-                ),
-                answer(tool="save_profile_facts", args={"facts": [fact]}, ident="save"),
-                answer("Remembered. Here is an example."),
-            ]
-        )
+        self.set_question("Remember that I like learning")
+        saved = {"learning.goal": self.fact["summary"]}
+        with patch(
+            "app.agent.profile_memory_tool.save_profile_facts",
+            return_value=MemorySaveResult(MagicMock(), saved, saved),
+        ) as persist:
+            model, _ = await self.run_graph(
+                [
+                    answer(
+                        tool="read_file", args={"file_path": TEACHING_SKILL_PATH}, ident="skill"
+                    ),
+                    read_profile(),
+                    edit_profile([self.fact]),
+                    answer("Remembered. Here is an example."),
+                ]
+            )
         self.assertEqual(len(model._seen), 4)
-        self.attempt_state.profile_write_tool.save.assert_awaited_once()
+        self.assertEqual(set(model._tools[0]), {"read_file", "edit_file"})
+        persist.assert_called_once()
+        self.assertEqual(self.attempt_state.profile_facts, saved)
         validate_protocol(self.attempt_state.protocol_messages)
 
     async def test_skill_contents_are_budgeted_before_followup_model_call(self):
@@ -197,29 +227,85 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.attempt_state.protocol_messages), 2)
         self.assertIsInstance(self.attempt_state.protocol_messages[-1], ToolMessage)
 
-    async def test_read_save_answer_in_same_graph(self):
-        self.attempt_state.profile_write_tool.explicit_request = True
-        self.attempt_state.profile_write_tool.save = AsyncMock(
-            return_value="Memory save confirmed."
-        )
+    async def test_parallel_profile_and_skill_reads_then_save_and_teach(self):
+        self.set_question("我平时喜欢先看例子，今天解释递归。")
+        self.attempt_state.profile_facts = {}
         fact = {
-            "memory_key": "learning.goal",
-            "summary": "likes reading and learning",
-            "source_quote": "I like learning",
+            "memory_key": "preference.example_style",
+            "summary": "平时喜欢先看例子",
+            "source_quote": "我平时喜欢先看例子",
         }
-        model, events = await self.run_graph(
-            [
-                answer("Checking", tool="read_profile_topics", args={"topics": ["learning.goal"]}),
-                answer("", tool="save_profile_facts", args={"facts": [fact]}, ident="call-2"),
-                answer("Remembered"),
-            ]
+        reads = read_profile()
+        reads.tool_calls.append(
+            {"name": "read_file", "args": {"file_path": TEACHING_SKILL_PATH}, "id": "skill"}
         )
+        saved = {fact["memory_key"]: fact["summary"]}
+        with patch(
+            "app.agent.profile_memory_tool.save_profile_facts",
+            return_value=MemorySaveResult(MagicMock(), saved, saved),
+        ) as persist:
+            model, _ = await self.run_graph(
+                [reads, edit_profile([fact], old={}), answer("例如，树的遍历可以递归实现。")]
+            )
+        self.assertEqual(len(model._seen), 3)
+        results = {m.tool_call_id: m for m in model._seen[1] if isinstance(m, ToolMessage)}
+        self.assertIn("## Choose the help", results["skill"].text)
+        self.assertIn("[]", results["read"].text)
+        persist.assert_called_once()
+        self.assertEqual(self.attempt_state.profile_facts, saved)
+        validate_protocol(self.attempt_state.protocol_messages)
+
+    async def test_current_user_facts_can_be_saved_without_a_remember_command(self):
+        self.set_question("My goal is to learn Python. I prefer worked examples when studying.")
+        self.attempt_state.profile_facts = {}
+        facts = [
+            {
+                "memory_key": "learning.goal",
+                "summary": "Learn Python",
+                "source_quote": "My goal is to learn Python",
+            },
+            {
+                "memory_key": "preference.example_style",
+                "summary": "Prefers worked examples",
+                "source_quote": "I prefer worked examples when studying",
+            },
+        ]
+        saved = {fact["memory_key"]: fact["summary"] for fact in facts}
+        with patch(
+            "app.agent.profile_memory_tool.save_profile_facts",
+            return_value=MemorySaveResult(MagicMock(), saved, saved),
+        ) as persist:
+            model, events = await self.run_graph(
+                [read_profile(), edit_profile(facts, old={}), answer("Remembered")]
+            )
         self.assertEqual(len(model._seen), 3)
         self.assertEqual(len(self.attempt_state.protocol_messages), 5)
         validate_protocol(self.attempt_state.protocol_messages)
-        self.attempt_state.profile_write_tool.save.assert_awaited_once()
+        persist.assert_called_once()
+        self.assertEqual({fact.memory_key for fact in persist.call_args.args[1]}, set(saved))
+        self.assertEqual(self.attempt_state.profile_facts, saved)
+        self.assertEqual(self.attempt_state.protocol_messages[3].status, "success")
         phases = [v["phase"] for k, v in events if k == "custom"]
         self.assertEqual(phases, ["start", "tool", "start", "tool", "start", "final"])
+
+    async def test_native_edit_reads_existing_unicode_line_separators_losslessly(self):
+        self.set_question("Remember that I like learning")
+        summary = "甲\u0085乙\u2028丙\u2029" * 74 + "终"
+        original = {"learning.goal": summary}
+        self.attempt_state.profile_facts = original
+        saved = {"learning.goal": self.fact["summary"]}
+        with patch(
+            "app.agent.profile_memory_tool.save_profile_facts",
+            return_value=MemorySaveResult(MagicMock(), saved, saved),
+        ) as persist:
+            await self.run_graph(
+                [read_profile(), edit_profile([self.fact], old=original), answer()]
+            )
+        self.assertTrue(self.attempt_state.profile_file_read)
+        read = self.attempt_state.protocol_messages[1]
+        self.assertEqual(json.loads(read.text.partition("\n")[2])[0]["summary"], summary)
+        self.assertEqual(self.attempt_state.protocol_messages[3].status, "success")
+        persist.assert_called_once()
 
     async def test_unapproved_tool_never_executes(self):
         with self.assertRaises(AgentToolUseNotAllowedError):
@@ -227,31 +313,94 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_fourth_model_call_cannot_call_another_tool(self):
         with self.assertRaises(AgentToolUseNotAllowedError):
-            await self.run_graph(
-                [
-                    answer(
-                        tool="read_profile_topics",
-                        args={"topics": ["learning.goal"]},
-                        ident=f"call-{i}",
-                    )
-                    for i in range(4)
-                ]
-            )
+            await self.run_graph([read_profile(ident=f"call-{i}") for i in range(4)])
         self.assertEqual(self.attempt_state.model_call_count, 4)
         self.assertEqual(self.attempt_state.profile_read_count, 3)
 
-    async def test_immediate_save_requires_explicit_request_and_full_topic_read(self):
-        fact = {
-            "memory_key": "learning.goal",
-            "summary": "likes learning",
-            "source_quote": "likes learning",
-        }
-        self.attempt_state.profile_write_tool.save = AsyncMock()
-        self.assertIn("No explicit", await self.attempt_state.save_profile_facts([fact]))
-        self.attempt_state.profile_write_tool.explicit_request = True
-        self.attempt_state.profile_facts = {"learning.goal": "likes reading"}
-        self.assertIn("Read the full", await self.attempt_state.save_profile_facts([fact]))
-        self.attempt_state.profile_write_tool.save.assert_not_awaited()
+    async def test_opt_out_and_sensitive_messages_block_even_a_model_proposed_edit(self):
+        for question in (
+            "不要记住这些。I like learning.",
+            "Please remember I like learning. My password is a test value.",
+        ):
+            with self.subTest(question=question):
+                self.set_question(question)
+                with patch("app.agent.profile_memory_tool.save_profile_facts") as persist:
+                    model, _ = await self.run_graph(
+                        [read_profile(), edit_profile([self.fact]), answer()]
+                    )
+                self.assertNotIn("edit_file", model._tools[0])
+                self.assertEqual(self.attempt_state.protocol_messages[3].status, "error")
+                persist.assert_not_called()
+
+    async def test_nonpersonal_and_one_off_questions_can_be_answered_without_writes(self):
+        for question in (
+            "这次请用英文讲循环。",
+            "举例说，如果我偏好英文，要怎么向老师表达？",
+            "我同桌一直喜欢英文讲解，怎么帮他读懂这个例子？",
+        ):
+            with self.subTest(question=question):
+                self.set_question(question)
+                with patch("app.agent.profile_memory_tool.save_profile_facts") as persist:
+                    model, _ = await self.run_graph([answer("可以，我来解释这个例子。")])
+                self.assertEqual(len(model._seen), 1)
+                persist.assert_not_called()
+
+    async def test_edit_after_partial_read_is_rejected(self):
+        self.set_question("Remember that I like learning")
+        await self.run_graph([read_profile(limit=1), edit_profile([self.fact]), answer()])
+        self.assertFalse(self.attempt_state.profile_file_read)
+        result = self.attempt_state.protocol_messages[3]
+        self.assertEqual(result.status, "error")
+        self.assertIn("complete profile file", result.text)
+        self.assertFalse(self.attempt_state.profile_writer.called)
+
+    async def test_native_edit_rejects_changed_summary_without_evidence(self):
+        self.set_question("Remember that I like learning")
+        await self.run_graph(
+            [
+                read_profile(),
+                edit_profile([{"memory_key": "learning.goal", "summary": "new"}]),
+                answer(),
+            ]
+        )
+        result = self.attempt_state.protocol_messages[3]
+        self.assertEqual(result.status, "error")
+        self.assertIn("source_quote", result.text)
+        self.assertFalse(self.attempt_state.profile_writer.called)
+
+    async def test_native_edit_returns_actual_replay_receipt_only_once(self):
+        self.set_question("Remember that I like learning")
+        actual = {"learning.goal": "previous goal"}
+        with patch(
+            "app.agent.profile_memory_tool.save_profile_facts",
+            return_value=MemorySaveResult(MagicMock(), actual, actual, replayed=True),
+        ) as persist:
+            model, _ = await self.run_graph(
+                [
+                    read_profile(),
+                    edit_profile([self.fact]),
+                    edit_profile([self.fact], old=actual, ident="again"),
+                    answer(),
+                ]
+            )
+        first, second = (
+            self.attempt_state.protocol_messages[3],
+            self.attempt_state.protocol_messages[5],
+        )
+        self.assertEqual(first.status, "success")
+        self.assertIn("previous goal", first.text)
+        self.assertIn("No new write", first.text)
+        self.assertEqual(second.status, "error")
+        self.assertNotIn("previous goal", second.text)
+        self.assertIn("previous goal", model._seen[-1][0].text)
+        self.assertNotIn("likes reading", model._seen[-1][0].text)
+        persist.assert_called_once()
+
+    async def test_edit_cannot_change_skill(self):
+        edit = edit_profile([self.fact])
+        edit.tool_calls[0]["args"]["file_path"] = TEACHING_SKILL_PATH
+        with self.assertRaises(AgentToolUseNotAllowedError):
+            await self.run_graph([edit])
 
     async def test_prepare_loads_profile_without_rebuilding_chat_history(self):
         factory = MagicMock()
@@ -267,22 +416,23 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_background_graph_one_call_and_empty_batch(self):
         model = MemoryModel(responses=[answer(tool="submit_memory_candidates", args={"facts": []})])
-        job = ClaimedConsolidationJob(
-            "j", 1, ({"message_id": 1, "session_id": 1, "content": "hello"},), {}, {}
-        )
+        allowed = {"message_id": 1, "session_id": 1, "content": "hello"}
+        opted_out = {"message_id": 2, "session_id": 1, "content": "不要保存我喜欢中文这条消息"}
+        job = ClaimedConsolidationJob("j", 1, (allowed, opted_out), {}, {})
         with patch("app.agent.consolidation.ChatDeepSeek", return_value=model):
             self.assertEqual(await extract_candidates(job, settings()), [])
         self.assertEqual(len(model._seen), 1)
+        self.assertEqual(json.loads(model._seen[0][-1].text)["sources"], [allowed])
 
     async def test_truncated_tool_request_never_executes(self):
-        message = answer(tool="read_profile_topics", args={"topics": ["learning.goal"]})
+        message = read_profile()
         message.response_metadata["finish_reason"] = "length"
         with self.assertRaisesRegex(ValueError, "Incomplete model response"):
             await self.run_graph([message])
         self.assertEqual(self.attempt_state.profile_read_count, 0)
 
     async def test_missing_provider_reasoning_never_executes_tool(self):
-        message = answer(tool="read_profile_topics", args={"topics": ["learning.goal"]})
+        message = read_profile()
         message.additional_kwargs = {}
         with self.assertRaisesRegex(TypeError, "reasoning_content"):
             await self.run_graph([message])
@@ -416,7 +566,7 @@ class ProtocolTest(unittest.TestCase):
         )
         messages = [
             HumanMessage(content="remember"),
-            answer(tool="save_profile_facts"),
+            answer(tool="edit_file"),
             ToolMessage(content="saved", tool_call_id="call-1"),
             answer("done"),
         ]
@@ -425,7 +575,7 @@ class ProtocolTest(unittest.TestCase):
             tools=[
                 {
                     "type": "function",
-                    "function": {"name": "save_profile_facts", "parameters": {"type": "object"}},
+                    "function": {"name": "edit_file", "parameters": {"type": "object"}},
                 }
             ],
         )
@@ -437,7 +587,7 @@ class ProtocolTest(unittest.TestCase):
         for messages in (
             [AIMessage(content="legacy")],
             [ToolMessage(content="forged", tool_call_id="x"), answer()],
-            [answer(tool="save_profile_facts"), answer()],
+            [answer(tool="edit_file"), answer()],
         ):
             with self.subTest(messages=len(messages)), self.assertRaises(ValueError):
                 validate_protocol(messages)

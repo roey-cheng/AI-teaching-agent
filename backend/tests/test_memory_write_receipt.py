@@ -1,5 +1,6 @@
 """Durable memory-write receipts and retry output; no application DB or network."""
 
+import json
 import unittest
 from dataclasses import replace
 from datetime import datetime
@@ -10,7 +11,7 @@ from test_chat_agent_factory import prepared
 from test_profile_memory import row
 
 from app.agent.orchestrator import ChatAttemptState
-from app.agent.profile_memory_tool import BoundMemoryTool, MemoryCandidate
+from app.agent.profile_memory_tool import MemoryCandidate, ProfileWriter
 from app.models import ChatSession, MemoryWriteReceipt, Message
 from app.schemas import MemoryListResponse
 from app.services.agent_input import InputMessage
@@ -110,11 +111,11 @@ class MemoryReceiptToolTest(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_receipt_text_distinguishes_past_save_from_current_profile(self):
-        bound = BoundMemoryTool(self.accepted, MagicMock(), MagicMock(), AsyncMock())
+        writer = ProfileWriter(self.accepted, MagicMock(), MagicMock(), AsyncMock())
         with patch("app.agent.profile_memory_tool.save_profile_facts", return_value=self.result):
-            message = await bound.save([self.fact])
-        self.assertEqual(bound.status, "already_saved")
-        self.assertEqual(bound.current_facts, {"preference.language": "Chinese"})
+            message = await writer.save([self.fact])
+        self.assertEqual(writer.status, "already_saved")
+        self.assertEqual(writer.current_facts, {"preference.language": "Chinese"})
         self.assertIn("No new write was performed", message)
         self.assertIn('"previously_saved": {"preference.language": "English"}', message)
         self.assertIn('"current_profile": {"preference.language": "Chinese"}', message)
@@ -124,9 +125,9 @@ class MemoryReceiptToolTest(unittest.IsolatedAsyncioTestCase):
         progress = AsyncMock()
         attempt_state = ChatAttemptState(self.accepted, MagicMock(), MagicMock(), progress)
         attempt_state.profile_facts = {"preference.language": "English"}
-        attempt_state.read_topic_keys.add("preference.language")
+        attempt_state.profile_file_read = True
         with patch("app.agent.profile_memory_tool.save_profile_facts", return_value=self.result):
-            message = await attempt_state.save_profile_facts([self.fact])
-        self.assertIn("No new write", message)
+            await attempt_state.persist_profile_file(json.dumps([self.fact.model_dump()]))
+        self.assertIn("No new write", attempt_state.profile_edit_receipt or "")
         self.assertEqual(attempt_state.profile_facts, {"preference.language": "Chinese"})
         progress.assert_any_await("memory_saved")

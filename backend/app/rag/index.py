@@ -46,15 +46,30 @@ def summarize_gaps(gaps):
 
 
 def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verified_manifest(root):
+def normalized_query(vector, top_k):
+    query = np.asarray(vector, dtype=np.float32)
+    norm = np.linalg.norm(query)
+    if (
+        query.shape != (DIMENSIONS,)
+        or not np.isfinite(norm)
+        or norm == 0
+        or type(top_k) is not int
+        or not 1 <= top_k <= 40
+    ):
+        raise ValueError("Invalid query embedding or retrieval limit")
+    return query / norm
+
+
+def verified_manifest(root, *, skip_files=()):
     from course_import.common import safe_source
 
     manifest = json.loads((root / "manifest.json").read_text())
     for name, expected in manifest["file_hashes"].items():
-        if digest(safe_source(root, name)) != expected:
+        if name not in skip_files and digest(safe_source(root, name)) != expected:
             raise ValueError("RAG artifact hash mismatch")
     return manifest
 
@@ -134,10 +149,11 @@ def prepare_index(embeddings: Path, inputs: Path, output: Path):
 
 
 class CourseIndex:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, milvus_uri=None, milvus_token=None):
         from course_import.chunk_resolve import ParentResolver
 
-        self.manifest = verified_manifest(path)
+        # The imported Milvus collection is bound to the vector digest in this manifest.
+        self.manifest = verified_manifest(path, skip_files=("vectors.npy",) if milvus_uri else ())
         if (
             not {"vectors.npy", "row_ids.json", "parents/manifest.json", "parents/readiness.json"}
             <= self.manifest["file_hashes"].keys()
@@ -147,15 +163,31 @@ class CourseIndex:
             raise ValueError("Unexpected RAG model")
         self.resolver = ParentResolver(path / "parents")
         self.ids = json.loads((path / "row_ids.json").read_text())
-        self.matrix = np.load(path / "vectors.npy", allow_pickle=False)
         readiness = json.loads((path / "parents/readiness.json").read_text())
         if (
             self.resolver.snapshot_id != self.manifest["snapshot_id"]
+            or len(self.ids) != self.manifest["children"]
             or len(self.ids) != len(set(self.ids))
             or set(self.ids) != set(readiness["ready_child_ids"])
             or set(self.ids) != set(self.resolver.children)
             or set(self.resolver.parents) != set(readiness["ready_parent_ids"])
-            or self.matrix.dtype != np.float32
+        ):
+            raise ValueError("Invalid RAG index binding")
+        self._milvus = None
+        if milvus_uri:
+            from app.rag.milvus import MilvusStore
+
+            store = MilvusStore(milvus_uri, self.manifest, self.ids, token=milvus_token)
+            try:
+                store.verify()
+            except BaseException:
+                store.close()
+                raise
+            self._milvus = store
+            return
+        self.matrix = np.load(path / "vectors.npy", allow_pickle=False)
+        if (
+            self.matrix.dtype != np.float32
             or self.matrix.shape != (len(self.ids), DIMENSIONS)
             or not np.isfinite(self.matrix).all()
             or not np.allclose(np.linalg.norm(self.matrix, axis=1), 1, atol=1e-5)
@@ -164,16 +196,9 @@ class CourseIndex:
         self.matrix.flags.writeable = False
 
     def search(self, vector, *, top_k=20):
-        query = np.asarray(vector, dtype=np.float32)
-        if (
-            query.shape != (DIMENSIONS,)
-            or not np.isfinite(query).all()
-            or np.linalg.norm(query) == 0
-            or type(top_k) is not int
-            or not 1 <= top_k <= 40
-        ):
-            raise ValueError("Invalid query embedding or retrieval limit")
-        scores = self.matrix @ (query / np.linalg.norm(query))
+        if self._milvus is not None:
+            return self._milvus.search(vector, top_k=top_k)
+        scores = self.matrix @ normalized_query(vector, top_k)
         ranks = np.argsort(-scores, kind="stable")[:top_k]
         return [
             {
@@ -183,6 +208,10 @@ class CourseIndex:
             }
             for i in ranks
         ]
+
+    def close(self):
+        if self._milvus is not None:
+            self._milvus.close()
 
     def context(self, vector, *, top_k=20, max_parents=4, max_tokens=6000):
         hits = self.search(vector, top_k=top_k)
