@@ -26,6 +26,16 @@ from app.models import (
     User,
 )
 from app.models.agent_memory import MEMORY_TOPIC_TYPES
+from app.models.coursework import (
+    CourseworkAssignment,
+    CourseworkAttempt,
+    CourseworkChat,
+    CourseworkCourse,
+    CourseworkMaterial,
+    CourseworkMember,
+    CourseworkProblem,
+    CourseworkRecipient,
+)
 from testing_support import require_type
 
 
@@ -72,6 +82,14 @@ class ChatModelsTest(unittest.TestCase):
     def test_all_models_share_metadata_and_map_successfully(self):
         configure_mappers()
         models = (
+            CourseworkCourse,
+            CourseworkMaterial,
+            CourseworkMember,
+            CourseworkAssignment,
+            CourseworkRecipient,
+            CourseworkProblem,
+            CourseworkAttempt,
+            CourseworkChat,
             User,
             AuthSession,
             ChatSession,
@@ -105,7 +123,7 @@ class ChatModelsTest(unittest.TestCase):
                 (
                     "message_id chat_session_id role content in_reply_to_message_id client_message_key "
                     "model_key created_at updated_at attempt_id retry_of_attempt_id generation_status "
-                    "generation_error_code generation_error_message"
+                    "generation_error_code generation_error_message image_bytes"
                 ),
                 {
                     "in_reply_to_message_id",
@@ -116,6 +134,7 @@ class ChatModelsTest(unittest.TestCase):
                     "generation_status",
                     "generation_error_code",
                     "generation_error_message",
+                    "image_bytes",
                 },
             ),
             AgentMemory: (
@@ -160,16 +179,36 @@ class ChatModelsTest(unittest.TestCase):
                 "chat_thread_heads.user_id": "users.user_id",
                 "memory_write_receipts.question_id": "messages.message_id",
                 "memory_write_receipts.user_id": "users.user_id",
+                "coursework_materials.course_id": "coursework_courses.id",
+                "coursework_members.course_id": "coursework_courses.id",
+                "coursework_members.user_id": "users.user_id",
+                "coursework_assignments.course_id": "coursework_courses.id",
+                "coursework_assignments.teacher_id": "users.user_id",
+                "coursework_problems.assignment_id": "coursework_assignments.id",
+                "coursework_recipients.assignment_id": "coursework_assignments.id",
+                "coursework_recipients.student_id": "users.user_id",
+                "coursework_attempts.problem_id": "coursework_problems.id",
+                "coursework_attempts.student_id": "users.user_id",
+                "coursework_chats.problem_id": "coursework_problems.id",
+                "coursework_chats.assignment_id": "coursework_assignments.id",
+                "coursework_chats.student_id": "users.user_id",
+                "coursework_chats.session_id": "chat_sessions.chat_session_id",
             }
         )
         for table in Base.metadata.tables.values():
             for column in table.columns:
-                if column.foreign_keys or (
+                material_key_lengths = {"source": 255, "sha256": 64}
+                if table.name == "coursework_materials" and column.name in material_key_lengths:
+                    self.assertTrue(column.primary_key)
+                    self.assertIsInstance(column.type, String)
+                    self.assertEqual(column.type.length, material_key_lengths[column.name])
+                elif column.foreign_keys or (
                     column.primary_key
                     and column.name not in {"control_id", "attempt_id", "job_id", "memory_key"}
                 ):
-                    assert isinstance(column.type, BIGINT)
-                    self.assertTrue(column.type.unsigned)
+                    sql_type = column.type.dialect_impl(mysql.dialect())
+                    assert isinstance(sql_type, BIGINT)
+                    self.assertTrue(sql_type.unsigned)
                 if column.primary_key:
                     if table.name in {
                         "users",
@@ -182,8 +221,10 @@ class ChatModelsTest(unittest.TestCase):
                     self.assertFalse(column.nullable)
                 for foreign_key in column.foreign_keys:
                     actual[f"{table.name}.{column.name}"] = foreign_key.target_fullname
-                    self.assertEqual(foreign_key.ondelete, "RESTRICT")
-                    self.assertEqual(foreign_key.onupdate, "RESTRICT")
+                    expected_action = None if table.name.startswith("coursework_") else "RESTRICT"
+                    # InnoDB uses RESTRICT by default when no action is specified.
+                    self.assertEqual(foreign_key.ondelete, expected_action)
+                    self.assertEqual(foreign_key.onupdate, expected_action)
                     # 访问 .column 会实际解析目标，发现拼错表名/字段名时测试会失败。
                     self.assertIs(foreign_key.column.table.metadata, Base.metadata)
         self.assertEqual(actual, expected)
@@ -389,8 +430,9 @@ class ChatModelsTest(unittest.TestCase):
             for column in table.columns:
                 if column.name.endswith("_at"):
                     with self.subTest(table=table.name, column=column.name):
-                        assert isinstance(column.type, DATETIME)
-                        self.assertEqual(column.type.fsp, 6)
+                        sql_type = column.type.dialect_impl(mysql.dialect())
+                        assert isinstance(sql_type, DATETIME)
+                        self.assertEqual(sql_type.fsp, 6)
                         self.assertIsNone(column.default)
                         self.assertIsNone(column.server_default)
                         self.assertIsNone(column.onupdate)

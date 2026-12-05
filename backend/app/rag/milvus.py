@@ -99,9 +99,11 @@ class MilvusStore:
         self._check_binding(self.collection)
         self._check_count(self.collection)
 
-    def search(self, vector, *, top_k=20):
+    def search(self, vector, *, top_k=20, allowed_ids=None):
         data = [normalized_query(vector, top_k).tolist()]
-        size = len(self.row_order)
+        eligible = self.row_order if allowed_ids is None else self.row_order.keys() & allowed_ids
+        size = len(eligible)
+        filters = {} if size == len(self.row_order) else {"filter": "id in " + json.dumps(sorted(eligible))}
         limit = min(top_k + 1, size)
         while limit:
             rows = self._post(
@@ -109,6 +111,7 @@ class MilvusStore:
                 self.collection,
                 data=data,
                 annsField="vector",
+                **filters,
                 limit=limit,
                 searchParams={"metricType": "COSINE"},
                 consistencyLevel="Strong",
@@ -119,7 +122,7 @@ class MilvusStore:
             for row in rows:
                 child_id = row["id"]
                 score = float(row["distance"])
-                if child_id not in self.row_order or not np.isfinite(score):
+                if child_id not in eligible or not np.isfinite(score):
                     raise ValueError("Invalid Milvus search hit")
                 hits.append({"child_id": child_id, "score": score, "snapshot_id": self.snapshot_id})
             hits.sort(key=lambda hit: (-hit["score"], self.row_order[hit["child_id"]]))

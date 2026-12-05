@@ -20,6 +20,7 @@ dependencies = [
     "pymysql[rsa]>=1.2.3",
     "sqlalchemy>=2.0.54",
     "uvicorn>=0.53.0,<0.54",
+    "pillow>=11",
 ]
 
 [tool.uv]

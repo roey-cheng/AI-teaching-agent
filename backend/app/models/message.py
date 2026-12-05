@@ -1,8 +1,8 @@
 from datetime import datetime
 
 from sqlalchemy import CheckConstraint, ForeignKey, Index, UniqueConstraint
-from sqlalchemy.dialects.mysql import BIGINT, CHAR, DATETIME, LONGTEXT, VARCHAR
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.dialects.mysql import BIGINT, CHAR, DATETIME, LONGTEXT, MEDIUMBLOB, VARCHAR
+from sqlalchemy.orm import Mapped, column_property, mapped_column
 
 from app.db.base import Base
 
@@ -115,3 +115,6 @@ class Message(Base):
         VARCHAR(64, charset="ascii", collation="ascii_bin"), nullable=True
     )
     generation_error_message: Mapped[str | None] = mapped_column(VARCHAR(500), nullable=True)
+
+    image_bytes: Mapped[bytes | None] = mapped_column(MEDIUMBLOB, deferred=True)
+    has_image = column_property(image_bytes.is_not(None))

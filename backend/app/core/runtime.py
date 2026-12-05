@@ -52,9 +52,11 @@ def open_backend_runtime(
             cleanup = reconcile_interrupted_generations(
                 factory, registry, runtime_lock=held_lock, quota=quota
             )
+            from app.services.assignments import recover_pending_attempts
             from app.services.memory_tasks import recover_memory_jobs
 
             recover_memory_jobs(factory)
+            recover_pending_attempts(factory)
             held_database_lock.require_held()
             runtime = BackendRuntime(
                 factory,

@@ -285,21 +285,41 @@ class ResourceHTTPTest(unittest.TestCase):
     def test_no_public_memory_writes(self):
         self.assertEqual(self.call("POST", MEMORY, json={}).status_code, 405)
 
-    def test_openapi_documents_fourteen_business_operations_and_cookie_auth(self):
+    def test_openapi_documents_business_operations_and_cookie_auth(self):
         spec = self.client.get("/openapi.json").json()
-        self.assertEqual(
-            sum(
-                len(methods)
-                for path, methods in spec["paths"].items()
-                if path.startswith("/api/v1/")
-            ),
-            14,
-        )
+        operations = {
+            (path, method)
+            for path, methods in spec["paths"].items()
+            if path.startswith("/api/v1/")
+            for method in methods
+        }
+        coursework = "/api/v1/coursework"
+        question = coursework + "/assignments/{aid}/problems/{pid}"
+        coursework_operations = {
+            (coursework + "/queue/{request_key}", "get"),
+            (coursework + "/courses", "get"),
+            (coursework + "/courses", "post"),
+            (coursework + "/courses/{cid}/roster", "get"),
+            (coursework + "/courses/{cid}/roster", "post"),
+            (coursework + "/courses/{cid}/assignments", "get"),
+            (coursework + "/courses/{cid}/assignments", "post"),
+            (coursework + "/assignments/{aid}", "get"),
+            (coursework + "/assignments/{aid}/gradebook", "get"),
+            (question + "/run", "post"),
+            (question + "/submit", "post"),
+            (question + "/submissions", "get"),
+            (question + "/chat", "post"),
+        }
+        self.assertTrue(coursework_operations <= operations)
+        self.assertEqual(len(operations - coursework_operations), 15)
+        for path, method in coursework_operations:
+            self.assertTrue(spec["paths"][path][method]["security"], (path, method))
         for path, method in (
             (BASE, "post"),
             (BASE, "get"),
             (BASE + "/{session_id}", "patch"),
             (BASE + "/{session_id}/messages", "get"),
+            (BASE + "/{session_id}/messages/{message_id}/image", "get"),
             (BASE + "/{session_id}/messages/{message_id}/reasoning", "get"),
             (MEMORY, "get"),
             ("/api/v1/course-sources/file", "get"),

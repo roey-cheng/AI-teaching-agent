@@ -5,6 +5,7 @@ import { friendlyErrorMessage } from '../api/client'
 import { useLanguage } from '../i18n'
 import type { MessageKey } from '../i18n'
 import type { AgentStage, ChatSession, LiveGeneration, MessageHistory, UserMessage } from '../types'
+import { prepareScreenshot, Screenshot } from './Screenshot'
 import { Icon } from './Icons'
 import { Markdown } from './Markdown'
 import { MessageReasoning } from './MessageReasoning'
@@ -18,6 +19,8 @@ const stageLabelKeys: Record<AgentStage, MessageKey> = {
   memory_checking: 'memoryChecking',
   memory_saving: 'memorySaving',
   memory_saved: 'memorySaved',
+  java_sandbox_executed: 'javaSandboxExecuted',
+  python_sandbox_executed: 'pythonSandboxExecuted',
   memory_skipped: 'memorySkipped',
   memory_unavailable: 'memoryUnavailable',
 }
@@ -28,13 +31,21 @@ type Props = {
   historyLoading: boolean
   live: LiveGeneration | null
   onMenu: () => void
-  onSend: (content: string) => Promise<void>
+  onSend: (content: string, image?: string) => Promise<boolean | void>
   onRetry: (message: UserMessage) => Promise<void>
 }
 
 export function ChatPanel({ session, history, historyLoading, live, onMenu, onSend, onRetry }: Props) {
   const { language, t } = useLanguage()
   const [content, setContent] = useState('')
+  const zh = language === 'zh'
+  const [image, setImage] = useState('')
+  const [consent, setConsent] = useState(false)
+  const [imageError, setImageError] = useState('')
+  const [preparing, setPreparing] = useState(false)
+  const [sending, setSending] = useState(false)
+  const fileInput = useRef<HTMLInputElement>(null)
+  const selection = useRef(0)
   const [thinkingOpen, setThinkingOpen] = useState(true)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -52,6 +63,29 @@ export function ChatPanel({ session, history, historyLoading, live, onMenu, onSe
     setThinkingOpen(true)
   }, [live?.attemptId])
 
+  function clearImage() {
+    selection.current++
+    setImage('')
+    setImageError('')
+    setPreparing(false)
+    setConsent(false)
+  }
+
+  async function attach(file: File) {
+    clearImage()
+    const id = selection.current
+    setPreparing(true)
+    try {
+      const result = await prepareScreenshot(file)
+      if (selection.current === id) setImage(result)
+    } catch {
+      if (selection.current === id) setImageError(zh ? '请选一张 12 MB 以内、文字清晰的 PNG、JPEG 或 WebP 图片。' : 'Choose a readable PNG, JPEG or WebP under 12 MB.')
+    } finally {
+      if (selection.current === id) setPreparing(false)
+    }
+  }
+
+  const disabled = busy || sending || preparing
   function resizeTextarea() {
     const textarea = textareaRef.current
     if (!textarea) return
@@ -60,11 +94,18 @@ export function ChatPanel({ session, history, historyLoading, live, onMenu, onSe
   }
 
   async function submit() {
-    const value = content
-    if (!value.trim() || busy) return
-    setContent('')
-    if (textareaRef.current) textareaRef.current.style.height = 'auto'
-    await onSend(value)
+    if (disabled || (!content.trim() && !image) || (image && !consent)) return
+    const value = content.trim() ? content : (zh ? '请帮我看一下这张截图。' : 'Please help me understand this screenshot.')
+    setSending(true)
+    try {
+      if (await onSend(value, image || undefined) !== false) {
+        setContent('')
+        clearImage()
+        if (textareaRef.current) textareaRef.current.style.height = 'auto'
+      }
+    } finally {
+      setSending(false)
+    }
   }
 
   function keyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -109,7 +150,7 @@ export function ChatPanel({ session, history, historyLoading, live, onMenu, onSe
 
         {!historyLoading && history?.items.map((message) => message.role === 'USER' ? (
           <div className="message-row user-row" key={message.message_id}>
-            <div className="user-message">{message.content}</div>
+            <div className="user-message">{message.has_image && <Screenshot zh={zh} src={`/api/v1/chat/sessions/${history.session_id}/messages/${message.message_id}/image`} />}{message.content}</div>
             {message.generation.status === 'FAILED' && (
               <div className="generation-failure">
                 <span>{message.generation.error
@@ -132,7 +173,7 @@ export function ChatPanel({ session, history, historyLoading, live, onMenu, onSe
           </div>
         ))}
 
-        {live?.mode === 'send' && <div className="message-row user-row"><div className="user-message">{live.userContent}</div></div>}
+        {live?.mode === 'send' && <div className="message-row user-row"><div className="user-message">{live.userImage && <Screenshot zh={zh} src={live.userImage} />}{live.userContent}</div></div>}
 
         {live && (
           <div className="message-row assistant-row live-row">
@@ -161,10 +202,26 @@ export function ChatPanel({ session, history, historyLoading, live, onMenu, onSe
       </section>
 
       <footer className="composer-area">
+        {image && !busy && <>
+          <div className="screenshot-draft"><Screenshot src={image} zh={zh} /><button type="button" onClick={clearImage}>{zh ? '移除图片' : 'Remove image'}</button></div>
+          <label className="screenshot-consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> {zh ? '允许将截图保存到本对话，并交给 DeepSeek 看图，供本次提问及后续追问使用。' : 'Save this screenshot in this chat and let DeepSeek read it for this question and follow-ups.'}</label>
+        </>}
+        {imageError && <div role="alert">{imageError}</div>}
+        {preparing && <div role="status">{zh ? '正在准备图片…' : 'Preparing image…'}</div>}
         <div className={`composer ${busy ? 'busy' : ''}`}>
+          <input ref={fileInput} hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={e => {
+            const file = e.target.files?.[0]
+            if (file) void attach(file)
+            e.target.value = ''
+          }} />
+          <button className="icon-button" type="button" disabled={disabled} aria-label={zh ? '添加图片' : 'Attach image'} title={zh ? '添加图片，也可直接粘贴截图' : 'Attach image or paste a screenshot'} onClick={() => fileInput.current?.click()}><Icon name="image" /></button>
           <textarea
+            onPaste={e => {
+              const file = Array.from(e.clipboardData.files).find(item => item.type.startsWith('image/'))
+              if (file) { e.preventDefault(); void attach(file) }
+            }}
             aria-label={t('sendPlaceholder')}
-            disabled={busy}
+            disabled={busy || sending}
             maxLength={20000}
             onChange={(event) => { setContent(event.target.value); resizeTextarea() }}
             onKeyDown={keyDown}
@@ -173,7 +230,7 @@ export function ChatPanel({ session, history, historyLoading, live, onMenu, onSe
             rows={1}
             value={content}
           />
-          <button aria-label={t('sendMessage')} className="send-button" disabled={busy || !content.trim()} onClick={() => void submit()} type="button"><Icon name="send" /></button>
+          <button aria-label={t('sendMessage')} className="send-button" disabled={disabled || (!content.trim() && !image) || (!!image && !consent)} onClick={() => void submit()} type="button"><Icon name="send" /></button>
         </div>
         <p>{t('composerHint')}</p>
       </footer>

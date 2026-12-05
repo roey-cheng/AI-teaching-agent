@@ -28,6 +28,7 @@ export type Generation = {
 export type UserMessage = {
   message_id: string
   role: 'USER'
+  has_image?: boolean
   content: string
   in_reply_to_message_id: null
   created_at: string
@@ -86,6 +87,8 @@ export type AgentStage =
   | 'memory_checking'
   | 'memory_saving'
   | 'memory_saved'
+  | 'python_sandbox_executed'
+  | 'java_sandbox_executed'
   | 'memory_skipped'
   | 'memory_unavailable'
 
@@ -105,6 +108,7 @@ export type LiveGeneration = {
   sessionId: string
   mode: 'send' | 'retry'
   userContent: string
+  userImage?: string
   attemptId: string | null
   stage: AgentStage | null
   // Frontend-only state after the server confirms persistence; not an SSE stage.

@@ -1,5 +1,6 @@
 """新消息准入与保存；不调用模型。使用 with 保证退出时结算本次未完成执行。"""
 
+import base64
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -149,6 +150,7 @@ def accept_user_message(
     user_id = int(current_user.user_id)
     # 保存一份校验后的输入快照，调用方后续修改原请求不会改变清理使用的消息键。
     request = SendMessageRequest.model_validate(request.model_dump())
+    image_bytes = base64.b64decode(request.image_base64) if request.image_base64 else None
     owned_attempt = None
     result = None
     try:
@@ -163,7 +165,7 @@ def accept_user_message(
             if existing is not None:
                 if existing.role != "USER":
                     raise MessageSendUnavailableError()
-                if existing.content != request.content:
+                if existing.content != request.content or existing.image_bytes != image_bytes:
                     raise IdempotencyConflictError()
                 if (
                     existing.generation_status == "RUNNING"
@@ -219,6 +221,7 @@ def accept_user_message(
                     chat_session_id=chat_id,
                     role="USER",
                     content=request.content,
+                    image_bytes=image_bytes,
                     client_message_key=request.client_message_key,
                     attempt_id=owned_attempt,
                     generation_status="RUNNING",

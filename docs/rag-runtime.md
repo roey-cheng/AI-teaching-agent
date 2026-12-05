@@ -2,8 +2,10 @@
 
 后端启动时校验当前课件快照。用户提出课件问题后，现有教学 Agent 调用
 `retrieve_course_context`，将当前问题通过 OpenRouter 的 `openai/text-embedding-3-large`
-转换为 3072 维向量，在 Milvus 或本地 NumPy 矩阵上做余弦相似度搜索，取前 20 个子块，再按命中顺序回取最多
-4 个不同父块。工具正文、引用和元数据合计不超过 6000 个固定词表 token；放不下的父块
+转换为 3072 维向量，在 Milvus 或本地 NumPy 矩阵上做余弦相似度搜索，取前 20 个子块。
+工具把问题和候选子块正文一次发给 OpenRouter 的 `mongodb/rerank-3-lite`（Voyage），按返回的顺序回取最多
+4 个不同父块。只有零个或一个候选时跳过重排；重排请求超时、失败或返回无效顺序时使用原检索顺序。
+工具正文、引用和元数据合计不超过 6000 个固定词表 token；放不下的父块
 整体省略，不截断代码或表格。每轮最多检索两次。
 
 Agent 根据返回的正文作答，显示 `[课件文件名, p. 页码]` 引用。页码可点击：
@@ -60,11 +62,11 @@ backend/.venv/bin/python -m app.rag.milvus --index "$RAG_INDEX_PATH" --uri "$RAG
 backend/.venv/bin/python -m scripts.compare_course_rag_milvus --index "$RAG_INDEX_PATH" --uri "$RAG_MILVUS_URI"
 ```
 
-回归命令使用 30 个缓存问题向量，逐题比较有序的前 20 个子块、回取父块和页码引用。
+回归命令使用 30 个缓存问题向量，在重排前逐题比较有序的前 20 个子块、回取父块和页码引用。
 输出包含两套检索器的命中题数及存在差异的题号，发现差异时退出码为 1。
 2026-12-04 在本地 Milvus 2.6.9 上验证了 1,612 条 3,072 维向量。重复导入复用了已发布的集合。
 在上述 30 题中，两套检索器的子块顺序、父块和引用逐题一致。前 20 个子块命中标注答案 30/30，回取标注父块 29/30。
-新课件快照应先完成导入和验证，再让后端指向新快照。
+新课件快照应先完成导入和验证，再让后端指向新快照。管理员需按课程 ID 绑定每份原文件及其 SHA-256 版本，命令见 [首位教师与课程课件](../README.md#首位教师与课程课件)。检索在选取前 20 个候选之前限定可见课件，引用预览和下载在每次请求时核对同一份授权。
 
 启动 FastAPI 的进程需同时收到 `RAG_INDEX_PATH`、`RAG_MILVUS_URI` 和原有的查询向量凭据。
 启用认证的 Milvus 可通过 `RAG_MILVUS_TOKEN` 提供凭据。
@@ -87,7 +89,7 @@ PYTHONPATH=backend:tools/course_import/src backend/.venv/bin/python -m app.rag.i
 PYTHONPATH=backend:tools/course_import/src backend/.venv/bin/python backend/scripts/check_course_rag.py
 ```
 
-验收脚本默认只复用 30 个已缓存问题向量，在完整可用索引上计算召回；不调用 API。
+验收脚本默认只复用 30 个已缓存问题向量，在完整可用索引上计算重排前的召回；不调用 API。
 `--live` 才执行真实 Agent 验收，使用内存 checkpoint，不访问业务数据库，保存答案与调用账本。
 它设累计 API 上限 $0.50，计入此前 $0.02181732；每次调用前预留费用，完成记录复用，无自动重试。
 诊断失败后可用 `--retry-failed` 重试一次；质量修复后可用 `--recheck M11 ...` 复测已答题。
@@ -102,11 +104,11 @@ WSL 启动器发现运行索引后，设置 `RAG_INDEX_PATH`，并从权限 0600
 不把密钥同步回 Mac。通用启动环境需要把 `tools/course_import/src` 加入 `PYTHONPATH`，
 并设置相同的索引路径和凭据。未设置索引路径时保持原有聊天能力。
 
-每次检索将问题发给 OpenRouter 获取向量。Milvus 模式将查询向量发送给配置的 Milvus 服务，选中的课件父块作为上下文
+每次检索将问题发给 OpenRouter 获取向量，有多个候选时还会通过 OpenRouter 将问题和候选子块正文发送给 Voyage 重排。
+Milvus 模式将查询向量发送给配置的 Milvus 服务，选中的课件父块作为上下文
 发送给现有 DeepSeek 聊天模型。课件正文是工具数据，不能改变工具权限、系统身份或记忆写入规则。
 
 临时关闭 RAG 时，在 Mac 的 WSL 启动器停用索引环境变量注入并同步、重启；保留索引和源产物。
-后续是否加 rerank，由真实候选召回与排序失败决定。此版本没有 rerank。
 当前 35 道真实验收的逐题结果、重试记录、引用核对与费用在
 `data/course_imports/rag-acceptance-20261124/report.md`；它使用真实 Agent 图和真实 API，
 以内存 checkpoint 隔离业务数据，不等同于经 HTTP 写入聊天历史的验收。

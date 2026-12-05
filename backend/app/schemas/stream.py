@@ -66,6 +66,8 @@ class AgentProgressData(_EventData):
         "memory_checking",
         "memory_saving",
         "memory_saved",
+        "python_sandbox_executed",
+        "java_sandbox_executed",
         "memory_skipped",
         "memory_unavailable",
     ]

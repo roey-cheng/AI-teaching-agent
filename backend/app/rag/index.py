@@ -173,6 +173,19 @@ class CourseIndex:
             or set(self.resolver.parents) != set(readiness["ready_parent_ids"])
         ):
             raise ValueError("Invalid RAG index binding")
+        self.source_versions = {}
+        for parent in self.resolver.parents.values():
+            hashes = {ref.get("source_sha256") for ref in parent["source_refs"]}
+            if len(hashes) != 1:
+                raise ValueError("Ambiguous course source version")
+            version = hashes.pop()
+            source = parent["source"]
+            if not version or self.source_versions.setdefault(source, version) != version:
+                raise ValueError("Missing or conflicting course source version")
+        self.child_sources = {
+            cid: self.resolver.parents[child["parent_id"]]["source"]
+            for cid, child in self.resolver.children.items()
+        }
         self._milvus = None
         if milvus_uri:
             from app.rag.milvus import MilvusStore
@@ -195,11 +208,18 @@ class CourseIndex:
             raise ValueError("Invalid RAG index binding")
         self.matrix.flags.writeable = False
 
-    def search(self, vector, *, top_k=20):
+    def permitted_children(self, materials):
+        sources = {name for name, digest in materials if self.source_versions.get(name) == digest}
+        return {cid for cid, source in self.child_sources.items() if source in sources}
+
+    def search(self, vector, *, top_k=20, allowed_ids=None):
         if self._milvus is not None:
-            return self._milvus.search(vector, top_k=top_k)
+            return self._milvus.search(vector, top_k=top_k, allowed_ids=allowed_ids)
         scores = self.matrix @ normalized_query(vector, top_k)
-        ranks = np.argsort(-scores, kind="stable")[:top_k]
+        ranks = np.argsort(-scores, kind="stable")
+        if allowed_ids is not None:
+            ranks = [i for i in ranks if self.ids[i] in allowed_ids]
+        ranks = ranks[:top_k]
         return [
             {
                 "child_id": self.ids[i],
@@ -215,6 +235,9 @@ class CourseIndex:
 
     def context(self, vector, *, top_k=20, max_parents=4, max_tokens=6000):
         hits = self.search(vector, top_k=top_k)
+        return self.context_from_hits(hits, max_parents=max_parents, max_tokens=max_tokens)
+
+    def context_from_hits(self, hits, *, max_parents=4, max_tokens=6000):
         resolved = self.resolver.resolve_parents(
             hits, self.resolver.snapshot_id, max_context_tokens=max_tokens, max_parents=max_parents
         )

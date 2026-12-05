@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { sessionApi } from '../api/client'
 import { LanguageProvider } from '../i18n'
 import type { LiveGeneration, MessageHistory } from '../types'
+import * as screenshot from './Screenshot'
 import { ChatPanel } from './ChatPanel'
 
 vi.mock('../api/client', () => ({
@@ -72,4 +73,24 @@ it('labels saved and history-syncing states without implying another save or gen
   expect(screen.getByText('对话已保存，正在同步历史记录')).toBeTruthy()
   expect(screen.queryByText('正在保存对话')).toBeNull()
   expect(screen.queryByPlaceholderText('正在生成回答…')).toBeNull()
+})
+
+it('accepts a pasted screenshot, requires confirmation, and preserves a failed draft', async () => {
+  window.localStorage.setItem('mentor-language', 'zh')
+  Element.prototype.scrollIntoView = vi.fn()
+  const image = 'data:image/jpeg;base64,aW1n'
+  vi.spyOn(screenshot, 'prepareScreenshot').mockResolvedValue(image)
+  const send = vi.fn().mockResolvedValue(false)
+  render(<LanguageProvider><ChatPanel session={null} history={null} historyLoading={false} live={null}
+    onMenu={vi.fn()} onRetry={vi.fn()} onSend={send} /></LanguageProvider>)
+  const field = screen.getByRole('textbox')
+  fireEvent.paste(field, { clipboardData: { files: [new File(['img'], 'capture.png', { type: 'image/png' })] } })
+  await screen.findByRole('button', { name: '查看截图' })
+  fireEvent.keyDown(field, { key: 'Enter' })
+  expect(send).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('checkbox'))
+  fireEvent.keyDown(field, { key: 'Enter' })
+  expect(send).toHaveBeenCalledWith('请帮我看一下这张截图。', image)
+  fireEvent.click(await screen.findByText('移除图片'))
+  expect(screen.queryByRole('checkbox')).toBeNull()
 })

@@ -11,10 +11,12 @@ from openai import APITimeoutError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.agent.factory import SessionChatGraphCache
+from app.agent.memory_delete import deletion_topic
 from app.agent.input_policy import AgentInputPolicy
 from app.agent.orchestrator import ChatAttemptState, validate_protocol
-from app.agent.output import extract_visible_chunk, managed_agent_stream
+from app.agent.output import AnswerStreamGuard, extract_visible_chunk, managed_agent_stream
 from app.agent.run_context import build_chat_run_dependencies
+from app.services.chat_image import read_screenshot
 from app.agent.tracing import async_agent_tracing
 from app.core.async_work import complete_in_thread
 from app.core.config import ModelSettings, TracingSettings
@@ -76,6 +78,7 @@ async def execute_chat_turn(
     timeout_seconds: float = 200,
     quota: GenerationQuota | None = None,
     session_graph_cache: SessionChatGraphCache | None = None,
+    sandbox_runner=None,
 ) -> MessageDoneData | MessageErrorData | DuplicateMessageResponse:
     """调用方先认证，传应用共享 registry 和真实限流检查。严禁作为匿名公开模型代理。
 
@@ -104,6 +107,7 @@ async def execute_chat_turn(
         timeout_seconds=timeout_seconds,
         quota=quota,
         session_graph_cache=session_graph_cache,
+        sandbox_runner=sandbox_runner,
     )
 
 
@@ -123,6 +127,7 @@ async def execute_chat_retry(
     timeout_seconds: float = 120,
     quota: GenerationQuota | None = None,
     session_graph_cache: SessionChatGraphCache | None = None,
+    sandbox_runner=None,
 ) -> MessageDoneData | MessageErrorData | DuplicateMessageResponse:
     """重试原问题；不是发送同样文字的新消息，也不是重新生成成功答案。
 
@@ -151,6 +156,7 @@ async def execute_chat_retry(
         timeout_seconds=timeout_seconds,
         quota=quota,
         session_graph_cache=session_graph_cache,
+        sandbox_runner=sandbox_runner,
     )
 
 
@@ -166,6 +172,7 @@ async def _execute_with_scope(
     timeout_seconds: float,
     quota: GenerationQuota | None,
     session_graph_cache: SessionChatGraphCache | None,
+    sandbox_runner,
 ) -> MessageDoneData | MessageErrorData | DuplicateMessageResponse:
     """两种准入之后走同一条记忆→回答→保存→清理路径，避免维护两套生成逻辑。"""
     if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
@@ -215,13 +222,21 @@ async def _execute_with_scope(
                 # 事件名是已有 SSE 契约；这里只完成准入问题和画像准备，历史稍后由 checkpoint 恢复。
                 await progress("context_ready")
                 answer_parts = []
+                guard = AnswerStreamGuard()
                 finish_reason = None
                 seen_reasoning = seen_answer = False
                 output_bytes = 0
                 step_bytes = 0
+                attempt_state = ChatAttemptState(
+                    accepted, session_factory, registry, progress, sandbox_runner
+                )
+                admission_snapshot = await attempt_state.load_profile_snapshot()
+                if attempt_state.screenshot and not deletion_topic(attempt_state.profile_writer.question):
+                    attempt_state.screenshot_evidence = await read_screenshot(
+                        attempt_state.screenshot, attempt_state.profile_writer.question, model_settings
+                    )
+                    tracing_settings = tracing_settings.model_copy(update={"tracing": False})
                 async with async_agent_tracing(tracing_settings):
-                    attempt_state = ChatAttemptState(accepted, session_factory, registry, progress)
-                    admission_snapshot = await attempt_state.load_profile_snapshot()
                     run_dependencies = build_chat_run_dependencies(
                         admission_snapshot, attempt_state
                     )
@@ -256,12 +271,22 @@ async def _execute_with_scope(
                                     {**payload, "attempt_id": accepted.attempt_id}
                                 )
                                 if event.phase in ("start", "tool"):
+                                    guard = AnswerStreamGuard()
                                     step_bytes = 0
                                     answer_parts.clear()
                                     finish_reason = None
                                     seen_answer = False
                                 await emit(event)
+                                if event.phase == "final" and getattr(attempt_state, "deletion_reply", None):
+                                    answer_parts[:] = [attempt_state.deletion_reply]
+                                    finish_reason = "stop"
+                                    await progress("answering")
+                                    await emit(MessageDeltaData.model_validate({
+                                        "attempt_id": accepted.attempt_id, "text": attempt_state.deletion_reply
+                                    }))
                                 continue
+                            if getattr(attempt_state, "deletion_reply", None):
+                                continue  # A database-confirmed reply was emitted by the final step.
                             chunk, metadata = payload
                             # 即便下游吞掉取消，也禁止继续输出/保存本次结果。
                             if deadline.expired():
@@ -298,14 +323,15 @@ async def _execute_with_scope(
                                         }
                                     )
                                 )
-                            if visible.answer:
+                            answer_delta = guard.feed(visible.answer, final=bool(visible.finish_reason))
+                            if answer_delta:
                                 if not seen_answer:
                                     await progress("answering")
                                     seen_answer = True
-                                answer_parts.append(visible.answer)
+                                answer_parts.append(answer_delta)
                                 await emit(
                                     MessageDeltaData.model_validate(
-                                        {"attempt_id": accepted.attempt_id, "text": visible.answer}
+                                        {"attempt_id": accepted.attempt_id, "text": answer_delta}
                                     )
                                 )
                             if visible.finish_reason is not None:

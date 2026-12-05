@@ -1,5 +1,6 @@
 """集中导入已经实现的表模型，让 SQLAlchemy 登记它们的结构。"""
 
+from app.models import coursework as coursework
 from app.models.agent_memory import AgentMemory
 from app.models.auth_session import AuthSession
 from app.models.chat_session import ChatSession

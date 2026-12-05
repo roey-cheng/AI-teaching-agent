@@ -16,11 +16,13 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph.state import CompiledStateGraph
 from langsmith import tracing_context
 
+from app.agent.assignment_tool import read_assignment_section
 from app.agent.budget_middleware import ProfilePromptBudgetMiddleware
 from app.agent.conversation_context import build_summary_middleware
 from app.agent.input_policy import AgentInputPolicy, policy_for_model
 from app.agent.orchestrator import ORCHESTRATOR_PROMPT, TeachingChatMiddleware
 from app.agent.profile_store import PROFILE_FACTS_PATH, PROFILE_MEMORY_PATH
+from app.agent.python_tool import run_course_java, run_course_python
 from app.agent.run_context import (
     ChatRunDependencies,
     ProfileSnapshotStoreRouter,
@@ -120,14 +122,15 @@ def compile_chat_graph(
                     operations=["write"], paths=[PROFILE_FACTS_PATH], mode="allow"
                 ),
             )
+        tools = [run_course_python, run_course_java, read_assignment_section] if enable_chat_tools else []
+        if enable_chat_tools and course_retrieval is not None:
+            tools.append(course_retrieval.tool())
         chat_graph = create_deep_agent(
             model=model_client,
             system_prompt=policy.system_prompt
             + (ORCHESTRATOR_PROMPT if enable_chat_tools else "")
             + (RAG_PROMPT if enable_chat_tools and course_retrieval is not None else ""),
-            tools=[course_retrieval.tool()]
-            if enable_chat_tools and course_retrieval is not None
-            else [],
+            tools=tools,
             subagents=[],
             skills=[SKILLS_ROOT] if enable_chat_tools else None,
             memory=[PROFILE_MEMORY_PATH],

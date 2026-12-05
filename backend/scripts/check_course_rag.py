@@ -36,7 +36,7 @@ from app.agent.orchestrator import ChatAttemptState, validate_protocol
 from app.agent.run_context import build_chat_run_dependencies
 from app.core.config import ModelSettings
 from app.rag.index import CourseIndex, digest
-from app.rag.service import CourseRetrieval
+from app.rag.service import RERANK_MODEL, CourseRetrieval
 from app.services.agent_input import ChatAdmissionSnapshot, InputMessage
 from app.services.message_submission import AcceptedMessage
 
@@ -268,6 +268,10 @@ class Ledger(AsyncCallbackHandler):
 
 
 class EvaluationRetrieval(CourseRetrieval):
+    async def retrieve_for_chat(self, question):
+        # Offline acceptance runs against an explicitly selected local corpus.
+        return await self.retrieve(question)
+
     def __init__(self, index, key, cache, ledger):
         super().__init__(index, key)
         self.cache, self.ledger = dict(cache), ledger
@@ -316,6 +320,42 @@ class EvaluationRetrieval(CourseRetrieval):
         )
         write(path, {"vector": vector, "question_sha256": key})
         return vector, usage
+
+    async def request_rerank(self, question, documents):
+        call_id = "rerank-" + str(uuid4())
+        # Voyage bills each query/document pair, including the repeated query.
+        pair_overhead = len(question.encode()) + 128
+        token_bound = sum(len(doc.encode()) + pair_overhead for doc in documents)
+        reserved = token_bound * 0.02 / 1e6
+        self.ledger.reserve(call_id, reserved)
+        try:
+            payload = await super().request_rerank(question, documents)
+        except Exception:
+            self.ledger.record(
+                call_id,
+                {
+                    "kind": "failed_rerank",
+                    "model": RERANK_MODEL,
+                    "usd": reserved,
+                    "cost_basis": "reserved_unknown_usage",
+                },
+            )
+            raise
+        usage = payload.get("usage") if isinstance(payload, dict) else None
+        cost = usage.get("cost") if isinstance(usage, dict) else None
+        if type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0:
+            raise RuntimeError("Rerank cost missing or invalid; keeping full reservation")
+        self.ledger.record(
+            call_id,
+            {
+                "kind": "rerank",
+                "model": RERANK_MODEL,
+                "usage": usage,
+                "usd": cost,
+                "cost_basis": "provider_reported",
+            },
+        )
+        return payload
 
 
 def credentials():

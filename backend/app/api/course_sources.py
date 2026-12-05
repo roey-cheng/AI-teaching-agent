@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 
 from app.api.dependencies import CurrentUser
 from app.core.async_work import complete_in_thread
+from app.services.course_materials import visible_materials
 
 router = APIRouter(prefix="/api/v1/course-sources")
 ROOT = Path(__file__).resolve().parents[3] / "data/course_materials"
@@ -37,16 +38,23 @@ def source_file(index, source: str, page: int):
     return path
 
 
-async def checked(request, source, page):
+async def checked(request, user, source, page):
     retrieval = getattr(request.app.state, "course_retrieval", None)
     if retrieval is None:
         raise HTTPException(503, "课件暂不可用")
-    return await complete_in_thread(lambda: source_file(retrieval.index, source, page))
+
+    def resolve():
+        grants = visible_materials(request.app.state.runtime.session_factory, int(user.user_id))
+        if (source, retrieval.index.source_versions.get(source)) not in grants:
+            raise HTTPException(404, "课件不存在")
+        return source_file(retrieval.index, source, page)
+
+    return await complete_in_thread(resolve)
 
 
 @router.get("/file")
 async def original(request: Request, user: CurrentUser, source: str, page: int = Query(ge=1)):
-    path = await checked(request, source, page)
+    path = await checked(request, user, source, page)
     return FileResponse(
         path,
         media_type="application/pdf"
@@ -60,7 +68,7 @@ async def original(request: Request, user: CurrentUser, source: str, page: int =
 
 @router.get("/view", response_class=HTMLResponse)
 async def view(request: Request, user: CurrentUser, source: str, page: int = Query(ge=1)):
-    path = await checked(request, source, page)
+    path = await checked(request, user, source, page)
     title = html.escape(f"{source} · 第 {page} 页")
     url = f"/api/v1/course-sources/file?source={quote(source, safe='')}&amp;page={page}#page={page}"
     body = (

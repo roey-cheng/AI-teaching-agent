@@ -163,6 +163,23 @@ class IndexTests(unittest.TestCase):
 
 
 class ProviderTests(unittest.IsolatedAsyncioTestCase):
+    async def test_live_acceptance_charges_rerank_and_enforces_cap_before_call(self):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch.object(acceptance, "OUTPUT", Path(temp)),
+            patch.object(CourseRetrieval, "request_rerank", new_callable=AsyncMock) as request,
+        ):
+            ledger = acceptance.Ledger()
+            service = acceptance.EvaluationRetrieval(MagicMock(), "unused", {}, ledger)
+            self.addAsyncCleanup(service.aclose)
+            request.return_value = {"results": [], "usage": {"cost": 0.000001}}
+            await service.request_rerank("table", ["addRow", "removeRow"])
+            self.assertAlmostEqual(ledger.spent, acceptance.PRIOR_SPEND + 0.000001)
+            self.assertFalse(ledger.pending)
+            with patch.object(acceptance, "CAP", ledger.spent), self.assertRaises(RuntimeError):
+                await service.request_rerank("table", ["addRow", "removeRow"])
+            request.assert_awaited_once()
+
     async def test_milvus_selection_requires_matching_local_course_metadata(self):
         with (
             patch.dict("os.environ", {"RAG_MILVUS_URI": "http://localhost:19530"}, clear=True),
@@ -170,35 +187,84 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         ):
             await open_course_retrieval()
 
-    async def service(self, payload, status=200):
+    async def service(self, payload, status=200, *, rerank_response=None):
         self.requests = []
 
         def handle(request):
             self.requests.append(request)
+            if request.url.path.endswith("/rerank"):
+                if isinstance(rerank_response, httpx.RequestError):
+                    raise rerank_response
+                self.assertIsNotNone(rerank_response, "Unexpected rerank request")
+                return rerank_response
             return httpx.Response(status, json=payload)
 
         client = httpx.AsyncClient(
             base_url="https://openrouter.ai/api/v1", transport=httpx.MockTransport(handle)
         )
         index = MagicMock()
-        index.context.return_value = {"status": "retrieved", "passages": [{"text": "evidence"}]}
+        index.search.return_value = [{"child_id": "a"}, {"child_id": "b"}]
+        index.resolver.children = {"a": {"text": "addRow"}, "b": {"text": "removeRow"}}
+        index.context_from_hits.side_effect = lambda hits: {
+            "status": "retrieved",
+            "passages": [hit["child_id"] for hit in hits],
+        }
         service = CourseRetrieval(index, "unused", client=client)
         self.addAsyncCleanup(service.aclose)
         return service
 
-    async def test_actual_provider_short_model_name_and_exact_input(self):
+    async def test_actual_provider_short_model_name_and_rerank_before_parent_selection(self):
         service = await self.service(
             {
                 "model": "text-embedding-3-large",
                 "data": [{"index": 0, "embedding": [1.0] * DIMENSIONS}],
                 "usage": {"cost": 0.00001},
-            }
+            },
+            rerank_response=httpx.Response(200, json={"results": [{"index": 1}, {"index": 0}]}),
         )
         result = await service.retrieve("表格の行を削除するには？")
         self.assertEqual(result["status"], "retrieved")
         self.assertEqual(str(self.requests[0].url), "https://openrouter.ai/api/v1/embeddings")
         self.assertEqual(json.loads(self.requests[0].content)["model"], MODEL)
         self.assertEqual(json.loads(self.requests[0].content)["input"], "表格の行を削除するには？")
+        self.assertEqual(len(self.requests), 2)
+        self.assertEqual(str(self.requests[1].url), "https://openrouter.ai/api/v1/rerank")
+        self.assertEqual(
+            json.loads(self.requests[1].content),
+            {
+                "model": "mongodb/rerank-3-lite",
+                "query": "表格の行を削除するには？",
+                "documents": ["addRow", "removeRow"],
+                "top_n": 2,
+            },
+        )
+        self.assertEqual(result["passages"], ["b", "a"])
+
+    async def test_rerank_failure_uses_original_order_without_retry(self):
+        for response in (
+            httpx.ReadTimeout("timeout"),
+            httpx.Response(429),
+            httpx.Response(200, text="invalid JSON"),
+            httpx.Response(200, json={"results": [{"index": 1}, {"index": 1}]}),
+            httpx.Response(200, json={"results": [{"index": 1}]}),
+            httpx.Response(200, json={"results": [{"index": -1}, {"index": 0}]}),
+            httpx.Response(200, json={"results": [{"index": True}, {"index": 0}]}),
+        ):
+            with self.subTest(response=response):
+                service = await self.service({}, rerank_response=response)
+                service.embed = AsyncMock(return_value=([1.0] * DIMENSIONS, {}))
+                result = await service.retrieve("delete row")
+                self.assertEqual(result["passages"], ["a", "b"])
+                self.assertEqual(len(self.requests), 1)
+
+    async def test_only_reranks_if_there_is_a_choice(self):
+        for ids in ([], ["a"]):
+            with self.subTest(ids=ids):
+                service = await self.service({})
+                service.embed = AsyncMock(return_value=([1.0] * DIMENSIONS, {}))
+                service.index.search.return_value = [{"child_id": id_} for id_ in ids]
+                self.assertEqual((await service.retrieve("delete row"))["passages"], ids)
+                self.assertEqual(self.requests, [])
 
     async def test_wrong_model_dimension_or_http_failure_never_reaches_index(self):
         for model, vector, status in (
@@ -211,7 +277,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
             )
             result = await service.retrieve("question")
             self.assertEqual(result["status"], "unavailable")
-            service.index.context.assert_not_called()
+            service.index.search.assert_not_called()
             self.assertEqual(len(self.requests), 1)  # No hidden paid retry.
 
     async def test_blank_question_does_not_call_provider(self):
@@ -240,7 +306,7 @@ class AgentRAGTests(unittest.IsolatedAsyncioTestCase):
     async def test_skill_read_and_course_retrieval_can_share_one_model_step(self):
         service = CourseRetrieval(MagicMock(), "unused")
         self.addAsyncCleanup(service.aclose)
-        service.retrieve = AsyncMock(return_value={"passages": []})
+        service.retrieve_for_chat = AsyncMock(return_value={"passages": []})
         response = answer(
             "",
             tool="read_file",
@@ -285,7 +351,7 @@ class AgentRAGTests(unittest.IsolatedAsyncioTestCase):
         service = CourseRetrieval(MagicMock(), "unused")
         self.addAsyncCleanup(service.aclose)
         service.embed = AsyncMock(return_value=([1.0] * DIMENSIONS, {"cost": 0}))
-        service.retrieve = AsyncMock(
+        service.retrieve_for_chat = AsyncMock(
             return_value={
                 "passages": [
                     {
@@ -332,12 +398,12 @@ class AgentRAGTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(rows[-1]["id"], "X05")
             self.assertEqual(rows[-1]["status"], "answered")
             self.assertIn("Explain abstract classes.", "\n".join(m.text for m in model._seen[0]))
-            self.assertEqual(service.retrieve.await_count, 1)
+            self.assertEqual(service.retrieve_for_chat.await_count, 1)
 
     async def test_real_graph_retrieves_again_on_next_turn_and_keeps_citations(self):
         service = CourseRetrieval(MagicMock(), "unused")
         self.addAsyncCleanup(service.aclose)
-        service.retrieve = AsyncMock(
+        service.retrieve_for_chat = AsyncMock(
             side_effect=[
                 {"passages": [{"text": "model.addRow(row)", "citation": "[course.pdf, p. 4]"}]},
                 {"passages": [{"text": "model.removeRow(row)", "citation": "[course.pdf, p. 5]"}]},
@@ -377,14 +443,14 @@ class AgentRAGTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(state.course_retrieval_count, 1)
                 self.assertIn(f"p. {page}]", result["messages"][-1].text)
                 validate_protocol(state.protocol_messages)
-            self.assertEqual(service.retrieve.await_count, 2)
+            self.assertEqual(service.retrieve_for_chat.await_count, 2)
             self.assertIn("retrieve_course_context", model._tools[0])
             self.assertTrue(any(isinstance(m, ToolMessage) for m in model._seen[-1]))
 
     async def test_third_retrieval_is_blocked(self):
         service = CourseRetrieval(MagicMock(), "unused")
         self.addAsyncCleanup(service.aclose)
-        service.retrieve = AsyncMock(return_value={"passages": []})
+        service.retrieve_for_chat = AsyncMock(return_value={"passages": []})
         model = MemoryModel(
             responses=[
                 *[
@@ -415,6 +481,6 @@ class AgentRAGTests(unittest.IsolatedAsyncioTestCase):
                 {"configurable": {"thread_id": "limit"}},
                 context=build_chat_run_dependencies(snapshot, state),
             )
-            self.assertEqual(service.retrieve.await_count, 2)
+            self.assertEqual(service.retrieve_for_chat.await_count, 2)
             self.assertIn("limit_reached", state.protocol_messages[-2].text)
             validate_protocol(state.protocol_messages)

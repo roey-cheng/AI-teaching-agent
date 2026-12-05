@@ -113,6 +113,8 @@ class ChatExecutionTest(unittest.IsolatedAsyncioTestCase):
         owner = self
 
         class FakeAttemptState:
+            screenshot = None
+
             def __init__(self, accepted, *args):
                 self.accepted = accepted
                 self.protocol_messages = []

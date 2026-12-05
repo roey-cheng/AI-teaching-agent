@@ -141,6 +141,23 @@ class MessageRequestTest(unittest.TestCase):
                     {"client_message_key": CLIENT_KEY, "content": bad}
                 )
 
+    def test_screenshot_requires_consent_and_a_decodable_jpeg(self):
+        import base64
+        from io import BytesIO
+
+        from PIL import Image
+
+        buffer = BytesIO()
+        Image.new("RGB", (16, 16)).save(buffer, "JPEG")
+        payload = {"content": "Look", "client_message_key": CLIENT_KEY,
+                   "image_base64": base64.b64encode(buffer.getvalue()).decode()}
+        with self.assertRaises(ValidationError):
+            SendMessageRequest.model_validate(payload)
+        SendMessageRequest.model_validate(payload | {"vision_consent": True})
+        for raw in ("not base64", "YWJj"):
+            with self.assertRaises(ValidationError):
+                SendMessageRequest.model_validate(payload | {"vision_consent": True, "image_base64": raw})
+
     def test_requests_reject_context_and_legacy_retry_fields(self):
         for field in ("user_id", "session_id", "model", "tools", "api_key", "messages", "memory"):
             with self.subTest(field=field), self.assertRaises(ValidationError):
