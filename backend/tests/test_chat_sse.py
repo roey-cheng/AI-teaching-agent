@@ -258,12 +258,12 @@ class ChatHTTPTest(unittest.TestCase):
                 self.post(self.retry_path, json={"failed_attempt_id": "bad"}).status_code, 422
             )
             self.assertEqual(self.post(self.send_path.replace("42", "0")).status_code, 422)
-            response = self.client.post(
-                self.send_path,
-                content="x" * 262145,
-                headers={**self.headers, "Content-Type": "application/json"},
-            )
-            self.assertEqual(response.status_code, 413)
+            for path, max_bytes in ((self.send_path, 262144 + 1398104), (self.retry_path, 262144)):
+                response = self.client.post(
+                    path, content="x" * (max_bytes + 1),
+                    headers={**self.headers, "Content-Type": "application/json"},
+                )
+                self.assertEqual(response.status_code, 413)
             self.auth.side_effect = errors.AuthenticationRequiredError()
             self.assertEqual(self.post().status_code, 401)
             self.assertEqual(

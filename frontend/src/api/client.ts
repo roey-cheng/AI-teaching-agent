@@ -33,6 +33,9 @@ export class ApiError extends Error {
 }
 
 const zhErrorMessages: Record<string, string> = {
+  STUDENT_ACCOUNT_NOT_FOUND: '未找到这个邮箱对应的有效账号，请确认学生已注册。',
+  ALREADY_COURSE_TEACHER: '此账号已是本课程的教师。',
+  COURSE_TEACHER_REQUIRED: '需要教师身份才能创建课程。',
   AUTHENTICATION_REQUIRED: '登录状态已失效，请重新登录。',
   UNAUTHENTICATED: '登录状态已失效，请重新登录。',
   INVALID_CREDENTIALS: '邮箱或密码不正确。',
@@ -43,6 +46,10 @@ const zhErrorMessages: Record<string, string> = {
   TURNSTILE_UNAVAILABLE: '人机验证服务暂时不可用，请稍后再试。',
   TRUSTED_PROXY_REQUIRED: '请通过网站页面访问此服务。',
   SERVICE_UNAVAILABLE: '服务暂时不可用，请稍后再试。',
+  JAVA_SANDBOX_UNAVAILABLE: '云端 Java 判题服务尚未就绪，请联系老师。',
+  SANDBOX_QUEUE_FULL: '判题队列已满，请稍后重新提交。',
+  SANDBOX_BUSY: '练习环境正在执行其他程序，请稍后再试。',
+  SANDBOX_UNAVAILABLE: '暂时无法连接练习环境，请稍后再试。',
   LOGIN_UNAVAILABLE: '暂时无法登录，请稍后再试。',
   AUTHENTICATION_UNAVAILABLE: '暂时无法检查登录状态，请稍后再试。',
   SESSION_BUSY: '这个对话仍在生成回答，请稍等。',
@@ -65,6 +72,10 @@ const zhErrorMessages: Record<string, string> = {
 }
 
 const enErrorMessages: Record<string, string> = {
+  JAVA_SANDBOX_UNAVAILABLE: 'The Java sandbox is unavailable. Contact your teacher.',
+  STUDENT_ACCOUNT_NOT_FOUND: 'No active account matches this email. Check that the student has registered.',
+  ALREADY_COURSE_TEACHER: 'This account already teaches this course.',
+  COURSE_TEACHER_REQUIRED: 'Only teachers can create courses.',
   AUTHENTICATION_REQUIRED: 'Your session has expired. Please log in again.',
   UNAUTHENTICATED: 'Your session has expired. Please log in again.',
   INVALID_CREDENTIALS: 'The email or password is incorrect.',
@@ -75,6 +86,9 @@ const enErrorMessages: Record<string, string> = {
   TURNSTILE_UNAVAILABLE: 'Human verification is temporarily unavailable.',
   TRUSTED_PROXY_REQUIRED: 'Access this service through the website.',
   SERVICE_UNAVAILABLE: 'The service is temporarily unavailable.',
+  SANDBOX_QUEUE_FULL: 'The grading queue is full. Please submit again shortly.',
+  SANDBOX_BUSY: 'The exercise runner is busy. Please try again shortly.',
+  SANDBOX_UNAVAILABLE: 'The exercise runner is unavailable. Please try again shortly.',
   LOGIN_UNAVAILABLE: 'Login is temporarily unavailable. Please try again.',
   AUTHENTICATION_UNAVAILABLE: 'Unable to check your session. Please try again.',
   SESSION_BUSY: 'This chat is still generating a response.',
@@ -131,7 +145,7 @@ async function apiError(response: Response): Promise<ApiError> {
   return error
 }
 
-async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(path, {
     ...init,
     credentials: 'same-origin',

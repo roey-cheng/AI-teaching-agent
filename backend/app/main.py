@@ -16,6 +16,7 @@ from app.api.accounts import router as accounts_router
 from app.api.chat_messages import router as messages_router
 from app.api.chat_sessions import router as sessions_router
 from app.api.course_sources import router as course_sources_router
+from app.api.coursework import router as coursework_router
 from app.api.errors import RequestContextMiddleware, install_error_handlers
 from app.api.memory import router as memory_router
 from app.api.security import AccountRateLimiter
@@ -27,6 +28,7 @@ from app.db.checkpoints import open_checkpoint_saver
 from app.db.engine import build_database_engine
 from app.db.runtime_guard import DatabaseRuntimeLockError
 from app.services.errors import StartupCleanupError
+from app.services.python_sandbox import SandboxQueue
 from app.services.turnstile import TurnstileVerifier, TurnstileVerifierProtocol
 
 logger = logging.getLogger(__name__)
@@ -61,6 +63,7 @@ def create_app(
             http_settings if http_settings is not None else HTTPSettings.from_sources()
         )
         application.state.account_limiter = AccountRateLimiter()
+        application.state.sandbox_queue = SandboxQueue()
         application.state.turnstile_verifier = turnstile_verifier or TurnstileVerifier(
             load_turnstile_settings()
         )
@@ -159,6 +162,7 @@ def create_app(
     application.include_router(sessions_router)
     application.include_router(messages_router)
     application.include_router(memory_router)
+    application.include_router(coursework_router)
 
     @application.get("/health")
     def health() -> dict[str, str]:

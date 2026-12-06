@@ -2,6 +2,8 @@
 
 from fastapi import APIRouter, Request, Response
 
+from app.api.errors import APIError
+from app.services.chat_image import owned_image
 from app.api.dependencies import CurrentUser
 from app.api.security import ResourceRoute
 from app.core.async_work import complete_in_thread
@@ -44,6 +46,20 @@ async def reasoning(
     return await complete_in_thread(
         lambda: get_message_reasoning(user, session_id, message_id, factory)
     )
+
+
+@router.get("/{session_id}/messages/{message_id}/image", response_class=Response)
+async def message_image(session_id: DatabaseID, message_id: DatabaseID, request: Request, user: CurrentUser):
+    def load():
+        with request.app.state.runtime.session_factory() as session:
+            return owned_image(session, user.user_id, session_id, message_id)
+
+    data = await complete_in_thread(load)
+    if data is None:
+        raise APIError(404, "IMAGE_NOT_FOUND", "Screenshot not found.")
+    return Response(data, media_type="image/jpeg", headers={
+        "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+    })
 
 
 @router.post("", response_model=SessionResponse, status_code=201)

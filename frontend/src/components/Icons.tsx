@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react'
 
 type IconName =
+  | 'image'
   | 'brain'
   | 'chat'
   | 'check'
@@ -17,6 +18,7 @@ type IconName =
   | 'user'
 
 const paths: Record<IconName, React.ReactNode> = {
+  image: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 2 4-5 5 6"/></>,
   brain: <><path d="M9.5 4.5A3.5 3.5 0 0 0 6 8v.2A3.2 3.2 0 0 0 4 11a3 3 0 0 0 2 2.83V15a3 3 0 0 0 3.5 2.96"/><path d="M14.5 4.5A3.5 3.5 0 0 1 18 8v.2a3.2 3.2 0 0 1 2 2.8 3 3 0 0 1-2 2.83V15a3 3 0 0 1-3.5 2.96M12 4v16M8 9.5c1 0 2 .5 2 1.5M16 9.5c-1 0-2 .5-2 1.5M8.5 15.5c.8 0 1.5-.3 1.5-1M15.5 15.5c-.8 0-1.5-.3-1.5-1"/></>,
   chat: <path d="M21 12a8 8 0 0 1-8 8H6l-4 2 1.4-4.2A9 9 0 1 1 21 12Z" />,
   check: <path d="m5 12 4 4L19 6" />,

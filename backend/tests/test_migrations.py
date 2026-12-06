@@ -24,7 +24,7 @@ from testing_support import require_value
 BACKEND = Path(__file__).resolve().parents[1]
 INITIAL_REVISION = "20260925_0001"
 RUNTIME_REVISION = "20261012_0003"
-HEAD_REVISION = "20261025_0005"
+HEAD_REVISION = "20261206_0010"
 
 
 def make_config(output=None):
@@ -53,14 +53,23 @@ class MigrationTest(unittest.TestCase):
         self.script = ScriptDirectory.from_config(make_config())
         self.revision = self.script.get_revision(INITIAL_REVISION).module
         self.runtime_revision = self.script.get_revision(RUNTIME_REVISION).module
+        self.coursework_revision = self.script.get_revision("20261205_0006").module
+        self.language_revision = self.script.get_revision('20261205_0007').module
+        self.fragment_revision = self.script.get_revision("20261205_0008").module
+        self.image_revision = self.script.get_revision("20261206_0009").module
         self.head_revision = self.script.get_revision(HEAD_REVISION).module
+        self.checkpoint_revision = self.script.get_revision("20261025_0005").module
         self.topic_revision = self.script.get_revision("20261025_0004").module
         self.quota_revision = self.script.get_revision("20261012_0002").module
 
     def test_linear_revision_chain_and_no_live_model_imports(self):
         self.assertEqual(self.script.get_heads(), [HEAD_REVISION])
         self.assertIsNone(self.revision.down_revision)
-        self.assertEqual(self.head_revision.down_revision, "20261025_0004")
+        self.assertEqual(self.language_revision.down_revision, '20261205_0006')
+        self.assertEqual(self.fragment_revision.down_revision, '20261205_0007')
+        self.assertEqual(self.image_revision.down_revision, '20261205_0008')
+        self.assertEqual(self.head_revision.down_revision, '20261206_0009')
+        self.assertEqual(self.checkpoint_revision.down_revision, "20261025_0004")
         self.assertEqual(self.topic_revision.down_revision, RUNTIME_REVISION)
         self.assertEqual(self.quota_revision.down_revision, INITIAL_REVISION)
         for revision in (
@@ -68,6 +77,11 @@ class MigrationTest(unittest.TestCase):
             self.quota_revision,
             self.runtime_revision,
             self.topic_revision,
+            self.checkpoint_revision,
+            self.coursework_revision,
+            self.language_revision,
+            self.fragment_revision,
+            self.image_revision,
             self.head_revision,
         ):
             source = Path(require_value(revision.__file__)).read_text()
@@ -98,6 +112,11 @@ class MigrationTest(unittest.TestCase):
             self.quota_revision,
             self.runtime_revision,
             self.topic_revision,
+            self.checkpoint_revision,
+            self.coursework_revision,
+            self.language_revision,
+            self.fragment_revision,
+            self.image_revision,
             self.head_revision,
         ):
             offline = (
@@ -107,6 +126,7 @@ class MigrationTest(unittest.TestCase):
             )
             with (
                 offline,
+                patch.object(revision.op, "add_column", side_effect=lambda table, col: metadata.tables[table].append_column(col)),
                 patch.object(revision.op, "create_table", side_effect=create_table),
                 patch.object(revision.op, "create_index", side_effect=create_index),
                 patch.object(revision.op, "execute"),
@@ -114,7 +134,7 @@ class MigrationTest(unittest.TestCase):
                 revision.upgrade()
 
         self.assertEqual(set(metadata.tables), set(Base.metadata.tables))
-        self.assertEqual(len(created), 13)
+        self.assertEqual(len(created), 21)
         for name, table in metadata.tables.items():
             model = Base.metadata.tables[name]
             with self.subTest(table=name):
@@ -166,7 +186,7 @@ class MigrationTest(unittest.TestCase):
         sql = output.getvalue()
         for name in Base.metadata.tables:
             self.assertEqual(sql.count(f"CREATE TABLE {name} ("), 1)
-        self.assertEqual(sql.count("CREATE TABLE "), 14)
+        self.assertEqual(sql.count("CREATE TABLE "), 22)
         for expected in (
             "CREATE TABLE alembic_version",
             "INSERT INTO alembic_version",
@@ -211,7 +231,7 @@ class MigrationTest(unittest.TestCase):
 
     def test_checkpoint_downgrade_requires_explicit_data_preservation_plan(self):
         with self.assertRaisesRegex(RuntimeError, "backup/rollback"):
-            self.head_revision.downgrade()
+            self.checkpoint_revision.downgrade()
 
     def test_initial_upgrade_refuses_existing_tables_or_views_before_ddl(self):
         for kind in ("get_table_names", "get_view_names"):

@@ -4,7 +4,7 @@
 
 当前开发环境采用 **Mac 编辑、华硕 WSL 运行**，启动、同步与测试以
 [Mac/WSL 开发说明](docs/mac-wsl-development.md)为准。
-课件 RAG 使用 Milvus 或 NumPy 检索子块，按命中顺序回取父块，并为教学 Agent 提供文件及页码引用。
+课件 RAG 使用 Milvus 或 NumPy 检索子块，经 Voyage rerank-3-lite 重排后回取父块，并为教学 Agent 提供文件及页码引用。
 当前索引为严格可用的 1612 个子块、605 个父块；仍有隔离内容。
 配置与数据边界见 [RAG 运行说明](docs/rag-runtime.md)。验收记录保存在本地
 `data/course_imports/rag-acceptance-20261124/report.md`，不随代码提交。
@@ -65,6 +65,30 @@ uv run python -m app.cli.chat
 前后端已可分别启动，前端通过开发代理访问后端。已通过前端 SSE 分片测试、TypeScript 检查、生产打包、依赖审计，并在 Chrome 实际确认后端未登录响应会进入登录/注册页。用户已报告 Python 数据库检查成功；2026-09-24 已通过 Deep Agents → DeepSeek 的独立真实流式检查。为避免擅自消耗模型余额，本轮没有从网页发送真实模型问题；完整人工验收步骤见[前端说明](frontend/README.md)。
 
 终端探针和正式聊天执行器均支持可选 LangSmith tracing（默认关闭）：配置方法和代码位置见[LangSmith 执行跟踪](backend/README.md#langsmith-执行跟踪可选)。未发送真实 trace 验证；网页会展示后端公开的进度与思考事件，但不会展示 LangSmith 后台页面。
+
+### 首位教师与课程课件
+
+先让教师通过网站注册账号。管理员在后端服务器进入 `backend` 目录，以 Linux root 身份加载本部署的数据库环境变量，执行一次初始化。邮箱和课名替换为实际值。
+
+```sh
+.venv/bin/python -m app.db.course_admin bootstrap --email teacher@school.edu --title "Object Oriented Software Development"
+```
+
+命令输出课程 ID。同一邮箱和课名可以安全重试。教师此后可登录教师端建课、添加学生和布置作业。
+
+管理员使用课程 ID 和原始 PDF 或 PPTX 的路径绑定课件。请先执行常规数据库迁移。示例中的文件应已导入检索索引，并保存在项目的 `data/course_materials` 中。
+
+```sh
+.venv/bin/python -m app.db.course_admin bind-files --course-id 2 "../data/course_materials/Lecture 01.pdf"
+```
+
+AI 检索、引用预览和原文件下载都按课程成员和文件版本授权。文件内容更新后，重新导入索引并绑定新版。作业对话只检索当前课程，普通对话可检索该用户加入的课程。
+
+### 作业判题并发
+
+教学后端按整次预检或提交排队，同一份答案的用例依次运行。学生提交和 AI 试运行共用三个执行位，另有最多 64 个等待位置。学生页面会显示等待状态，有空位后自动判题。队列属于当前后端进程，服务重启会中断等待中的请求。
+
+ECS 上的 `tools/lab_sandbox/server.py` 也必须更新到三路并发版本；仅更新网站时，旧运行器仍会对重叠请求返回“忙”。每个用例继续使用独立的 systemd 单元和原有资源限制。
 
 ## 启动网页
 

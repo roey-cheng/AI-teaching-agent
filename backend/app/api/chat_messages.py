@@ -1,12 +1,14 @@
 """发送与失败重试两个 POST：复用同一个执行器生命周期和 SSE 传输层。"""
 
 from dataclasses import dataclass
+from functools import partial
 
 from fastapi import APIRouter, Request, Response
 
 from app.agent.input_policy import AgentInputPolicy, policy_for_model
 from app.api.dependencies import CurrentUser
 from app.api.errors import APIError
+from app.api.coursework import execute_chat_example
 from app.api.security import ChatStreamRoute
 from app.api.sse import ChatStreamResponse
 from app.core.async_work import complete_in_thread
@@ -87,6 +89,7 @@ def response_for(request: Request, user, session_id, body, *, message_id=None):
                 on_event=on_event,
                 quota=runtime.quota,
                 session_graph_cache=runtime.session_graph_cache,
+                sandbox_runner=partial(execute_chat_example, request, user, int(session_id)),
             )
         return await execute_chat_retry(
             user,
@@ -102,6 +105,7 @@ def response_for(request: Request, user, session_id, body, *, message_id=None):
             on_event=on_event,
             quota=runtime.quota,
             session_graph_cache=runtime.session_graph_cache,
+            sandbox_runner=partial(execute_chat_example, request, user, int(session_id)),
         )
 
     return ChatStreamResponse(

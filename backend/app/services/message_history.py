@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.agent.output import displayed_answer
 from app.models import ChatSession, Message
 from app.schemas import (
     AssistantMessageResponse,
@@ -52,7 +53,8 @@ def _assemble_history(
     items = []
     for message in messages:
         if message.role == "ASSISTANT":
-            items.append(AssistantMessageResponse.model_validate(message))
+            answer = AssistantMessageResponse.model_validate(message)
+            items.append(answer.model_copy(update={"content": displayed_answer(answer.content)}))
         elif message.role == "USER":
             error = None
             if message.generation_status == "FAILED":
@@ -73,6 +75,7 @@ def _assemble_history(
                         "message_id": message.message_id,
                         "role": "USER",
                         "content": message.content,
+                        "has_image": bool(message.has_image),
                         "in_reply_to_message_id": None,
                         "created_at": message.created_at,
                         "generation": GenerationResponse.model_validate(

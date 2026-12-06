@@ -84,9 +84,10 @@ def check_origin(request: Request) -> None:
         raise APIError(403, "ORIGIN_NOT_ALLOWED", "Request origin is not allowed.")
 
 
-def reject_query_parameters(request: Request) -> None:
-    if request.query_params:
-        raise APIError(422, "VALIDATION_ERROR", "Query parameters are not accepted here.")
+def reject_query_parameters(request: Request, allowed: frozenset[str] = frozenset()) -> None:
+    params = request.query_params
+    if any(name not in allowed for name in params) or len(params.multi_items()) != len(params):
+        raise APIError(422, "VALIDATION_ERROR", "Unexpected or repeated query parameter.")
 
 
 def require_json(request: Request) -> None:
@@ -143,9 +144,11 @@ class ResourceRoute(APIRoute):
     """会话、历史与记忆接口边界；认证另由共享依赖执行。"""
 
     max_body_bytes = 16384
+    allowed_query_names: frozenset[str] = frozenset()
 
     def get_route_handler(self):
         original = super().get_route_handler()
+        allowed = self.allowed_query_names.intersection(p.alias for p in self.dependant.query_params)
 
         async def guarded(request: Request):
             request.state.client_ip = trusted_client_ip(request)
@@ -153,7 +156,7 @@ class ResourceRoute(APIRoute):
             if write:
                 check_origin(request)
                 require_json(request)
-            reject_query_parameters(request)
+            reject_query_parameters(request, allowed)
             await read_small_body(request, allow_body=write, max_bytes=self.max_body_bytes)
             return await original(request)
 
@@ -161,5 +164,10 @@ class ResourceRoute(APIRoute):
 
 
 class ChatStreamRoute(ResourceRoute):
-    # 20,000 字符即使用 JSON 的代理对转义也能装下；Schema 仍检查字符数。
     max_body_bytes = 262144
+
+    def get_route_handler(self):
+        # Keep the existing retry limit; only a new message may contain an encoded screenshot.
+        if self.path.endswith("/messages"):
+            self.max_body_bytes = 262144 + 1398104
+        return super().get_route_handler()

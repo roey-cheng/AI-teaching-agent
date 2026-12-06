@@ -70,7 +70,7 @@ class MemoryConflict(Exception):
 def check_and_bump_revisions(session, user_id, keys, source_ids, expected):
     control_lock(session)
     for key in sorted(keys):
-        row = session.get(MemoryTopicRevision, (user_id, key))
+        row = session.get(MemoryTopicRevision, (user_id, key), with_for_update=True, populate_existing=True)
         actual = row.revision if row else 0
         source_id = source_ids[key]
         if actual != expected.get(key, (0, 0))[0]:

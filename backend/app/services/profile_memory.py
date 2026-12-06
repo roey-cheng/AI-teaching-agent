@@ -5,12 +5,13 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.agent.profile_store import ProfileStore, save_profile_files
-from app.models import MemoryWriteReceipt, Message
+from app.models import AgentMemory, MemoryWriteReceipt, Message
+from app.agent.memory_delete import deletion_topic
 from app.models.agent_memory import MEMORY_TOPIC_TYPES
 from app.schemas import MemoryListResponse, MemoryResponse, UserResponse
 from app.services.errors import MemoryUnavailableError
@@ -89,6 +90,7 @@ def save_profile_facts(
     registry: GenerationRegistry,
     *,
     expected_revisions: dict | None = None,
+    delete_key: str | None = None,
 ) -> MemorySaveResult:
     """在有效生成的作用域内保存审核后的摘要；只返回本次涉及的记忆。
 
@@ -99,8 +101,10 @@ def save_profile_facts(
     异步工具在线程中调用整个函数，取消后不再启动新写入，并等待在途事务结束。
     """
     # 全批次先校验；不要写到一半才发现后面的主题或摘要无效。
-    checked = _facts_adapter.validate_python(facts, strict=True)
-    keys = [fact.memory_key for fact in checked]
+    if delete_key is not None and (delete_key not in MEMORY_TOPIC_TYPES or facts or expected_revisions is None):
+        raise ValueError("A deletion requires one named topic and its observed revision")
+    checked = [] if delete_key else _facts_adapter.validate_python(facts, strict=True)
+    keys = [delete_key] if delete_key else [fact.memory_key for fact in checked]
     if len(set(keys)) != len(keys):
         raise ValueError("Each memory topic may appear only once per save")
     if accepted.admission_snapshot.session_id != accepted.session_id:
@@ -140,12 +144,16 @@ def save_profile_facts(
                 # The parent question row is already locked. This lookup and the
                 # insert below therefore share the same serialization boundary,
                 # including retries that have a new attempt_id but the same ID.
+                if delete_key and deletion_topic(question.content) != delete_key:
+                    raise ValueError("Deletion must match the authenticated user's original request")
                 receipt = session.get(MemoryWriteReceipt, question.message_id)
                 replayed = receipt is not None
                 if receipt is not None:
                     if receipt.user_id != user_id:
                         raise ValueError("Memory receipt ownership mismatch")
-                    confirmed = _facts_adapter.validate_python(receipt.facts, strict=True)
+                    if delete_key and receipt.facts != [{"deleted_topic": delete_key}]:
+                        raise ValueError("Mismatched deletion receipt")
+                    confirmed = [] if delete_key else _facts_adapter.validate_python(receipt.facts, strict=True)
                     if len({fact.memory_key for fact in confirmed}) != len(confirmed):
                         raise ValueError("Invalid memory receipt")
                 else:
@@ -161,12 +169,17 @@ def save_profile_facts(
                             {key: question.message_id for key in keys},
                             expected_revisions,
                         )
-                    save_profile_files(session, user_id, confirmed, now)
+                    if delete_key:
+                        session.execute(delete(AgentMemory).where(
+                            AgentMemory.user_id == user_id, AgentMemory.memory_key == delete_key
+                        ))
+                    else:
+                        save_profile_files(session, user_id, confirmed, now)
                     session.add(
                         MemoryWriteReceipt(
                             question_id=question.message_id,
                             user_id=user_id,
-                            facts=[fact.model_dump() for fact in confirmed],
+                            facts=([{"deleted_topic": delete_key}] if delete_key else [fact.model_dump() for fact in confirmed]),
                             created_at=now,
                         )
                     )

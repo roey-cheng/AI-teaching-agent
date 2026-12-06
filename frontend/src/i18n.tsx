@@ -5,12 +5,12 @@ export type Language = 'zh' | 'en'
 
 const messages = {
   zh: {
-    login: '登录', register: '注册', welcomeBack: '欢迎回来', loginSubtitle: '继续上一次没有聊完的话题。',
-    createSpace: '创建你的学习空间', registerSubtitle: '只需要一分钟，就可以开始对话。',
+    login: '登录', register: '注册', welcomeBack: '欢迎回来', loginSubtitle: '登录后可查看课程作业和判题结果。',
+    createSpace: '创建你的学习空间', registerSubtitle: '注册后，老师可以将作业分配给你。',
     displayName: '昵称', namePlaceholder: '希望我们怎么称呼你？', email: '邮箱', password: '密码',
     emailPlaceholder: 'you@example.com', passwordPlaceholder: '输入你的密码', newPasswordPlaceholder: '至少 8 个字符',
     pleaseWait: '请稍等…', registerAndEnter: '注册并进入', noAccount: '还没有账号？', hasAccount: '已经有账号了？',
-    registerNow: '立即注册', goLogin: '去登录', authTagline: '会记住你的学习目标与讲解偏好',
+    registerNow: '立即注册', goLogin: '去登录', authTagline: '编程作业与在线判题',
     turnstileRequired: '请先完成人机验证。',
     newChat: '新对话', recentChats: '最近对话', noChats: '你的对话会出现在这里。',
     profileMemory: 'Profile Memory', logout: '退出登录', closeSidebar: '关闭侧栏', rename: '重命名',
@@ -29,7 +29,7 @@ const messages = {
     sendMessage: '发送消息', composerHint: 'Enter 发送 · Shift + Enter 换行　AI 可能会犯错，请核对重要信息。',
     contextReady: '上下文已准备', agentRunning: 'Agent 正在工作', thinking: '正在思考', answering: '正在组织回答',
     saving: '正在保存对话', memoryChecking: '正在检查个人记忆', memorySaving: '正在保存新记忆',
-    memorySaved: '已更新个人记忆', memorySkipped: '无需更新记忆', memoryUnavailable: '记忆暂时不可用',
+    javaSandboxExecuted: '已在云端沙箱执行 Java 判题', pythonSandboxExecuted: '已在云端沙箱运行 Python', memorySaved: '已更新个人记忆', memorySkipped: '无需更新记忆', memoryUnavailable: '记忆暂时不可用',
     memoryIntro: '你在聊天中提到的长期学习目标和偏好会自动记在这里，换个对话也能沿用。如果某条不想保存，可以在那条消息里说“这条不要记”。',
     loadingMemory: '正在读取记忆…', noMemory: '还没有保存的记忆',
     noMemoryHint: '在聊天中告诉我你的学习目标、背景或回答偏好，它们会在这里出现。',
@@ -40,12 +40,12 @@ const messages = {
     accountActions: '账号操作', closeNotice: '关闭提示',
   },
   en: {
-    login: 'Log in', register: 'Sign up', welcomeBack: 'Welcome back', loginSubtitle: 'Continue where you left off.',
-    createSpace: 'Create your learning space', registerSubtitle: 'Start your first conversation in a minute.',
+    login: 'Log in', register: 'Sign up', welcomeBack: 'Welcome back', loginSubtitle: 'Sign in to view your assignments and grading results.',
+    createSpace: 'Create your learning space', registerSubtitle: 'Create an account so your teacher can assign you work.',
     displayName: 'Display name', namePlaceholder: 'What should we call you?', email: 'Email', password: 'Password',
     emailPlaceholder: 'you@example.com', passwordPlaceholder: 'Enter your password', newPasswordPlaceholder: 'At least 8 characters',
     pleaseWait: 'Please wait…', registerAndEnter: 'Sign up and continue', noAccount: 'New to Mentor?', hasAccount: 'Already have an account?',
-    registerNow: 'Create an account', goLogin: 'Log in', authTagline: 'Remembers your goals and explanation preferences',
+    registerNow: 'Create an account', goLogin: 'Log in', authTagline: 'Programming assignments and online grading',
     turnstileRequired: 'Complete the human verification first.',
     newChat: 'New chat', recentChats: 'Recent chats', noChats: 'Your conversations will appear here.',
     profileMemory: 'Profile Memory', logout: 'Log out', closeSidebar: 'Close sidebar', rename: 'Rename',
@@ -64,7 +64,7 @@ const messages = {
     sendMessage: 'Send message', composerHint: 'Enter to send · Shift + Enter for a new line　AI can make mistakes. Check important information.',
     contextReady: 'Context is ready', agentRunning: 'Agent is working', thinking: 'Thinking', answering: 'Writing the answer',
     saving: 'Saving conversation', memoryChecking: 'Checking profile memory', memorySaving: 'Saving new memory',
-    memorySaved: 'Profile memory updated', memorySkipped: 'No memory update needed', memoryUnavailable: 'Memory is temporarily unavailable',
+    javaSandboxExecuted: 'Java sandbox returned a result', pythonSandboxExecuted: 'Ran Python in the cloud sandbox', memorySaved: 'Profile memory updated', memorySkipped: 'No memory update needed', memoryUnavailable: 'Memory is temporarily unavailable',
     memoryIntro: 'Lasting learning goals and preferences you share in chat are saved here automatically and carry across conversations. To keep a detail out of memory, say “don’t save this” in that message.',
     loadingMemory: 'Loading memory…', noMemory: 'No saved memories yet',
     noMemoryHint: 'Share your goals, background, or response preferences in chat and they may appear here.',
@@ -96,6 +96,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, updateLanguage] = useState<Language>(initialLanguage)
 
   useEffect(() => {
+    document.title = language === 'zh' ? 'Mentor · 编程作业平台' : 'Mentor · Programming assignments'
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
   }, [language])
 

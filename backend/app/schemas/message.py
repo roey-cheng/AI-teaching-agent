@@ -15,6 +15,19 @@ class SendMessageRequest(BaseModel):
     client_message_key: UUIDString
     content: str = Field(min_length=1, max_length=20000)
 
+    image_base64: str | None = Field(default=None, max_length=1398104, repr=False)
+    vision_consent: bool = False
+
+    @model_validator(mode="after")
+    def check_screenshot(self) -> Self:
+        if self.vision_consent != (self.image_base64 is not None):
+            raise ValueError("Screenshot processing requires explicit consent.")
+        if self.image_base64 is not None:
+            from app.services.chat_image import validate_screenshot
+
+            validate_screenshot(self.image_base64)
+        return self
+
     @field_validator("content")
     @classmethod
     def reject_blank_content(cls, value: str) -> str:
@@ -79,6 +92,7 @@ class UserMessageResponse(_MessageOutput):
 
     message_id: DatabaseID
     role: Literal["USER"]
+    has_image: bool = False
     content: str = Field(min_length=1, max_length=20000)
     in_reply_to_message_id: None
     created_at: UTCDateTime

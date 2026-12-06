@@ -13,6 +13,9 @@ type Props = {
   open: boolean
   disabled: boolean
   onClose: () => void
+  onAssistant: () => void
+  onCoursework: () => void
+  courseworkOpen: boolean
   onCreate: () => void
   onSelect: (sessionId: string) => void
   onRename: (sessionId: string, title: string) => Promise<void>
@@ -21,7 +24,7 @@ type Props = {
 }
 
 export function Sidebar(props: Props) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [editingId, setEditingId] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const editRef = useRef<HTMLInputElement>(null)
@@ -45,16 +48,25 @@ export function Sidebar(props: Props) {
   return (
     <>
       <div className={`sidebar-backdrop ${props.open ? 'visible' : ''}`} onClick={props.onClose} />
-      <aside className={`sidebar ${props.open ? 'open' : ''}`} aria-label={t('recentChats')}>
+      <aside className={`sidebar ${props.open ? 'open' : ''}`} aria-label={language === 'zh' ? '主导航' : 'Main navigation'}>
         <div className="sidebar-top">
           <div className="brand"><span className="brand-mark"><Icon name="sparkle" /></span><span>Mentor</span></div>
           <button aria-label={t('closeSidebar')} className="icon-button mobile-only" onClick={props.onClose} type="button"><Icon name="close" /></button>
         </div>
 
+        <nav className="platform-nav" aria-label={language === 'zh' ? '工作区' : 'Workspace'}>
+          <button className="sidebar-action" type="button" aria-current={props.courseworkOpen ? 'page' : undefined} disabled={props.disabled} onClick={props.onCoursework}>
+            <Icon name="edit" /><span>{language === 'zh' ? '课程作业' : 'Coursework'}</span>
+          </button>
+          <button className="sidebar-action" type="button" aria-current={props.courseworkOpen ? undefined : 'page'} onClick={props.onAssistant}>
+            <Icon name="chat" /><span>{language === 'zh' ? 'AI 助手' : 'AI assistant'}</span>
+          </button>
+        </nav>
+
+        {!props.courseworkOpen && <>
         <button className="new-chat-button" disabled={props.disabled} onClick={props.onCreate} type="button">
           <Icon name="plus" /><span>{t('newChat')}</span>
         </button>
-
         <nav className="session-nav" aria-label={t('recentChats')}>
           <p className="nav-label">{t('recentChats')}</p>
           {props.sessions.length === 0 ? (
@@ -93,6 +105,7 @@ export function Sidebar(props: Props) {
             </ul>
           )}
         </nav>
+        </>}
 
         <div className="sidebar-footer">
           <div className="sidebar-language"><LanguageToggle compact /></div>

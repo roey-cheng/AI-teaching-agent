@@ -29,12 +29,14 @@ from app.agent.profile_memory_tool import contains_sensitive_memory, is_explicit
 from app.agent.profile_store import PROFILE_FACTS_PATH, render_profile_facts
 from app.agent.run_context import build_chat_run_dependencies
 from app.agent.teaching_skill import TEACHING_SKILL_PATH, load_teaching_skill
+from app.api.errors import APIError
 from app.core.config import MemorySettings, TracingSettings
 from app.services.agent_input import InputMessage
 from app.services.errors import ContextTooLargeError
 from app.services.memory_tasks import ClaimedConsolidationJob
 from app.services.message_submission import AcceptedMessage
 from app.services.profile_memory import MemorySaveResult
+from app.services.python_sandbox import Result
 from testing_support import make_runtime
 
 
@@ -139,6 +141,19 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
             events.append(item)
         return model, events
 
+    async def test_named_language_deletion_uses_database_receipt_without_model_guess(self):
+        self.set_question("把对我的语言记忆给删除")
+        self.attempt_state.profile_facts = {"preference.language": "中英文", "learning.goal": "Java"}
+        from types import SimpleNamespace
+        with patch("app.agent.orchestrator.save_profile_facts", create=True,
+                   return_value=SimpleNamespace(current_facts={"learning.goal": "Java"}, replayed=False)) as save:
+            model, events = await self.run_graph([answer()])
+        save.assert_called_once()
+        self.assertEqual(save.call_args.kwargs["delete_key"], "preference.language")
+        self.assertEqual(len(model._seen), 0)
+        self.assertIn("已删除", self.attempt_state.protocol_messages[-1].text)
+        self.assertEqual(self.attempt_state.profile_facts, {"learning.goal": "Java"})
+
     async def test_ordinary_turn_has_one_call_and_full_reasoning(self):
         model, events = await self.run_graph([answer()])
         self.assertEqual(len(model._seen), 1)
@@ -147,6 +162,92 @@ class OrchestratorTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([v["phase"] for k, v in events if k == "custom"], ["start", "final"])
         self.assertEqual(set(model._tools[0]), {"read_file", "edit_file"})
         self.assertFalse(self.attempt_state.profile_writer.called)
+
+    async def test_assignment_draft_and_visible_result_reach_model_and_sandbox(self):
+        draft = "print(input().upper())"
+        self.attempt_state.assignment_context = {
+            "title": "Uppercase",
+            "code": draft,
+            "visible_result": {"stdout": "old"},
+        }
+        runner = AsyncMock(
+            return_value=Result(stdout="CAT", stderr="", exit_code=0, timed_out=False)
+        )
+        self.attempt_state.sandbox_runner = runner
+        model, _ = await self.run_graph(
+            [answer(tool="run_course_python", args={"stdin": "cat"}), answer("CAT")]
+        )
+        self.assertIn("run_course_python", model._tools[0])
+        self.assertIn(draft, model._seen[0][-1].text)
+        self.assertIn('"stdout": "old"', model._seen[0][-1].text)
+        runner.assert_awaited_once_with(draft, "cat")
+        self.attempt_state.progress.assert_awaited_once_with("python_sandbox_executed")
+        self.assertEqual(json.loads(model._seen[1][-1].text)["stdout"], "CAT")
+
+    async def test_java_assignment_uses_java_tool_and_original_draft(self):
+        draft = "class Main {}"
+        self.attempt_state.assignment_context = {"title": "Java", "language": "java", "code": draft}
+        runner = AsyncMock(return_value=Result(stdout="42", stderr="", exit_code=0, timed_out=False))
+        self.attempt_state.sandbox_runner = runner
+        model, _ = await self.run_graph([answer(tool="run_course_java", args={}), answer("42")])
+        self.assertIn("run_course_java", model._tools[0])
+        self.assertNotIn("run_course_python", model._tools[0])
+        runner.assert_awaited_once_with(draft, "", language="java")
+        self.attempt_state.progress.assert_awaited_once_with("java_sandbox_executed")
+
+    async def test_full_multibyte_draft_is_delivered_when_it_fits_actual_budget(self):
+        draft = "#" + "练" * 6500 + "\nprint('tail-52')"
+        self.attempt_state.assignment_context = {"title": "Unicode", "code": draft}
+        model, _ = await self.run_graph([answer("tail-52")])
+        prompt = model._seen[0][-1].text
+        self.assertIn(json.dumps(draft, ensure_ascii=False), prompt)
+        self.assertIn("read_assignment_section", model._tools[0])
+
+    async def test_budgeted_snapshot_can_read_any_offset_of_draft_and_public_tests(self):
+        # A valid 12k-character draft and a public sample that together exceed the model budget.
+        draft = "🐍" * 6000 + "MIDDLE_52" + "🐍" * 5970 + "END_52"
+        tests = [{"stdin": "1" * 2500, "expected": "public42"} for _ in range(4)]
+        self.attempt_state.assignment_context = {"code": draft, "public_tests": tests}
+        reads = [
+            {"field": "code", "offset": 6000, "length": 9},
+            {"field": "code", "offset": -6, "length": 6},
+            {"field": "public_tests", "offset": -15, "length": 15},
+        ]
+        calls = [
+            answer(tool="read_assignment_section", args=args, ident=str(i))
+            for i, args in enumerate(reads)
+        ]
+        calls[0].tool_calls.extend(calls[1].tool_calls)
+        model, _ = await self.run_graph(
+            [
+                calls[0],
+                calls[2],
+                answer(tool="read_assignment_section", args=reads[0], ident="over-limit"),
+                answer("Explained the middle, tail and public output."),
+            ]
+        )
+        first = model._seen[0][-1].text
+        self.assertLess(len(first.encode()), 4096)
+        self.assertNotIn("MIDDLE_52", first)
+        self.assertIn(str(len(draft)), first)
+        results = [json.loads(m.text) for m in model._seen[-1] if isinstance(m, ToolMessage)]
+        self.assertEqual([r["text"] for r in results[:2]], ["MIDDLE_52", "END_52"])
+        self.assertIn("public42", results[2]["text"])
+        self.assertEqual(results[1]["next_offset"], results[1]["total"])
+        self.assertEqual(results[3]["error"], "READ_LIMIT_REACHED")
+        self.assertEqual(self.attempt_state.model_call_count, 4)
+
+    async def test_ordinary_chat_checked_sandbox_failure_has_no_execution_receipt(self):
+        runner = AsyncMock(side_effect=APIError(429, "RATE_LIMITED", "wait"))
+        self.attempt_state.sandbox_runner = runner
+        model, _ = await self.run_graph(
+            [answer(tool="run_course_python", args={"code": "print(42)"}), answer("Busy.")]
+        )
+        runner.assert_awaited_once_with("print(42)", "")
+        self.assertIn("RATE_LIMITED", model._seen[1][-1].text)
+        self.attempt_state.progress.assert_not_awaited()
+        self.assertNotIn("Current assignment snapshot", model._seen[0][-1].text)
+        self.assertNotIn("read_assignment_section", model._tools[0])
 
     async def test_skill_is_discovered_and_read_on_demand_in_real_graph(self):
         model, _ = await self.run_graph(

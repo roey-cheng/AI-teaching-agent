@@ -7,6 +7,7 @@ from collections.abc import Awaitable, Callable
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.agent.memory_delete import deletion_topic
 from app.core.async_work import complete_in_thread
 from app.models.agent_memory import MEMORY_TOPIC_TYPES
 from app.services.errors import MemoryUnavailableError
@@ -69,7 +70,7 @@ def contains_sensitive_memory(text: str) -> bool:
 
 def memory_source_allowed(text: str) -> bool:
     """Apply the same privacy and user opt-out rules to the whole source message."""
-    return not contains_sensitive_memory(text) and not _MEMORY_OPT_OUT.search(text)
+    return not contains_sensitive_memory(text) and not _MEMORY_OPT_OUT.search(text) and deletion_topic(text) is None
 
 
 def is_explicit_memory_request(text: str) -> bool:

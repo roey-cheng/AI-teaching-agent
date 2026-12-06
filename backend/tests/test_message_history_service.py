@@ -59,6 +59,14 @@ class MessageHistoryTest(unittest.TestCase):
                 self.assertTrue(slot.claim(active))
         return get_message_history(self.user, "10", self.factory, self.registry)
 
+    def test_old_literal_tool_response_is_safe_to_redisplay(self):
+        row = answer()
+        row.content = "我再试一次：<｜｜DSML｜｜tool_calls><｜｜DSML｜｜invoke name='edit_file'>"
+        result = self.read([question(status="SUCCEEDED"), row])
+        self.assertNotIn("DSML", result.items[1].content)
+        self.assertIn("未确认", result.items[1].content)
+        self.assertIn("DSML", row.content)
+
     def test_empty_history_is_idle_without_writes(self):
         self.assertEqual(
             self.read([]).model_dump(), {"session_id": "10", "is_generating": False, "items": []}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { accountApi, ApiError, sessionApi, streamChat, userFacingError } from './api/client'
 import { AuthScreen } from './components/AuthScreen'
+import { Coursework } from './components/Coursework'
 import { ChatPanel } from './components/ChatPanel'
 import { Icon } from './components/Icons'
 import { MemoryDrawer } from './components/MemoryDrawer'
@@ -26,6 +27,7 @@ export default function App() {
   const [live, setLive] = useState<LiveGeneration | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [memoryOpen, setMemoryOpen] = useState(false)
+  const [courseworkOpen, setCourseworkOpen] = useState(true)
   const [toast, setToast] = useState('')
 
   const user = auth.kind === 'authenticated' ? auth.user : null
@@ -49,6 +51,9 @@ export default function App() {
   useEffect(() => {
     function authenticationExpired() {
       setAuth({ kind: 'guest' })
+      setCourseworkOpen(true)
+      setMemoryOpen(false)
+      setSidebarOpen(false)
       setSessions([])
       setActiveSessionId(null)
       setHistory(null)
@@ -136,14 +141,17 @@ export default function App() {
     setLive((current) => current ? applyGenerationEvent(current, event) : current)
   }
 
-  async function runGeneration(sessionId: string, mode: 'send' | 'retry', content: string, path: string, body: unknown) {
+  async function runGeneration(sessionId: string, mode: 'send' | 'retry', content: string, path: string, body: unknown, userImage?: string) {
     let terminalEvent = false
-    setLive({ sessionId, mode, userContent: content, attemptId: null, stage: null, completionStatus: null, reasoning: '', answer: '', error: null })
+    let accepted = false
+    setLive({ sessionId, mode, userContent: content, userImage, attemptId: null, stage: null, completionStatus: null, reasoning: '', answer: '', error: null })
     try {
       const duplicate = await streamChat(path, body, (event) => {
         if (event.type === 'message_done' || event.type === 'message_error') terminalEvent = true
+        accepted = true
         applyStreamEvent(event)
       })
+      accepted ||= Boolean(duplicate)
       if (!duplicate && !terminalEvent) setToast(t('streamEnded'))
     } catch (error) {
       setToast(userFacingError(error, language))
@@ -157,14 +165,16 @@ export default function App() {
       }
       setLive(null)
     }
+    return accepted
   }
 
-  async function sendMessage(content: string) {
+  async function sendMessage(content: string, image?: string) {
     const session = activeSession ?? await createSession()
-    if (!session) return
-    await runGeneration(session.session_id, 'send', content, `/api/v1/chat/sessions/${session.session_id}/messages`, {
+    if (!session) return false
+    return runGeneration(session.session_id, 'send', content, `/api/v1/chat/sessions/${session.session_id}/messages`, {
       client_message_key: crypto.randomUUID(), content,
-    })
+      ...(image && { image_base64: image.split(',')[1], vision_consent: true }),
+    }, image)
   }
 
   async function retryMessage(message: UserMessage) {
@@ -185,6 +195,9 @@ export default function App() {
       setToast(userFacingError(error, language))
     } finally {
       setAuth({ kind: 'guest' })
+      setCourseworkOpen(true)
+      setMemoryOpen(false)
+      setSidebarOpen(false)
       setSessions([])
       setActiveSessionId(null)
       setHistory(null)
@@ -206,19 +219,30 @@ export default function App() {
   return (
     <div className="app-shell">
       <Sidebar
-        activeSessionId={activeSessionId}
+        activeSessionId={courseworkOpen ? null : activeSessionId}
         disabled={Boolean(live)}
         onClose={() => setSidebarOpen(false)}
-        onCreate={() => void createSession()}
+        courseworkOpen={courseworkOpen}
+        onCoursework={() => { setCourseworkOpen(true); setSidebarOpen(false) }}
+        onAssistant={() => { setCourseworkOpen(false); setSidebarOpen(false) }}
+        onCreate={() => { void createSession() }}
         onLogout={() => void logout()}
         onMemory={() => { setMemoryOpen(true); setSidebarOpen(false) }}
         onRename={renameSession}
-        onSelect={(sessionId) => { setActiveSessionId(sessionId); setSidebarOpen(false) }}
+        onSelect={(sessionId) => { setCourseworkOpen(false); setActiveSessionId(sessionId); setSidebarOpen(false) }}
         open={sidebarOpen}
         sessions={sessions}
         user={auth.user}
       />
-      <ChatPanel history={history} historyLoading={historyLoading} live={live} onMenu={() => setSidebarOpen(true)} onRetry={retryMessage} onSend={sendMessage} session={activeSession} />
+      <div className="course-shell" hidden={!courseworkOpen}>
+        <Coursework key={auth.user.user_id} userId={auth.user.user_id} onMenu={() => setSidebarOpen(true)}
+          onChat={async id => {
+            await refreshSessions(id)
+            if (id === activeSessionId) await refreshHistory(id)
+            setCourseworkOpen(false)
+          }} />
+      </div>
+      <div className="course-shell" hidden={courseworkOpen}><ChatPanel key={activeSession?.session_id ?? "new"} history={history} historyLoading={historyLoading} live={live} onMenu={() => setSidebarOpen(true)} onRetry={retryMessage} onSend={sendMessage} session={activeSession} /></div>
       <MemoryDrawer onClose={() => setMemoryOpen(false)} open={memoryOpen} />
       {toast && <div className="toast" role="status"><span>{toast}</span><button aria-label={t('closeNotice')} onClick={() => setToast('')} type="button"><Icon name="close" /></button></div>}
     </div>
